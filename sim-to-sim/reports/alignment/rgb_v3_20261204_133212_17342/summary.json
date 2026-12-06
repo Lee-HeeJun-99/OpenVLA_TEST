@@ -1,0 +1,246 @@
+{
+  "baseline": {
+    "exit": 0,
+    "stable_mae": 0.21747977958906362,
+    "samples": 8,
+    "phase_mae": {
+      "settle": {
+        "left_Camera": 0.08730314570851488,
+        "right_Camera": 0.08841501707743282
+      },
+      "pregrasp": {
+        "left_Camera": 0.2471718877655229,
+        "right_Camera": 0.2100798667846768
+      },
+      "approach": {
+        "left_Camera": 0.23031956500771605,
+        "right_Camera": 0.1832276858660131
+      },
+      "close": {
+        "left_Camera": 0.22989968710285047,
+        "right_Camera": 0.18400069643019235
+      },
+      "lift": {
+        "left_Camera": 0.24316860560775244,
+        "right_Camera": 0.21197024214778493
+      }
+    },
+    "calibration_mae": 0.21411656482616195,
+    "lift_check_mae": 0.22756942387776868
+  },
+  "geom_tint": {
+    "exit": 0,
+    "stable_mae": 0.156318765389547,
+    "samples": 8,
+    "phase_mae": {
+      "settle": {
+        "left_Camera": 0.0704453976034858,
+        "right_Camera": 0.06986728536900874
+      },
+      "pregrasp": {
+        "left_Camera": 0.1673979680124364,
+        "right_Camera": 0.14899091803966946
+      },
+      "approach": {
+        "left_Camera": 0.17102016101579526,
+        "right_Camera": 0.14562863108206248
+      },
+      "close": {
+        "left_Camera": 0.16977996493736378,
+        "right_Camera": 0.14306265602305748
+      },
+      "lift": {
+        "left_Camera": 0.16219876911991638,
+        "right_Camera": 0.14247105488607484
+      }
+    },
+    "calibration_mae": 0.15764671651839748,
+    "lift_check_mae": 0.1523349120029956
+  },
+  "robot_srgb": {
+    "exit": 0,
+    "stable_mae": 0.15230226382364287,
+    "samples": 8,
+    "phase_mae": {
+      "settle": {
+        "left_Camera": 0.06744627133260711,
+        "right_Camera": 0.0658741900984931
+      },
+      "pregrasp": {
+        "left_Camera": 0.16227783876860927,
+        "right_Camera": 0.144699659869735
+      },
+      "approach": {
+        "left_Camera": 0.16756163478122735,
+        "right_Camera": 0.14214085619780323
+      },
+      "close": {
+        "left_Camera": 0.16659759525916834,
+        "right_Camera": 0.13992534864061368
+      },
+      "lift": {
+        "left_Camera": 0.1574007040895061,
+        "right_Camera": 0.13781447298248
+      }
+    },
+    "render_change_vs_geom_tint_mae": 0.007691093920206971,
+    "exact_pixel_fraction_vs_geom_tint": 0.9005454644097222,
+    "calibration_mae": 0.15386715558619282,
+    "lift_check_mae": 0.14760758853599304
+  },
+  "robot_mid_gamma": {
+    "exit": 0,
+    "stable_mae": 0.153767891944104,
+    "samples": 8,
+    "phase_mae": {
+      "settle": {
+        "left_Camera": 0.06814102924155777,
+        "right_Camera": 0.06693474122866734
+      },
+      "pregrasp": {
+        "left_Camera": 0.16370000595724385,
+        "right_Camera": 0.14632506836646691
+      },
+      "approach": {
+        "left_Camera": 0.1687282475490196,
+        "right_Camera": 0.1438732880015432
+      },
+      "close": {
+        "left_Camera": 0.16766709502087868,
+        "right_Camera": 0.1415168448166304
+      },
+      "lift": {
+        "left_Camera": 0.1589340192674291,
+        "right_Camera": 0.13939856657362015
+      }
+    },
+    "render_change_vs_geom_tint_mae": 0.0039029427367011623,
+    "exact_pixel_fraction_vs_geom_tint": 0.9005692274305556,
+    "calibration_mae": 0.1553017582852971,
+    "lift_check_mae": 0.14916629292052463
+  },
+  "shadow_off": {
+    "exit": 0,
+    "stable_mae": 0.160484927995359,
+    "samples": 8,
+    "phase_mae": {
+      "settle": {
+        "left_Camera": 0.06366725813589315,
+        "right_Camera": 0.06239669429693176
+      },
+      "pregrasp": {
+        "left_Camera": 0.15759564213416846,
+        "right_Camera": 0.13969505577115107
+      },
+      "approach": {
+        "left_Camera": 0.18877805152732394,
+        "right_Camera": 0.1736719757057916
+      },
+      "close": {
+        "left_Camera": 0.18139661344862007,
+        "right_Camera": 0.16720256757216767
+      },
+      "lift": {
+        "left_Camera": 0.14686711941721128,
+        "right_Camera": 0.12867239838643782
+      }
+    },
+    "render_change_vs_geom_tint_mae": 0.12070114492556283,
+    "exact_pixel_fraction_vs_geom_tint": 0.2572073567708334,
+    "calibration_mae": 0.1680566510265371,
+    "lift_check_mae": 0.13776975890182455
+  },
+  "soft_contrast": {
+    "exit": 0,
+    "stable_mae": 0.14821315054522965,
+    "samples": 8,
+    "phase_mae": {
+      "settle": {
+        "left_Camera": 0.07089320789079519,
+        "right_Camera": 0.06982894766702974
+      },
+      "pregrasp": {
+        "left_Camera": 0.15286015227850402,
+        "right_Camera": 0.14055408326525046
+      },
+      "approach": {
+        "left_Camera": 0.17049530796114756,
+        "right_Camera": 0.13959592155728032
+      },
+      "close": {
+        "left_Camera": 0.1691825583242555,
+        "right_Camera": 0.13625170490649965
+      },
+      "lift": {
+        "left_Camera": 0.1458870052650689,
+        "right_Camera": 0.13087847080383086
+      }
+    },
+    "render_change_vs_geom_tint_mae": 0.03164812942538127,
+    "exact_pixel_fraction_vs_geom_tint": 0.3738977864583334,
+    "calibration_mae": 0.15148995471548957,
+    "lift_check_mae": 0.1383827380344499
+  },
+  "turf_darker": {
+    "exit": 0,
+    "stable_mae": 0.15566830544066582,
+    "samples": 8,
+    "phase_mae": {
+      "settle": {
+        "left_Camera": 0.08014097534268334,
+        "right_Camera": 0.07960291422703346
+      },
+      "pregrasp": {
+        "left_Camera": 0.16713815558051912,
+        "right_Camera": 0.14719629686365282
+      },
+      "approach": {
+        "left_Camera": 0.17120231651688453,
+        "right_Camera": 0.14548536220043568
+      },
+      "close": {
+        "left_Camera": 0.16995983257307545,
+        "right_Camera": 0.14291596598129994
+      },
+      "lift": {
+        "left_Camera": 0.16140219907407413,
+        "right_Camera": 0.14004631473538487
+      }
+    },
+    "render_change_vs_geom_tint_mae": 0.011941232922567175,
+    "exact_pixel_fraction_vs_geom_tint": 0.7951426866319444,
+    "calibration_mae": 0.15731632161931125,
+    "lift_check_mae": 0.15072425690472951
+  },
+  "combined": {
+    "exit": 0,
+    "stable_mae": 0.14522192631030997,
+    "samples": 8,
+    "phase_mae": {
+      "settle": {
+        "left_Camera": 0.07652048866421565,
+        "right_Camera": 0.0749482343863471
+      },
+      "pregrasp": {
+        "left_Camera": 0.14955190461601303,
+        "right_Camera": 0.13606145748229853
+      },
+      "approach": {
+        "left_Camera": 0.16892694291258153,
+        "right_Camera": 0.13767510893246201
+      },
+      "close": {
+        "left_Camera": 0.16773995353349663,
+        "right_Camera": 0.134525512606663
+      },
+      "lift": {
+        "left_Camera": 0.14218398948120914,
+        "right_Camera": 0.12511054091775597
+      }
+    },
+    "render_change_vs_geom_tint_mae": 0.046815480749591507,
+    "exact_pixel_fraction_vs_geom_tint": 0.2916265190972222,
+    "calibration_mae": 0.1490801466805858,
+    "lift_check_mae": 0.13364726519948256
+  }
+}

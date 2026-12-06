@@ -1,0 +1,3041 @@
+
+FILE /home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py
+119:     parser.add_argument(
+120:         "--primary-camera",
+121:         default="/World/a0509/link_6/tool0/left_Camera",
+122:     )
+123:     parser.add_argument(
+124:         "--secondary-camera",
+125:         default="/World/a0509/link_6/tool0/right_Camera",
+126:         help="Right stereo camera; both eyes use independent render products.",
+127:     )
+538: def main() -> None:
+539:     args = parse_args()
+540:     if args.disable_secondary_camera:
+541:         args.secondary_camera = ""
+542:     print(f"A0509_CONTROL_ARGS={vars(args)}", flush=True)
+543:     scene_path = _resolve_required(args.scene, "Scene")
+603:             "--vla-validate-episodes, and --dataset-replay-episode are mutually exclusive"
+604:         )
+605:     if args.vla_validate_episodes > 0 and not args.enable_camera:
+606:         raise ValueError("--vla-validate-episodes requires --enable-camera")
+607:     if args.physics_only_between_renders and not args.headless:
+608:         raise ValueError("--physics-only-between-renders requires --headless")
+762:     required_prims = [args.robot_prim, *target_cube_prims.values()]
+763:     if args.enable_camera:
+764:         required_prims.append(args.primary_camera)
+765:         if args.secondary_camera:
+766:             required_prims.append(args.secondary_camera)
+767:     missing_prims = [path for path in required_prims if not stage.GetPrimAtPath(path).IsValid()]
+768:     if missing_prims:
+771:         stage.SetEditTarget(session_layer)
+772:         rotation = tuple(float(value) for value in args.camera_local_rotate_xyz_deg)
+773:         camera_paths = [args.primary_camera]
+774:         if args.secondary_camera:
+775:             camera_paths.append(args.secondary_camera)
+776:         for camera_path in camera_paths:
+777:             camera_prim = stage.GetPrimAtPath(camera_path)
+801:         stage.SetEditTarget(session_layer)
+802:         translation = tuple(float(value) for value in args.camera_local_translate_m)
+803:         camera_paths = [args.primary_camera]
+804:         if args.secondary_camera:
+805:             camera_paths.append(args.secondary_camera)
+806:         applied_translations = {}
+807:         for camera_path in camera_paths:
+996: 
+997:         primary_resolution, primary_calibration = camera_configuration(
+998:             args.primary_camera
+999:         )
+1000:         camera_resolutions["primary"] = primary_resolution
+1002:         active_viewport = get_active_viewport()
+1003:         cameras["primary"] = Camera(
+1004:             prim_path=args.primary_camera,
+1005:             frequency=float(args.record_hz),
+1006:             resolution=primary_resolution,
+1007:         )
+1008:         if args.secondary_camera and stage.GetPrimAtPath(
+1009:             args.secondary_camera
+1010:         ).IsValid():
+1011:             secondary_resolution, secondary_calibration = camera_configuration(
+1012:                 args.secondary_camera
+1013:             )
+1014:             camera_resolutions["secondary"] = secondary_resolution
+1015:             camera_calibration["secondary"] = secondary_calibration
+1016:             cameras["secondary"] = Camera(
+1017:                 prim_path=args.secondary_camera,
+1018:                 frequency=float(args.record_hz),
+1019:                 resolution=secondary_resolution,
+1140:             "camera_prims": (
+1141:                 {
+1142:                     "primary": args.primary_camera,
+1143:                     "secondary": args.secondary_camera,
+1144:                 }
+1145:                 if args.enable_camera
+
+FILE /home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/config/a0509_vla_oftplus_h5_proprio_gui.yaml
+31:   robot_prim: /World/a0509/base
+32:   end_effector_frame: tool0
+33:   primary_camera: /World/a0509/link_6/tool0/left_Camera
+34:   secondary_camera: /World/a0509/link_6/tool0/right_Camera
+35:   camera_width: 1280
+36:   camera_height: 720
+
+FILE /home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/episode_recorder.py
+100: 
+101: class EpisodeRecorder:
+102:     """Asynchronously writes camera frames and transition-aligned OpenVLA steps."""
+103: 
+104:     def __init__(self, output_root: Path, jpeg_quality: int = 92, queue_size: int = 128):
+262:         assert self._episode_dir is not None
+263:         image_paths: dict[str, str] = {}
+264:         for camera_name, image in sample.images.items():
+265:             camera_dir = self._episode_dir / "images" / camera_name
+266:             camera_dir.mkdir(exist_ok=True)
+267:             relative_path = Path("images") / camera_name / f"{sample.index:06d}.jpg"
+268:             rgb = np.asarray(image)
+269:             if rgb.ndim != 3 or rgb.shape[2] < 3:
+270:                 raise ValueError(f"Camera {camera_name} returned invalid shape {rgb.shape}")
+271:             if np.issubdtype(rgb.dtype, np.floating) and float(np.nanmax(rgb)) <= 1.0:
+272:                 rgb = rgb * 255.0
+277:                 quality=self.jpeg_quality,
+278:             )
+279:             image_paths[camera_name] = relative_path.as_posix()
+280: 
+281:         step = sample.step
+
+FILE /home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/dataset_gt_replay.py
+432:         rep.orchestrator.step(delta_time=0.0, pause_timeline=False)
+433: 
+434:         for camera_name, camera in cameras.items():
+435:             frame = camera.get_rgba()
+436:             if frame is None:
+442:                 rgb = rgb * 255.0
+443:             rgb = np.clip(rgb[:, :, :3], 0, 255).astype(np.uint8)
+444:             camera_dir = output_dir / "images" / str(camera_name)
+445:             camera_dir.mkdir(parents=True, exist_ok=True)
+446:             image_path = camera_dir / f"{int(dataset_step_index):06d}.jpg"
+450:                 quality=int(self.config.jpeg_quality),
+451:             )
+452:             images[str(camera_name)] = image_path.relative_to(output_dir).as_posix()
+453:             try:
+454:                 camera_position, camera_quaternion = camera.get_world_pose()
+455:                 camera_quaternion = np.asarray(camera_quaternion, dtype=np.float64)
+456:                 camera_poses[str(camera_name)] = {
+457:                     "position_m": np.asarray(
+458:                         camera_position,
+470:                 }
+471:             except Exception as exc:  # pragma: no cover - Isaac camera API guard.
+472:                 camera_poses[str(camera_name)] = {"error": str(exc)}
+473: 
+474:         if not images:
+
+FILE /home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/vla_validation.py
+509:         self._server_health = dict(health)
+510:         if "primary" not in self.runtime.cameras:
+511:             raise RuntimeError("VLA validation requires the primary RGB camera")
+512:         self.active = True
+513:         self.status = "running"
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/sim2real_analysis/04_features/prepare_oft_encoder_inputs.py
+27: def parse_args() -> argparse.Namespace:
+28:     parser = argparse.ArgumentParser(
+29:         description="Export Real/Sim images after the OFT merged OpenVLA image preprocessing step."
+30:     )
+31:     parser.add_argument("--model-dir", type=Path, default=DEFAULT_MODEL_DIR)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/sim2real_analysis/10_analysis/compare_camera_configs.py
+10: 
+11: 
+12: CAMERA_KEYS = (
+13:     "intrinsic",
+14:     "intrinsics",
+65: 
+66: 
+67: def _is_camera_key(path: str) -> bool:
+68:     lower = path.lower()
+69:     return any(key.lower() in lower for key in CAMERA_KEYS)
+70: 
+71: 
+72: def main() -> None:
+73:     args = parse_args()
+74:     sim = {k: v for k, v in _flatten(_load(args.sim_config)).items() if _is_camera_key(k)}
+75:     real = {k: v for k, v in _flatten(_load(args.real_config)).items() if _is_camera_key(k)}
+76:     keys = sorted(set(sim) | set(real))
+77:     rows = []
+94:             "note": "Only existing camera-related keys are compared; missing calibration must be measured, not invented.",
+95:             "differences": [row for row in rows if not row["match"]],
+96:             "all_camera_keys": rows,
+97:         },
+98:     )
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/isaac_sim/a0509_control_app.py
+139:     parser.add_argument(
+140:         "--primary-camera",
+141:         default="/World/a0509/link_6/tool0/left_Camera",
+142:     )
+143:     parser.add_argument(
+144:         "--secondary-camera",
+145:         default="/World/a0509/link_6/tool0/right_Camera",
+146:         help="Right stereo camera; both eyes use independent render products.",
+147:     )
+1379: def main() -> None:
+1380:     args = parse_args()
+1381:     if args.disable_secondary_camera:
+1382:         args.secondary_camera = ""
+1383:     print(f"A0509_CONTROL_ARGS={vars(args)}", flush=True)
+1384:     scene_path = _resolve_required(args.scene, "Scene")
+1438:     if args.joint_replay_rate_hz <= 0:
+1439:         raise ValueError("--joint-replay-rate-hz must be positive")
+1440:     if args.vla_validate_episodes > 0 and not args.enable_camera:
+1441:         raise ValueError("--vla-validate-episodes requires --enable-camera")
+1442:     if args.physics_only_between_renders and not args.headless:
+1443:         raise ValueError("--physics-only-between-renders requires --headless")
+1589:     required_prims = [args.robot_prim, *target_cube_prims.values()]
+1590:     if args.enable_camera:
+1591:         required_prims.append(args.primary_camera)
+1592:         if args.secondary_camera:
+1593:             required_prims.append(args.secondary_camera)
+1594:     missing_prims = [path for path in required_prims if not stage.GetPrimAtPath(path).IsValid()]
+1595:     if missing_prims:
+1741: 
+1742:         primary_resolution, primary_calibration = camera_configuration(
+1743:             args.primary_camera
+1744:         )
+1745:         camera_resolutions["primary"] = primary_resolution
+1747:         active_viewport = get_active_viewport()
+1748:         cameras["primary"] = Camera(
+1749:             prim_path=args.primary_camera,
+1750:             frequency=float(args.record_hz),
+1751:             resolution=primary_resolution,
+1752:         )
+1753:         if args.secondary_camera and stage.GetPrimAtPath(
+1754:             args.secondary_camera
+1755:         ).IsValid():
+1756:             secondary_resolution, secondary_calibration = camera_configuration(
+1757:                 args.secondary_camera
+1758:             )
+1759:             camera_resolutions["secondary"] = secondary_resolution
+1760:             camera_calibration["secondary"] = secondary_calibration
+1761:             cameras["secondary"] = Camera(
+1762:                 prim_path=args.secondary_camera,
+1763:                 frequency=float(args.record_hz),
+1764:                 resolution=secondary_resolution,
+1868:             "camera_prims": (
+1869:                 {
+1870:                     "primary": args.primary_camera,
+1871:                     "secondary": args.secondary_camera,
+1872:                 }
+1873:                 if args.enable_camera
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/isaac_sim/a0509_control/episode_recorder.py
+100: 
+101: class EpisodeRecorder:
+102:     """Asynchronously writes camera frames and transition-aligned OpenVLA steps."""
+103: 
+104:     def __init__(self, output_root: Path, jpeg_quality: int = 92, queue_size: int = 128):
+262:         assert self._episode_dir is not None
+263:         image_paths: dict[str, str] = {}
+264:         for camera_name, image in sample.images.items():
+265:             camera_dir = self._episode_dir / "images" / camera_name
+266:             camera_dir.mkdir(exist_ok=True)
+267:             relative_path = Path("images") / camera_name / f"{sample.index:06d}.jpg"
+268:             rgb = np.asarray(image)
+269:             if rgb.ndim != 3 or rgb.shape[2] < 3:
+270:                 raise ValueError(f"Camera {camera_name} returned invalid shape {rgb.shape}")
+271:             if np.issubdtype(rgb.dtype, np.floating) and float(np.nanmax(rgb)) <= 1.0:
+272:                 rgb = rgb * 255.0
+277:                 quality=self.jpeg_quality,
+278:             )
+279:             image_paths[camera_name] = relative_path.as_posix()
+280: 
+281:         step = sample.step
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/isaac_sim/a0509_control/vla_validation.py
+532:         self._server_health = dict(health)
+533:         if "primary" not in self.runtime.cameras:
+534:             raise RuntimeError("VLA validation requires the primary RGB camera")
+535:         self.active = True
+536:         self.status = "running"
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase10_planner_based_shadow_mode/tests/test_recorded_model_pipeline.py
+15:         episode = Path("/home/ubuntu/a0509_vla_linux_field_bundle_20260903/data/real_world/raw_dataset_oft/episodes/episode_000004")
+16:         step = json.loads((episode / "steps.jsonl").read_text().splitlines()[0])
+17:         image = Path("/home/ubuntu/a0509_vla_linux_field_bundle_20260903/data/real_world/raw_dataset_oft") / step["image"]
+18:         openvla = OpenVLAAdapter(predictor=lambda _: {"variant": "openvla_token", "action": [0]*7})
+19:         oft = OFTAdapter(predictor=lambda _: {"variant": "oftplus_h5_vision", "actions": [[0]*7 for _ in range(5)]})
+20:         one = openvla.predict_recorded(image, step["instruction"])
+21:         five = oft.predict_recorded(image, step["instruction"])
+22:         self.assertIsNone(one["executed_action"])
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase10_planner_based_shadow_mode/06_shadow_collection/shadow_mode_runner.py
+102:             if openvla is not None:
+103:                 try:
+104:                     openvla_result = openvla.predict_recorded(image_path, instruction)
+105:                 except Exception as exc:
+106:                     inference_errors["openvla"] = repr(exc)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase10_planner_based_shadow_mode/06_shadow_collection/real_shadow_config.yaml
+19: 
+20: topics:
+21:   camera: /vla/image_rgb
+22:   joint_state: /dsr01/joint_states
+23:   measured_ee_pose: /doosan/current_pose
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase10_planner_based_shadow_mode/06_shadow_collection/shadow_runtime.yaml
+14: 
+15: observation_interfaces:
+16:   camera: /vla/image_rgb
+17:   joint_state: /dsr01/joint_states
+18:   measured_ee_pose: /doosan/current_pose
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/experiments/20261028_componentwise_mean_loo/results_001/snapshots/datasets__a0509_dataset.py
+174:         labels_tensor[: -(actions.size + 1)] = IGNORE_INDEX
+175:         return {
+176:             "pixel_values": self.image_transform(image),
+177:             "input_ids": input_ids_tensor,
+178:             "labels": labels_tensor,
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/experiments/20261028_componentwise_mean_loo/results_001/snapshots/hf__modeling_prismatic.py
+184:         self.num_images_in_input = num_images_in_input
+185: 
+186:     def forward(self, pixel_values: torch.Tensor) -> torch.Tensor:
+187:         """
+188:         Implements the forward pass for the vision backbone.
+192: 
+193:         Args:
+194:             pixel_values (torch.Tensor): Pixels for input image(s), (B, C, H, W).
+195:         """
+196:         if self.num_images_in_input == 1:
+197:             if not self.use_fused_vision_backbone:
+198:                 return self.featurizer(pixel_values)
+199: 
+200:             # Split `pixel_values :: [bsz, 2 * 3, resolution, resolution]` =>> featurize =>> channel stack
+201:             img, img_fused = torch.split(pixel_values, [3, 3], dim=1)
+202:             patches, patches_fused = self.featurizer(img), self.fused_featurizer(img_fused)
+203: 
+207:             assert self.use_fused_vision_backbone, "Multi-image inputs require using fused backbone!"
+208: 
+209:             # Split `pixel_values` into individual images (each with 6 channels: 3 for SigLIP + 3 for DINOv2)
+210:             images = torch.split(pixel_values, [6] * self.num_images_in_input, dim=1)
+211: 
+212:             # Process each image and collect patches
+436:         return all_actions_mask
+437: 
+438:     def _process_vision_features(self, pixel_values, language_embeddings=None, use_film=False):
+439:         """Process vision features with optional FiLM conditioning"""
+440:         if use_film:
+441:             # FiLM: Infuse language inputs into visual features
+442:             patch_features = self.vision_backbone(pixel_values, language_embeddings)  # (bsz, 256 * num_images, D)
+443:         else:
+444:             patch_features = self.vision_backbone(pixel_values)  # (bsz, 256 * num_images, D)
+445: 
+446:         # Project patch embeddings into language embedding space
+501:         input_ids: Optional[torch.LongTensor] = None,
+502:         attention_mask: Optional[torch.Tensor] = None,
+503:         pixel_values: Optional[torch.FloatTensor] = None,
+504:         labels: Optional[torch.LongTensor] = None,
+505:         inputs_embeds: Optional[torch.FloatTensor] = None,
+551: 
+552:         # === Handle Unimodal Forward ===
+553:         elif pixel_values is None:
+554:             assert (input_ids is not None) and (inputs_embeds is None), "Missing `input_ids` in language-only forward!"
+555:             assert past_key_values is None, "Unexpected key `past_key_values` provided during language-only forward!"
+569: 
+570:         # === Handle Multimodal Forward ===
+571:         elif (input_ids.shape[0] == pixel_values.shape[0]) or (inputs_embeds.shape[0] == pixel_values.shape[0]):
+572:             assert past_key_values is None, "Unexpected key `past_key_values` provided during multimodal forward!"
+573: 
+584: 
+585:             # Get visual features
+586:             projected_patch_embeddings = self._process_vision_features(pixel_values, language_embeddings, use_film)
+587: 
+588:             # Add proprioceptive state if provided
+644: 
+645:         # === Otherwise =>> Assume Invalid! ===
+646:         elif (input_ids.shape[0] != pixel_values.shape[0]) or (inputs_embeds.shape[0] != pixel_values.shape[0]):
+647:             raise ValueError("Non-homogenous batch of (text, image) input -- forward() does not support mixed batches!")
+648: 
+652:                 f"=> `input_ids` = {input_ids is not None}\n"
+653:                 f"=> `attention_mask` = {attention_mask is not None}\n"
+654:                 f"=> `pixel_values` = {pixel_values is not None}\n"
+655:                 f"=> `labels` = {labels is not None}\n"
+656:                 f"=> `input_embeds` = {inputs_embeds is not None}\n"
+681:         past_key_values: Optional[List[torch.FloatTensor]] = None,
+682:         inputs_embeds: Optional[torch.FloatTensor] = None,
+683:         pixel_values: Optional[torch.FloatTensor] = None,
+684:         attention_mask: Optional[torch.Tensor] = None,
+685:         **kwargs: str,
+701:             model_inputs = {"input_ids": input_ids}
+702: 
+703:         # Make sure `pixel_values` are preserved in `model_inputs`
+704:         model_inputs.update(
+705:             {
+706:                 "attention_mask": attention_mask,
+707:                 "pixel_values": pixel_values,
+708:                 "past_key_values": past_key_values,
+709:                 "use_cache": kwargs.get("use_cache"),
+965:             noisy_action_projector: Projector for noisy actions in diffusion-based prediction
+966:             use_film: Whether to use FiLM conditioning
+967:             **kwargs: Additional arguments including pixel_values and attention_mask
+968: 
+969:         Returns:
+977:             )
+978: 
+979:         pixel_values = kwargs["pixel_values"]
+980:         attention_mask = kwargs["attention_mask"]
+981: 
+1003: 
+1004:         # Process vision features
+1005:         projected_patch_embeddings = self._process_vision_features(pixel_values, language_embeddings, use_film)
+1006: 
+1007:         # Add proprioceptive features if provided
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/experiments/20261028_componentwise_mean_loo/results_001/snapshots/a0509_control__episode_recorder.py
+100: 
+101: class EpisodeRecorder:
+102:     """Asynchronously writes camera frames and transition-aligned OpenVLA steps."""
+103: 
+104:     def __init__(self, output_root: Path, jpeg_quality: int = 92, queue_size: int = 128):
+262:         assert self._episode_dir is not None
+263:         image_paths: dict[str, str] = {}
+264:         for camera_name, image in sample.images.items():
+265:             camera_dir = self._episode_dir / "images" / camera_name
+266:             camera_dir.mkdir(exist_ok=True)
+267:             relative_path = Path("images") / camera_name / f"{sample.index:06d}.jpg"
+268:             rgb = np.asarray(image)
+269:             if rgb.ndim != 3 or rgb.shape[2] < 3:
+270:                 raise ValueError(f"Camera {camera_name} returned invalid shape {rgb.shape}")
+271:             if np.issubdtype(rgb.dtype, np.floating) and float(np.nanmax(rgb)) <= 1.0:
+272:                 rgb = rgb * 255.0
+277:                 quality=self.jpeg_quality,
+278:             )
+279:             image_paths[camera_name] = relative_path.as_posix()
+280: 
+281:         step = sample.step
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/experiments/20261028_componentwise_mean_loo/results_001/snapshots/robot__openvla_utils.py
+38: DATE_TIME = time.strftime("%Y_%m_%d-%H_%M_%S")
+39: DEVICE = torch.device("cuda:0") if torch.cuda.is_available() else torch.device("cpu")
+40: OPENVLA_IMAGE_SIZE = 224  # Standard image size expected by OpenVLA
+41: 
+42: # Configure NumPy print settings
+271:         # Register OpenVLA model to HF Auto Classes (not needed if the model is on HF Hub)
+272:         AutoConfig.register("openvla", OpenVLAConfig)
+273:         AutoImageProcessor.register(OpenVLAConfig, PrismaticImageProcessor)
+274:         AutoProcessor.register(OpenVLAConfig, PrismaticProcessor)
+275:         AutoModelForVision2Seq.register(OpenVLAConfig, OpenVLAForActionPrediction)
+295: 
+296:     # Set number of images in model input
+297:     vla.vision_backbone.set_num_images_in_input(cfg.num_images_in_input)
+298: 
+299:     vla.eval()
+595:     # Apply crop and resize
+596:     image = tf.image.crop_and_resize(
+597:         image, bounding_boxes, tf.range(batch_size), (OPENVLA_IMAGE_SIZE, OPENVLA_IMAGE_SIZE)
+598:     )
+599: 
+691: 
+692: 
+693: def prepare_images_for_vla(images: List[np.ndarray], cfg: Any) -> List[Image.Image]:
+694:     """
+695:     Prepare images for VLA input by resizing and cropping as needed.
+696: 
+697:     Args:
+709: 
+710:         # Resize if needed
+711:         if image.shape != (OPENVLA_IMAGE_SIZE, OPENVLA_IMAGE_SIZE, 3):
+712:             image = resize_image_for_policy(image, OPENVLA_IMAGE_SIZE)
+713: 
+714:         # Convert to PIL image
+760: 
+761:         # Process images
+762:         all_images = prepare_images_for_vla(all_images, cfg)
+763: 
+764:         # Extract primary image and additional images
+777:             ]
+778:             # Concatenate all images
+779:             primary_pixel_values = inputs["pixel_values"]
+780:             all_wrist_pixel_values = [wrist_inputs["pixel_values"] for wrist_inputs in all_wrist_inputs]
+781:             inputs["pixel_values"] = torch.cat([primary_pixel_values] + all_wrist_pixel_values, dim=1)
+782: 
+783:         # Process proprioception data if used
+791:         # Generate action
+792:         if action_head is None:
+793:             # Standard VLA output (single-image inputs, discrete actions)
+794:             action, _ = vla.predict_action(**inputs, unnorm_key=cfg.unnorm_key, do_sample=False)
+795:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/experiments/phase11_sim_to_real_mean_feature_correction/report.py
+65: ## 기존 코드 및 자료
+66: 
+67: 225쌍은 `scripts/build_5episode_paired_inputs.py`가 source step을 맞춰 생성했고, `outputs/token_distribution_analysis/5_episodes/paired_inputs/paired_manifest.json`에 저장했다. 기존 Phase6 `phase6_environment_attribution/scripts/phase6_prepare_condition_images.py`가 B의 Sim 밝기를 Real 평균 휘도에 맞췄다. `sim2real_analysis/04_features/extract_vla_features.py`는 행동 헤드 `predict_action` 호출 직전 입력을 `action_hidden_states.input`으로 저장한다. 이 텐서는 관측당 1×35×4096이며, 헤드의 5×7 출력에 대응한다.
+68: 
+69: 기존 `experiments/20261028_componentwise_mean_loo/analyze.py`는 Real에 `mean(h_sim−h_real)`을 더한 후 고정 헤드를 BF16, batch 1, GPU에서 실행했다. mask가 앞 6차원은 true, 그리퍼는 false이므로 이동·회전만 q01/q99로 역정규화하고 그리퍼는 연속 sigmoid 출력을 그대로 비교한다. 각 관측에서 K=5 step별 이동/회전 L2와 그리퍼 절대 차이를 평균한 뒤 225개 관측을 평균한다. 기존 A의 C1 감소율 32.69%, 38.92%, 66.21%는 GPU 보고서 값이다.
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase11_sim_condition_replication/policy_sensitive_analysis/11_action_conditioned_heatmap/scripts/run_occlusion.py
+16: def predict(im):
+17:  b=io.BytesIO();im.save(b,format='JPEG',quality=95)
+18:  payload={'instruction':'Pick up the orange cube.','image_jpeg_base64':base64.b64encode(b.getvalue()).decode(),'variant':'openvla_token' if a.model=='openvla' else 'oftplus_h5_vision'}
+19:  req=Request(a.server_url.rstrip('/')+'/predict',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'},method='POST')
+20:  with urlopen(req,timeout=60) as z:x=json.loads(z.read())
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase7_generalization_and_rollout_validation/scripts/priority2_alignment_and_ablation.py
+502: Status: `GPU_REQUIRED`
+503: 
+504: Use `extract_vla_features.py` with `oftplus_h5_vision`, checkpoint step 28560, for each condition/domain image list in `condition_inputs/`.
+505: """,
+506:     )
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase8_shadow_mode_distribution_analysis/06_representation_gap/run_phase8_feature_extraction.sh
+12: mkdir -p "${FEATURE_ROOT}"
+13: 
+14: mapfile -t real_images < '/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase8_shadow_mode_distribution_analysis/06_representation_gap/feature_inputs/real_episode_000004_000008_000009_000010_images.txt'
+15: echo "== Extracting Phase 8 real features: ${#real_images[@]} images =="
+16: "${PY}" "${EXTRACT}" \
+27:   --local-files-only
+28: 
+29: mapfile -t sim_images < '/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase8_shadow_mode_distribution_analysis/06_representation_gap/feature_inputs/sim_episode_000004_reference_images.txt'
+30: echo "== Extracting Phase 8 fixed sim reference features: ${#sim_images[@]} images =="
+31: "${PY}" "${EXTRACT}" \
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/summarize_arm_only_once.py
+29: Fresh operator four-condition confirmation received and preserved with timestamp. REAL/AUTO/STANDBY current precheck PASS. Existing persistent clean10s readiness obtained, start pose within0.5 degrees, zero JointState runtime faults. Existing CurrentPosX(ref0) getter called once, valid response; no setter/tool change. TCP formal classification remains TCP_ZERO_OFFSET_SUPPORTED_NOT_VERIFIED; execution acceptance is explicitly scoped consistency-based, active TCP name not directly observed. Post-motion state query returned STANDBY.
+30: 
+31: Fresh image 1280x720 bgra8 -> RGB -> JPEG -> strict OpenVLA step8130 K1 dim7 proprio=false. Camera request-start age {prediction['camera_age_at_inference_start']*1000:.3f}ms, end age {prediction['camera_age_at_inference_end']*1000:.3f}ms, inference {prediction['inference_latency']*1000:.3f}ms. Raw action {prediction['raw_action']}. Translation norm {metrics['raw_translation_norm_mm']:.6f}mm <13mm; rotation {metrics['requested_rotation_deg']:.6f} degrees <4deg. Gripper raw {prediction['raw_action'][6]:.6f} stored only; no hardware IO/pulse/abort gripper output.
+32: 
+33: Existing velocity stage preserved the {metrics['raw_translation_norm_mm']:.6f}mm translation; existing first-step acceleration limiter reduced it to {metrics['requested_norm_mm']:.6f}mm. No new clipping/scaling. Final candidate and exact current/target pose, BASE absolute ref0/mode0, vel/acc20 are retained. Euler target values can look different by equivalent representation; rotation validation uses matrices/geodesics, not component subtraction.
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/finalize_integrated_readonly.py
+50:     p=subprocess.run(['rg','-n','Tool_v1|tcp_offset|tool_offset|active_tcp|ConfigCreateTcp']+roots,capture_output=True,text=True)
+51:     write('tcp_config_binding.json',dict(current_active_name='UNKNOWN',binding='NOT_VERIFIED',source_search=p.stdout,no_match_returncode=p.returncode,historical_config_not_reused=True))
+52:     h=read(out/'model_health.json');camera=read(out/'camera_validation.json');shadow=read(out/'openvla_shadow_summary.json');gate=read(out/'jointstate_clean_gate.json')
+53:     predictions=[json.loads(s) for s in (out/'openvla_shadow.jsonl').read_text().splitlines() if 'canonical_action' in json.loads(s)]
+54:     blockers=collections.Counter(b for r in predictions for b in r['safety']['reason'])
+74: The subsequent passive follow-up received {read(passive/'jointstate_status.json')['count']} samples, but coverage/first discovery did not establish a complete20s gate. This newer observation does not replace the failed clean trial.
+75: 
+76: ## Camera / OpenVLA
+77: 
+78: Camera30s: {camera['status']}, {camera['count']} predictions / {camera['duration_s']:.3f}s, selected-frame max age {camera['max_selected_frame_age_s']:.6f}s; camera_failure {camera['camera_failure']}. Threshold0.5s unchanged. BGRA1280x720→RGB fast decoder→JPEG quality95→verified processor; source/RGB/JPEG hashes stored.
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/analyze_sequential_blockers.py
+62:     if not camera:
+63:         print(rootcause);return
+64:     cam=load(camera/'camera_validation.json');shadow=load(camera/'openvla_shadow_summary.json');health=load(camera/'model_health.json')
+65:     cold=ROOT/'real_trials'/'20261006_195100_sequential_camera_diagnostic'
+66:     write('camera_cold_start_validation.json',load(cold/'camera_validation.json'))
+70:     configsearch=subprocess.run(['rg','-n','Tool_v1|tcp_offset|tool_offset|active_tcp','/home/ubuntu/robot_ws/src/openvla_doosan_runtime/config','/home/ubuntu/robot_ws/src/doosan-robot2/dsr_controller2/config'],capture_output=True,text=True)
+71:     write('tcp_config_search.json',dict(current_active_name='UNKNOWN',verified_binding=False,output=configsearch.stdout,exit_code=configsearch.returncode))
+72:     pred=[json.loads(line) for line in (camera/'openvla_shadow.jsonl').read_text().splitlines() if 'latency_breakdown' in json.loads(line)]
+73:     summary={}
+74:     for key in pred[0]['latency_breakdown'] if pred else []:
+79:     write('02_camera_latency.json',dict(summary=summary,source_trial=str(camera),pixel_and_jpeg_contract_unchanged=True,hashing_after_inference=True,caveat='server inference_seconds times synchronized model call after processor/device transfer and after lock acquisition; not all HTTP time is GPU inference'))
+80:     write('camera_final_validation.json',cam)
+81:     write('openvla_shadow_summary.json',dict(shadow,health=health['status'],source_trial=str(camera)))
+82:     (out/'05_openvla_shadow.jsonl').write_text((camera/'openvla_shadow.jsonl').read_text())
+83:     write('03_tcp_getter_test.json',dict(requests=0,status='NOT_EXECUTED_PREREQUISITES_FAILED',jointstate=gate['status'],controller_connection='UNKNOWN',source_callback='getter-only',vendor_stability='UNVERIFIED'))
+84:     write('04_robot_state.json',dict(connected='UNKNOWN',mode='UNKNOWN',authority='UNKNOWN',servo='UNKNOWN',protective_stop='UNKNOWN',emergency_stop='UNKNOWN',provenance='UNKNOWN'))
+107: Final: BLOCKED. Remaining: JointState runtime continuity/publish/DDS rootcause, selectedcameraage ifFAIL, activeTCPtransform, affirmativehardwarestates, manualsafety. No speculative driver modification; no controller/daemonrestart, setter, tool/modechange, motion, Home, gripper, physicalHold/Stop, realrollout. Camera/model were restored after controlledofftrial; RViz remains off and restorationisdocumented. Actualphysicalcommandsall0. NewdiagnosticcompilechecksPASS; nofullsuiteclaim.
+108: '''
+109:     report+='\n## Preserved cold-start and latest warm window\n\nFirst camera/model test after restart:68 predictions/30.205s, maxage0.645119s, camera_failure1 (frame0). Frame0 model call0.581026s, HTTP0.627919s, RGB3.617ms/JPEG12.292ms. Remaining67 frames max0.463698s. This was a real failed cold-start trial, not deleted. Current report uses a new independently recorded warm30s window; PASS does not guarantee future tail latency or waive revalidation after server restart. Existing verify_live_model_server.py sample inference can be used before fresh-window validation; any stale response is still rejected.\n\nLow-load CSV first sample header-vs-receive-wall age was~16.8/16.9ms, supporting first normal sample rather than an old3s initial cache in this trial. The shared gate window starts when both receive; sub-millisecond order means the earlier subscriber first row falls just outside it, causing coverage57s after the subsequent long gap. No samples were altered to manufacture PASS. Future diagnostic start selection now explicitly requires finite/name-valid and same-ROS-clock header age<100ms.\n\nLow-load condition removed ZED/OpenVLA/DoosanRViz; desktop/TeamViewer/other robot simulation processes were not forcibly killed. This tests these named heavy loads, not a perfectly isolated machine. RViz intentionally remains off; camera/model restored and driverPID3017586 unchanged.\n\nFocused regression: camera encoding4PASS and flange Shadow safety gate4PASS (8PASS/0FAIL/0SKIP); noROS command paths called. Whole-suite not rerun.\n'
+110:     (out/'FINAL_SEQUENTIAL_READINESS_REPORT.md').write_text(report);print(report)
+111: if __name__=='__main__':main()
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/summarize_long_readiness.py
+119: FIRST_FRESH→10 s warm-up is retained; startup/warm-up events are preserved separately in all samples. Runtime faults latch; no failed window reset. Same subscriber continues into Shadow. Shadow JointState: {shadow['jointstate']['status']}. This is current evidence, not a reused PASS artifact.
+120: 
+121: ## Camera / OpenVLA
+122: 
+123: Current strict GPU health: MODEL_HEALTH_PASS. OpenVLA step8130, K=1, dim=7, proprio=false. Actual server is RTX3090; no fixture prediction. One first-trial prediction is saved separately (server health initially request_count=0), then 10 s model warm-up, then fixed 120 s Shadow.
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/tests/fake_live_process.py
+97:     try:
+98:         run('openvla');run('oft')
+99:         for fault in ('camera','joints','tcp','state','protective','servo','mode','authority','health_mismatch','disconnect','logger'):run('openvla',fault)
+100:     finally:rclpy.shutdown()
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/tests/test_camera_inference_timing.py
+36:         response=MagicMock();response.__enter__.return_value=response
+37:         with patch('live_observation.time.monotonic',side_effect=[10.03,10.83]),patch('live_observation.urlopen',return_value=response),patch('live_observation.json.load',return_value={'action':[0.]*7}):
+38:             observer.predict(b'image','openvla',selected_frame_receive=10.)
+39:         self.assertAlmostEqual(observer.last_prediction['selected_prediction_frame_age'],.03)
+40:         self.assertAlmostEqual(observer.last_prediction['camera_age_at_inference_end'],.83)
+44:         observer=LiveObservation.__new__(LiveObservation);observer.url='http://unused'
+45:         with patch('live_observation.time.monotonic',return_value=10.5),patch('live_observation.urlopen') as request:
+46:             with self.assertRaises(ValueError):observer.predict(b'image','openvla',selected_frame_receive=10.)
+47:             request.assert_not_called()
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/real_trials/20261105_163952_zed_isolation_sequence/parameters_before.yaml
+54:       camera_max_reconnect: 5
+55:       camera_model: zed2i
+56:       camera_name: zed
+57:       camera_timeout_sec: 5
+58:       enable_image_validity_check: 1
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/real_trials/20261105_163952_zed_isolation_sequence/parameters_after.yaml
+54:       camera_max_reconnect: 5
+55:       camera_model: zed2i
+56:       camera_name: zed
+57:       camera_timeout_sec: 5
+58:       enable_image_validity_check: 1
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/real_trials/20261106_155713_current_camera_three_cases/analysis_code.py
+1: import json, re, statistics, shutil
+2: from pathlib import Path
+3: p=Path('/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/real_trials/20261106_155713_current_camera_three_cases')
+4: result={'physical_commands':0,'existing_processes_restarted':False,'configuration_changed':False,'cases':[]}
+5: for d in [p/'A_camera_server_idle',p/'B_camera_repeated_inference',p/'C_inference_action_preparation_no_dispatch']:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/real_trials/20261106_171214_current_camera_three_cases/analysis_code.py
+1: import json, re, statistics, shutil, sys
+2: from pathlib import Path
+3: p=Path('/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/real_trials/20261106_155713_current_camera_three_cases')
+4: if len(sys.argv)>1:p=Path(sys.argv[1]).resolve()
+5: result={'physical_commands':0,'existing_processes_restarted':False,'configuration_changed':False,'cases':[]}
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/real_trials/20261106_162035_current_camera_three_cases/analysis_code.py
+1: import json, re, statistics, shutil, sys
+2: from pathlib import Path
+3: p=Path('/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/real_trials/20261106_155713_current_camera_three_cases')
+4: if len(sys.argv)>1:p=Path(sys.argv[1]).resolve()
+5: result={'physical_commands':0,'existing_processes_restarted':False,'configuration_changed':False,'cases':[]}
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/real_trials/20261030_zed_fps30_001/parameters_before.yaml
+54:       camera_max_reconnect: 5
+55:       camera_model: zed2i
+56:       camera_name: zed
+57:       camera_timeout_sec: 5
+58:       enable_image_validity_check: 1
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/real_trials/20261030_zed_fps30_001/parameters_after.yaml
+54:       camera_max_reconnect: 5
+55:       camera_model: zed2i
+56:       camera_name: zed
+57:       camera_timeout_sec: 5
+58:       enable_image_validity_check: 1
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/14_real_rollout_integration/real_trials/20261030_zed_fps30_001/parameters_fps30_override.yaml
+41:       camera_max_reconnect: 5
+42:       camera_model: zed2i
+43:       camera_name: zed
+44:       camera_timeout_sec: 5
+45:       enable_image_validity_check: 1
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/tests/test_command_disabled_runtime.py
+16:   r=CommandDisabledPolicyRuntime('openvla',operator_confirmed_initial_open=True).evaluate([0,0,0,0,0,0,.9],action_id='a',source_monotonic=1,now_monotonic=1,phase='alignment',**POSE)
+17:   self.assertIn('premature_gripper_close',r['technical_blockers']);self.assertTrue(r['hold_required'])
+18:   r=CommandDisabledPolicyRuntime('openvla',operator_confirmed_initial_open=True).evaluate([0]*7,action_id='b',source_monotonic=1,now_monotonic=1,phase='alignment',camera_ok=False,**POSE)
+19:   self.assertIn('camera_failure',r['technical_blockers']);self.assertFalse(r['command_issued'])
+20:  def test_no_delivery_capability(self):
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/tests/test_gate1_shadow.py
+25:    with logmod.FsyncJsonlLogger(path) as logger:
+26:     c=core.SubscriberOnlyShadowCore(cfg,logger)
+27:     r=c.record(image_bytes=b'abc',camera_source_timestamp=1,camera_clock_domain='camera',receive_monotonic_timestamp=2,receive_ros_timestamp=3,joint_state={},tcp_pose={},predictions={'openvla':{'action':[0]*7,'chunk_id':'o1'},'oft':{'actions':[[0]*7 for _ in range(5)],'chunk_id':'f1'}})
+28:    self.assertIsNone(r['executed_action']);self.assertIsNone(r['robot_delivered_command']);self.assertFalse(r['command_issued']);self.assertEqual(r['predictions']['oft']['chunk_size'],5);self.assertEqual(len(path.read_text().splitlines()),1)
+29:  def test_nan_timeout_duplicate(self):
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/15_valid_invalid_rollout_policy/run_live_prediction_batch.py
+262:     write_json(output/'valid_action_distribution.json',distribution(all_valid_predictions))
+263:     (output/'PREDICTION_ONLY_BATCH_REPORT.md').write_text('# Live prediction-only batch\n\n'+
+264:         'Real camera, JointState and OpenVLA; persistent subscribers. No command clients or sinks.\n\n'+
+265:         'Normal completion has runtime_status=VALID, status=null and task_success=null; no physical task outcome.\n'+
+266:         'INVALID is terminal; no further inference is dispatched. Already in-flight replies are retained separately.\n'+
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/15_valid_invalid_rollout_policy/summarize_real_action_distribution.py
+37:     text=f'''# Real OpenVLA action distribution — prediction only
+38: 
+39: Attempts {summary['attempts']}; inference requests {summary['inference_requests']}; valid {len(rows)}; invalid {summary['invalid_predictions']}; preflight rejected {summary['preflight_rejections']}. Physical commands **0**. Samples are real ZED 1280x720 bgra8 -> RGB -> JPEG, OpenVLA step8130 K1 dim7 proprio=false. Strict identity verified at startup; unchanged identity checked before each request. REAL/AUTO/STANDBY scalar read-only responses refreshed before every request. Start-pose error <=0.5 degrees checked each time. JointState and camera use the same persistent subscribers throughout. JointState events 0, runtime fault null. Source/model hashes and camera stamps are all independently audited in sample_integrity_audit.json.
+40: 
+41: ## Distribution
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/16_jointstate_transport_diagnostics/compare_zed_fps_cases.py
+24:     limitations=['Single before/after comparison, not proof that FPS alone causally explains all differences. ZED restart/time/automatic ISP state may contribute.',
+25:         'Camera is left running at 30 FPS with a trial-specific override; original production YAML is unchanged.',
+26:         'No OpenVLA inference load was added. No image-corruption detector or full physical readiness validation was run.'])
+27: (case/'fps_comparison.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2),flush=True)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/rollout_ver2/controller/validate_observation.py
+13: from controller.observation import preprocess_observation, processor_tensor
+14: 
+15: IMAGE = Path("/home/ubuntu/a0509_vla_linux_field_bundle_20260903/validation/preflight/input.jpg")
+16: 
+17: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/phase12_real_policy_rollout/rollout_ver2/controller/test_observation.py
+12:                                     processor_tensor)
+13: 
+14: IMAGE = "/home/ubuntu/a0509_vla_linux_field_bundle_20260903/validation/preflight/input.jpg"
+15: 
+16: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/scripts/run_episode001_sim2real_gpu_pipeline.sh
+76:       --input "${SIM_IMAGE}" \
+77:       --domain sim \
+78:       --label sim_home_left_camera \
+79:       --instruction "Pick up the orange cube." \
+80:       --target-color orange \
+142:       --image-input "${SIM_IMAGE}" \
+143:       --domain sim \
+144:       --label sim_home_left_camera \
+145:       --instruction "Pick up the orange cube." \
+146:       --output-dir "${OUT_ROOT}/sim_home_left_oft_features" \
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/text_to_video_synthesis/pipeline_text_to_video_zero.py
+768:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+769:             image, has_nsfw_concept = self.safety_checker(
+770:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+771:             )
+772:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/ledits_pp/pipeline_leditspp_stable_diffusion.py
+397:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+398:             image, has_nsfw_concept = self.safety_checker(
+399:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+400:             )
+401:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_diffedit/pipeline_stable_diffusion_diffedit.py
+599:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+600:             image, has_nsfw_concept = self.safety_checker(
+601:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+602:             )
+603:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_k_diffusion/pipeline_stable_diffusion_k_diffusion.py
+374:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+375:             image, has_nsfw_concept = self.safety_checker(
+376:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+377:             )
+378:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_safe/pipeline_stable_diffusion_safe.py
+314:             safety_checker_input = self.feature_extractor(self.numpy_to_pil(image), return_tensors="pt").to(device)
+315:             image, has_nsfw_concept = self.safety_checker(
+316:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+317:             )
+318:             flagged_images = np.zeros((2, *image.shape[1:]))
+485: 
+486:         if not isinstance(image, torch.Tensor):
+487:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+488: 
+489:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/hunyuandit/pipeline_hunyuandit.py
+416:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+417:             image, has_nsfw_concept = self.safety_checker(
+418:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+419:             )
+420:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_sag/pipeline_stable_diffusion_sag.py
+383: 
+384:         if not isinstance(image, torch.Tensor):
+385:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+386: 
+387:         image = image.to(device=device, dtype=dtype)
+448:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+449:             image, has_nsfw_concept = self.safety_checker(
+450:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+451:             )
+452:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_sd_xl.py
+531: 
+532:         if not isinstance(image, torch.Tensor):
+533:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+534: 
+535:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_inpaint_sd_xl.py
+510: 
+511:         if not isinstance(image, torch.Tensor):
+512:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+513: 
+514:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_img2img.py
+454: 
+455:         if not isinstance(image, torch.Tensor):
+456:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+457: 
+458:         image = image.to(device=device, dtype=dtype)
+531:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+532:             image, has_nsfw_concept = self.safety_checker(
+533:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+534:             )
+535:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_inpaint.py
+456: 
+457:         if not isinstance(image, torch.Tensor):
+458:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+459: 
+460:         image = image.to(device=device, dtype=dtype)
+533:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+534:             image, has_nsfw_concept = self.safety_checker(
+535:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+536:             )
+537:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet.py
+476: 
+477:         if not isinstance(image, torch.Tensor):
+478:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+479: 
+480:         image = image.to(device=device, dtype=dtype)
+553:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+554:             image, has_nsfw_concept = self.safety_checker(
+555:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+556:             )
+557:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_blip_diffusion.py
+214:             do_normalize=False,
+215:             return_tensors="pt",
+216:         )["pixel_values"].to(device)
+217:         image_batch_size = image.shape[0]
+218: 
+306:         reference_image = self.image_processor.preprocess(
+307:             reference_image, image_mean=self.config.mean, image_std=self.config.std, return_tensors="pt"
+308:         )["pixel_values"]
+309:         reference_image = reference_image.to(device)
+310: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_flax_controlnet.py
+210:         # safety_model_params should already be replicated when jit is True
+211:         pil_images = [Image.fromarray(image) for image in images]
+212:         features = self.feature_extractor(pil_images, return_tensors="np").pixel_values
+213: 
+214:         if jit:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_sd_xl_img2img.py
+103: 
+104:         >>> def get_depth_map(image):
+105:         ...     image = feature_extractor(images=image, return_tensors="pt").pixel_values.to("cuda")
+106:         ...     with torch.no_grad(), torch.autocast("cuda"):
+107:         ...         depth_map = depth_estimator(image).predicted_depth
+525: 
+526:         if not isinstance(image, torch.Tensor):
+527:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+528: 
+529:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py
+495:             image, nsfw_detected, watermark_detected = self.safety_checker(
+496:                 images=image,
+497:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+498:             )
+499:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py
+341:             image, nsfw_detected, watermark_detected = self.safety_checker(
+342:                 images=image,
+343:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+344:             )
+345:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py
+316:             image, nsfw_detected, watermark_detected = self.safety_checker(
+317:                 images=image,
+318:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+319:             )
+320:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py
+345:             image, nsfw_detected, watermark_detected = self.safety_checker(
+346:                 images=image,
+347:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+348:             )
+349:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py
+493:             image, nsfw_detected, watermark_detected = self.safety_checker(
+494:                 images=image,
+495:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+496:             )
+497:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py
+451:             image, nsfw_detected, watermark_detected = self.safety_checker(
+452:                 images=image,
+453:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+454:             )
+455:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_gligen/pipeline_stable_diffusion_gligen_text_image.py
+425:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+426:             image, has_nsfw_concept = self.safety_checker(
+427:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+428:             )
+429:         return image, has_nsfw_concept
+585:                 return None
+586:             inputs = self.processor(images=[input], return_tensors="pt").to(device)
+587:             inputs["pixel_values"] = inputs["pixel_values"].to(self.image_encoder.dtype)
+588: 
+589:             outputs = self.image_encoder(**inputs)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_gligen/pipeline_stable_diffusion_gligen.py
+400:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+401:             image, has_nsfw_concept = self.safety_checker(
+402:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+403:             )
+404:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/i2vgen_xl/pipeline_i2vgen_xl.py
+333:                 do_rescale=False,
+334:                 return_tensors="pt",
+335:             ).pixel_values
+336: 
+337:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/shap_e/pipeline_shap_e_img2img.py
+143: 
+144:         if not isinstance(image, torch.Tensor):
+145:             image = self.image_processor(image, return_tensors="pt").pixel_values[0].unsqueeze(0)
+146: 
+147:         image = image.to(dtype=self.image_encoder.dtype, device=device)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/unclip/pipeline_unclip_image_variation.py
+188:         if image_embeddings is None:
+189:             if not isinstance(image, torch.Tensor):
+190:                 image = self.feature_extractor(images=image, return_tensors="pt").pixel_values
+191: 
+192:             image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/kolors/pipeline_kolors_img2img.py
+385: 
+386:         if not isinstance(image, torch.Tensor):
+387:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+388: 
+389:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/kolors/pipeline_kolors.py
+365: 
+366:         if not isinstance(image, torch.Tensor):
+367:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+368: 
+369:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_cascade/pipeline_stable_cascade_prior.py
+253:         image_embeds = []
+254:         for image in images:
+255:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+256:             image = image.to(device=device, dtype=dtype)
+257:             image_embed = self.image_encoder(image).image_embeds.unsqueeze(1)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/paint_by_example/pipeline_paint_by_example.py
+225:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+226:             image, has_nsfw_concept = self.safety_checker(
+227:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+228:             )
+229:         return image, has_nsfw_concept
+370: 
+371:         if not isinstance(image, torch.Tensor):
+372:             image = self.feature_extractor(images=image, return_tensors="pt").pixel_values
+373: 
+374:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/paint_by_example/image_encoder.py
+36:         self.uncond_vector = nn.Parameter(torch.randn((1, 1, self.proj_size)))
+37: 
+38:     def forward(self, pixel_values, return_uncond_vector=False):
+39:         clip_output = self.model(pixel_values=pixel_values)
+40:         latent_states = clip_output.pooler_output
+41:         latent_states = self.mapper(latent_states[:, None])
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/semantic_stable_diffusion/pipeline_semantic_stable_diffusion.py
+103:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+104:             image, has_nsfw_concept = self.safety_checker(
+105:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+106:             )
+107:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/blip_diffusion/blip_image_processing.py
+82:     """
+83: 
+84:     model_input_names = ["pixel_values"]
+85: 
+86:     def __init__(
+295:         ]
+296: 
+297:         encoded_outputs = BatchFeature(data={"pixel_values": images}, tensor_type=return_tensors)
+298:         return encoded_outputs
+299: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/blip_diffusion/modeling_blip2.py
+118:         self.position_embedding = nn.Parameter(torch.randn(1, self.num_positions, self.embed_dim))
+119: 
+120:     def forward(self, pixel_values: torch.Tensor) -> torch.Tensor:
+121:         batch_size = pixel_values.shape[0]
+122:         target_dtype = self.patch_embedding.weight.dtype
+123:         patch_embeds = self.patch_embedding(pixel_values.to(dtype=target_dtype))  # shape = [*, width, grid, grid]
+124:         patch_embeds = patch_embeds.flatten(2).transpose(1, 2)
+125: 
+360: # Copy-pasted from transformers.models.blip.modeling_blip.BlipVisionModel with Blip->Blip2, BLIP->BLIP_2
+361: class Blip2VisionModel(Blip2PreTrainedModel):
+362:     main_input_name = "pixel_values"
+363:     config_class = Blip2VisionConfig
+364: 
+377:     def forward(
+378:         self,
+379:         pixel_values: Optional[torch.Tensor] = None,
+380:         output_attentions: Optional[bool] = None,
+381:         output_hidden_states: Optional[bool] = None,
+392:         return_dict = return_dict if return_dict is not None else self.config.use_return_dict
+393: 
+394:         if pixel_values is None:
+395:             raise ValueError("You have to specify pixel_values")
+396: 
+397:         hidden_states = self.embeddings(pixel_values)
+398:         hidden_states = self.pre_layernorm(hidden_states)
+399:         encoder_outputs = self.encoder(
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/blip_diffusion/pipeline_blip_diffusion.py
+258:         reference_image = self.image_processor.preprocess(
+259:             reference_image, image_mean=self.config.mean, image_std=self.config.std, return_tensors="pt"
+260:         )["pixel_values"]
+261:         reference_image = reference_image.to(device)
+262: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_sd_xl.py
+518: 
+519:         if not isinstance(image, torch.Tensor):
+520:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+521: 
+522:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_sd.py
+464: 
+465:         if not isinstance(image, torch.Tensor):
+466:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+467: 
+468:         image = image.to(device=device, dtype=dtype)
+541:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+542:             image, has_nsfw_concept = self.safety_checker(
+543:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+544:             )
+545:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_kolors.py
+382: 
+383:         if not isinstance(image, torch.Tensor):
+384:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+385: 
+386:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_sd_xl_inpaint.py
+323: 
+324:         if not isinstance(image, torch.Tensor):
+325:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+326: 
+327:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_controlnet_sd.py
+450: 
+451:         if not isinstance(image, torch.Tensor):
+452:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+453: 
+454:         image = image.to(device=device, dtype=dtype)
+527:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+528:             image, has_nsfw_concept = self.safety_checker(
+529:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+530:             )
+531:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_controlnet_sd_xl.py
+538: 
+539:         if not isinstance(image, torch.Tensor):
+540:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+541: 
+542:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_sd_xl_img2img.py
+772: 
+773:         if not isinstance(image, torch.Tensor):
+774:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+775: 
+776:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_sd_animatediff.py
+341: 
+342:         if not isinstance(image, torch.Tensor):
+343:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+344: 
+345:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_hunyuandit.py
+426:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+427:             image, has_nsfw_concept = self.safety_checker(
+428:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+429:             )
+430:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/t2i_adapter/pipeline_stable_diffusion_xl_adapter.py
+525: 
+526:         if not isinstance(image, torch.Tensor):
+527:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+528: 
+529:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/t2i_adapter/pipeline_stable_diffusion_adapter.py
+491:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+492:             image, has_nsfw_concept = self.safety_checker(
+493:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+494:             )
+495:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deprecated/versatile_diffusion/pipeline_versatile_diffusion_dual_guided.py
+271:         # get prompt text embeddings
+272:         image_input = self.image_feature_extractor(images=prompt, return_tensors="pt")
+273:         pixel_values = image_input.pixel_values.to(device).to(self.image_encoder.dtype)
+274:         image_embeddings = self.image_encoder(pixel_values)
+275:         image_embeddings = normalize_embeddings(image_embeddings)
+276: 
+284:             uncond_images = [np.zeros((512, 512, 3)) + 0.5] * batch_size
+285:             uncond_images = self.image_feature_extractor(images=uncond_images, return_tensors="pt")
+286:             pixel_values = uncond_images.pixel_values.to(device).to(self.image_encoder.dtype)
+287:             negative_prompt_embeds = self.image_encoder(pixel_values)
+288:             negative_prompt_embeds = normalize_embeddings(negative_prompt_embeds)
+289: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deprecated/versatile_diffusion/pipeline_versatile_diffusion_image_variation.py
+113:         # get prompt text embeddings
+114:         image_input = self.image_feature_extractor(images=prompt, return_tensors="pt")
+115:         pixel_values = image_input.pixel_values.to(device).to(self.image_encoder.dtype)
+116:         image_embeddings = self.image_encoder(pixel_values)
+117:         image_embeddings = normalize_embeddings(image_embeddings)
+118: 
+144: 
+145:             uncond_images = self.image_feature_extractor(images=uncond_images, return_tensors="pt")
+146:             pixel_values = uncond_images.pixel_values.to(device).to(self.image_encoder.dtype)
+147:             negative_prompt_embeds = self.image_encoder(pixel_values)
+148:             negative_prompt_embeds = normalize_embeddings(negative_prompt_embeds)
+149: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_onnx_stable_diffusion_inpaint_legacy.py
+521:             safety_checker_input = self.feature_extractor(
+522:                 self.numpy_to_pil(image), return_tensors="np"
+523:             ).pixel_values.astype(image.dtype)
+524:             # There will throw an error if use safety_checker batchsize>1
+525:             images, has_nsfw_concept = [], []
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_stable_diffusion_model_editing.py
+383:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+384:             image, has_nsfw_concept = self.safety_checker(
+385:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+386:             )
+387:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_stable_diffusion_inpaint_legacy.py
+445:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+446:             image, has_nsfw_concept = self.safety_checker(
+447:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+448:             )
+449:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_stable_diffusion_pix2pix_zero.py
+597:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+598:             image, has_nsfw_concept = self.safety_checker(
+599:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+600:             )
+601:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_stable_diffusion_paradigms.py
+378:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+379:             image, has_nsfw_concept = self.safety_checker(
+380:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+381:             )
+382:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_cycle_diffusion.py
+544:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+545:             image, has_nsfw_concept = self.safety_checker(
+546:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+547:             )
+548:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deprecated/alt_diffusion/pipeline_alt_diffusion.py
+494: 
+495:         if not isinstance(image, torch.Tensor):
+496:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+497: 
+498:         image = image.to(device=device, dtype=dtype)
+524:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+525:             image, has_nsfw_concept = self.safety_checker(
+526:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+527:             )
+528:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/deprecated/alt_diffusion/pipeline_alt_diffusion_img2img.py
+534: 
+535:         if not isinstance(image, torch.Tensor):
+536:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+537: 
+538:         image = image.to(device=device, dtype=dtype)
+564:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+565:             image, has_nsfw_concept = self.safety_checker(
+566:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+567:             )
+568:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/animatediff/pipeline_animatediff_controlnet.py
+369: 
+370:         if not isinstance(image, torch.Tensor):
+371:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+372: 
+373:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/animatediff/pipeline_animatediff_video2video.py
+435: 
+436:         if not isinstance(image, torch.Tensor):
+437:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+438: 
+439:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/animatediff/pipeline_animatediff_sparsectrl.py
+383: 
+384:         if not isinstance(image, torch.Tensor):
+385:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+386: 
+387:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/animatediff/pipeline_animatediff.py
+331: 
+332:         if not isinstance(image, torch.Tensor):
+333:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+334: 
+335:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/animatediff/pipeline_animatediff_sdxl.py
+541: 
+542:         if not isinstance(image, torch.Tensor):
+543:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+544: 
+545:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_xl/pipeline_stable_diffusion_xl_inpaint.py
+331: 
+332:         if not isinstance(image, torch.Tensor):
+333:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+334: 
+335:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_xl/pipeline_stable_diffusion_xl.py
+512: 
+513:         if not isinstance(image, torch.Tensor):
+514:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+515: 
+516:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_xl/pipeline_stable_diffusion_xl_img2img.py
+763: 
+764:         if not isinstance(image, torch.Tensor):
+765:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+766: 
+767:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_video_diffusion/pipeline_stable_video_diffusion.py
+208:             do_rescale=False,
+209:             return_tensors="pt",
+210:         ).pixel_values
+211: 
+212:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/controlnet_hunyuandit/pipeline_hunyuandit_controlnet.py
+444:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+445:             image, has_nsfw_concept = self.safety_checker(
+446:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+447:             )
+448:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/controlnet_xs/pipeline_controlnet_xs.py
+413:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+414:             image, has_nsfw_concept = self.safety_checker(
+415:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+416:             )
+417:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_attend_and_excite/pipeline_stable_diffusion_attend_and_excite.py
+474:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+475:             image, has_nsfw_concept = self.safety_checker(
+476:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+477:             )
+478:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/latent_consistency_models/pipeline_latent_consistency_img2img.py
+418: 
+419:         if not isinstance(image, torch.Tensor):
+420:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+421: 
+422:         image = image.to(device=device, dtype=dtype)
+495:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+496:             image, has_nsfw_concept = self.safety_checker(
+497:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+498:             )
+499:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/latent_consistency_models/pipeline_latent_consistency_text2img.py
+402: 
+403:         if not isinstance(image, torch.Tensor):
+404:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+405: 
+406:         image = image.to(device=device, dtype=dtype)
+479:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+480:             image, has_nsfw_concept = self.safety_checker(
+481:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+482:             )
+483:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_panorama/pipeline_stable_diffusion_panorama.py
+444: 
+445:         if not isinstance(image, torch.Tensor):
+446:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+447: 
+448:         image = image.to(device=device, dtype=dtype)
+521:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+522:             image, has_nsfw_concept = self.safety_checker(
+523:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+524:             )
+525:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/kandinsky2_2/pipeline_kandinsky2_2_prior_emb2emb.py
+250:     ):
+251:         if not isinstance(image, torch.Tensor):
+252:             image = self.image_processor(image, return_tensors="pt").pixel_values.to(
+253:                 dtype=self.image_encoder.dtype, device=device
+254:             )
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/kandinsky2_2/pipeline_kandinsky2_2_prior.py
+207:                     cond = (
+208:                         self.image_processor(cond, return_tensors="pt")
+209:                         .pixel_values[0]
+210:                         .unsqueeze(0)
+211:                         .to(dtype=self.image_encoder.dtype, device=device)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_depth2img.py
+376:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+377:             image, has_nsfw_concept = self.safety_checker(
+378:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+379:             )
+380:         return image, has_nsfw_concept
+553: 
+554:         if depth_map is None:
+555:             pixel_values = self.feature_extractor(images=image, return_tensors="pt").pixel_values
+556:             pixel_values = pixel_values.to(device=device, dtype=dtype)
+557:             # The DPT-Hybrid model uses batch-norm layers which are not compatible with fp16.
+558:             # So we use `torch.autocast` here for half precision inference.
+566: 
+567:             with autocast_ctx:
+568:                 depth_map = self.depth_estimator(pixel_values).predicted_depth
+569:         else:
+570:             depth_map = depth_map.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_instruct_pix2pix.py
+634: 
+635:         if not isinstance(image, torch.Tensor):
+636:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+637: 
+638:         image = image.to(device=device, dtype=dtype)
+724:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+725:             image, has_nsfw_concept = self.safety_checker(
+726:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+727:             )
+728:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_flax_stable_diffusion_img2img.py
+196:         # safety_model_params should already be replicated when jit is True
+197:         pil_images = [Image.fromarray(image) for image in images]
+198:         features = self.feature_extractor(pil_images, return_tensors="np").pixel_values
+199: 
+200:         if jit:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_image_variation.py
+135: 
+136:         if not isinstance(image, torch.Tensor):
+137:             image = self.feature_extractor(images=image, return_tensors="pt").pixel_values
+138: 
+139:         image = image.to(device=device, dtype=dtype)
+167:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+168:             image, has_nsfw_concept = self.safety_checker(
+169:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+170:             )
+171:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion.py
+486: 
+487:         if not isinstance(image, torch.Tensor):
+488:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+489: 
+490:         image = image.to(device=device, dtype=dtype)
+561:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+562:             image, has_nsfw_concept = self.safety_checker(
+563:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+564:             )
+565:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_onnx_stable_diffusion_img2img.py
+528:             safety_checker_input = self.feature_extractor(
+529:                 self.numpy_to_pil(image), return_tensors="np"
+530:             ).pixel_values.astype(image.dtype)
+531:             # safety_checker does not support batched inputs yet
+532:             images, has_nsfw_concept = [], []
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_upscale.py
+160:             image, nsfw_detected, watermark_detected = self.safety_checker(
+161:                 images=image,
+162:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+163:             )
+164:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_onnx_stable_diffusion_upscale.py
+565:             safety_checker_input = self.feature_extractor(
+566:                 self.numpy_to_pil(image), return_tensors="np"
+567:             ).pixel_values.astype(image.dtype)
+568: 
+569:             images, has_nsfw_concept = [], []
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_unclip_img2img.py
+219:         if image_embeds is None:
+220:             if not isinstance(image, torch.Tensor):
+221:                 image = self.feature_extractor(images=image, return_tensors="pt").pixel_values
+222: 
+223:             image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_img2img.py
+530: 
+531:         if not isinstance(image, torch.Tensor):
+532:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+533: 
+534:         image = image.to(device=device, dtype=dtype)
+607:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+608:             image, has_nsfw_concept = self.safety_checker(
+609:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+610:             )
+611:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_flax_stable_diffusion_inpaint.py
+238:         # safety_model_params should already be replicated when jit is True
+239:         pil_images = [Image.fromarray(image) for image in images]
+240:         features = self.feature_extractor(pil_images, return_tensors="np").pixel_values
+241: 
+242:         if jit:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_inpaint.py
+479: 
+480:         if not isinstance(image, torch.Tensor):
+481:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+482: 
+483:         image = image.to(device=device, dtype=dtype)
+556:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+557:             image, has_nsfw_concept = self.safety_checker(
+558:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+559:             )
+560:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_onnx_stable_diffusion_inpaint.py
+542:             safety_checker_input = self.feature_extractor(
+543:                 self.numpy_to_pil(image), return_tensors="np"
+544:             ).pixel_values.astype(image.dtype)
+545:             # safety_checker does not support batched inputs yet
+546:             images, has_nsfw_concept = [], []
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_onnx_stable_diffusion.py
+440:             safety_checker_input = self.feature_extractor(
+441:                 self.numpy_to_pil(image), return_tensors="np"
+442:             ).pixel_values.astype(image.dtype)
+443: 
+444:             images, has_nsfw_concept = [], []
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_flax_stable_diffusion.py
+185:         # safety_model_params should already be replicated when jit is True
+186:         pil_images = [Image.fromarray(image) for image in images]
+187:         features = self.feature_extractor(pil_images, return_tensors="np").pixel_values
+188: 
+189:         if jit:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/stable_diffusion_ldm3d/pipeline_stable_diffusion_ldm3d.py
+468: 
+469:         if not isinstance(image, torch.Tensor):
+470:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+471: 
+472:         image = image.to(device=device, dtype=dtype)
+545:             safety_checker_input = self.feature_extractor(rgb_feature_extractor_input, return_tensors="pt").to(device)
+546:             image, has_nsfw_concept = self.safety_checker(
+547:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+548:             )
+549:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/kandinsky/pipeline_kandinsky_prior.py
+248:                     cond = (
+249:                         self.image_processor(cond, return_tensors="pt")
+250:                         .pixel_values[0]
+251:                         .unsqueeze(0)
+252:                         .to(dtype=self.image_encoder.dtype, device=device)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/diffusers/pipelines/pia/pipeline_pia.py
+387: 
+388:         if not isinstance(image, torch.Tensor):
+389:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+390: 
+391:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/networkx/algorithms/flow/boykovkolmogorov.py
+150:            https://doi.org/10.1109/TPAMI.2004.60
+151: 
+152:     .. [2] Vladimir Kolmogorov. Graph-based Algorithms for Multi-camera
+153:            Reconstruction Problem. PhD thesis, Cornell University, CS Department,
+154:            2003. pp. 109-114.
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/tensorflow_datasets/object_detection/waymo_open_dataset.py
+289:         )
+290: 
+291:       camera_name = open_dataset.CameraName.Name.Name(frame_image.name)
+292:       image_and_annotation["camera_" + camera_name] = {
+293:           "image": frame_image.image,
+294:           "labels": labels,
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/modeling_flax_utils.py
+179:           classes of the same architecture adding modules on top of the base model.
+180:         - **main_input_name** (`str`) -- The name of the principal input to the model (often `input_ids` for NLP
+181:           models, `pixel_values` for vision models and `input_values` for speech models).
+182:     """
+183: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/modeling_tf_outputs.py
+669:             <Tip warning={true}>
+670: 
+671:             The logits returned do not necessarily have the same size as the `pixel_values` passed as inputs. This is
+672:             to avoid doing two interpolations and lose some quality when a user needs to resize the logits to the
+673:             original image size as post-processing. You should always check your logits shape and resize as needed.
+706:             <Tip warning={true}>
+707: 
+708:             The logits returned do not necessarily have the same size as the `pixel_values` passed as inputs. This is
+709:             to avoid doing two interpolations and lose some quality when a user needs to resize the logits to the
+710:             original image size as post-processing. You should always check your logits shape and resize as needed.
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/modeling_utils.py
+1244:         - **is_parallelizable** (`bool`) -- A flag indicating whether this model supports model parallelization.
+1245:         - **main_input_name** (`str`) -- The name of the principal input to the model (often `input_ids` for NLP
+1246:           models, `pixel_values` for vision models and `input_values` for speech models).
+1247:     """
+1248: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/modeling_outputs.py
+1242:             <Tip warning={true}>
+1243: 
+1244:             The logits returned do not necessarily have the same size as the `pixel_values` passed as inputs. This is
+1245:             to avoid doing two interpolations and lose some quality when a user needs to resize the logits to the
+1246:             original image size as post-processing. You should always check your logits shape and resize as needed.
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/modeling_tf_utils.py
+1144:           classes of the same architecture adding modules on top of the base model.
+1145:         - **main_input_name** (`str`) -- The name of the principal input to the model (often `input_ids` for NLP
+1146:           models, `pixel_values` for vision models and `input_values` for speech models).
+1147:     """
+1148: 
+1334:                 if input_name in model_inputs:
+1335:                     sig[input_name] = tf.TensorSpec([None] * text_dims, tf.int32, name=input_name)
+1336:         if "pixel_values" in model_inputs:
+1337:             pixel_values_shape = [None, None, None, None]
+1338:             if hasattr(self.config, "vision_config"):
+1339:                 vision_config = self.config.vision_config
+1341:                 vision_config = self.config
+1342:             if hasattr(vision_config, "num_channels"):
+1343:                 pixel_values_shape[1] = vision_config.num_channels
+1344:             else:
+1345:                 raise NotImplementedError(
+1347:                 )
+1348:             if hasattr(vision_config, "image_size"):
+1349:                 pixel_values_shape[2] = pixel_values_shape[3] = vision_config.image_size
+1350:             elif hasattr(vision_config, "input_size"):
+1351:                 pixel_values_shape[2] = pixel_values_shape[3] = vision_config.input_size
+1352:             else:
+1353:                 raise NotImplementedError(
+1354:                     "Could not infer input image shape from config, please override input_signature to specify input shapes."
+1355:                 )
+1356:             sig["pixel_values"] = tf.TensorSpec(pixel_values_shape, tf.float32, name="pixel_values")
+1357:         if "input_features" in model_inputs:
+1358:             raise NotImplementedError("Audio models need a manually defined input_signature")
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/image_processing_utils.py
+58:     Args:
+59:         data (`dict`):
+60:             Dictionary of lists/arrays/tensors returned by the __call__ method ('pixel_values', etc.).
+61:         tensor_type (`Union[None, str, TensorType]`, *optional*):
+62:             You can give a tensor_type here to convert the lists of integers in PyTorch/TensorFlow/Numpy Tensors at
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/generation/utils.py
+1316:                 method initializes it with `bos_token_id` and a batch size of 1. For decoder-only models `inputs`
+1317:                 should be in the format of `input_ids`. For encoder-decoder models *inputs* can represent any of
+1318:                 `input_ids`, `input_values`, `input_features`, or `pixel_values`.
+1319:             generation_config (`~generation.GenerationConfig`, *optional*):
+1320:                 The generation configuration to be used as base parametrization for the generation call. `**kwargs`
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/generation/tf_utils.py
+670:                 method initializes it with `bos_token_id` and a batch size of 1. For decoder-only models `inputs`
+671:                 should of in the format of `input_ids`. For encoder-decoder models *inputs* can represent any of
+672:                 `input_ids`, `input_values`, `input_features`, or `pixel_values`.
+673:             generation_config (`~generation.GenerationConfig`, *optional*):
+674:                 The generation configuration to be used as base parametrization for the generation call. `**kwargs`
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/utils/backbone_utils.py
+229:     def forward(
+230:         self,
+231:         pixel_values,
+232:         output_hidden_states: Optional[bool] = None,
+233:         output_attentions: Optional[bool] = None,
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/utils/fx.py
+850:                     f"Generating the dummy input named {input_name} for {model_class_name} is not supported yet."
+851:                 )
+852:         elif "pixel_values" in input_name:
+853:             batch_size = shape[0]
+854:             image_size = getattr(model.config, "image_size", None)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/commands/pt_to_tf.py
+234:                 }
+235:             )
+236:         if "pixel_values" in model_forward_signature:
+237:             sample_images = load_dataset("cifar10", "plain_text", split="test")[:2]["img"]
+238:             processor_inputs.update({"images": sample_images})
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/onnx/config.py
+372:             return dict(preprocessor(dummy_input, return_tensors=framework))
+373:         elif isinstance(preprocessor, ImageProcessingMixin):
+374:             if preprocessor.model_input_names[0] != "pixel_values":
+375:                 raise ValueError(
+376:                     f"The `preprocessor` is an image processor ({preprocessor.__class__.__name__}) and expects"
+377:                     f' `model_input_names[0]` to be "pixel_values", but got {preprocessor.model_input_names[0]}'
+378:                 )
+379:             # If dynamic axis (-1) we forward with a fixed dimension of 2 samples to avoid optimizations made by ONNX
+381:             dummy_input = self._generate_dummy_images(batch_size, num_channels, image_height, image_width)
+382:             return dict(preprocessor(images=dummy_input, return_tensors=framework))
+383:         elif isinstance(preprocessor, FeatureExtractionMixin) and preprocessor.model_input_names[0] == "pixel_values":
+384:             # If dynamic axis (-1) we forward with a fixed dimension of 2 samples to avoid optimizations made by ONNX
+385:             batch_size = compute_effective_axis_dimension(batch_size, fixed_dimension=OnnxConfig.default_fixed_batch)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/tools/document_question_answering.py
+53:             prompt, add_special_tokens=False, return_tensors="pt"
+54:         ).input_ids
+55:         pixel_values = self.pre_processor(document, return_tensors="pt").pixel_values
+56: 
+57:         return {"decoder_input_ids": decoder_input_ids, "pixel_values": pixel_values}
+58: 
+59:     def forward(self, inputs):
+60:         return self.model.generate(
+61:             inputs["pixel_values"].to(self.device),
+62:             decoder_input_ids=inputs["decoder_input_ids"].to(self.device),
+63:             max_length=self.model.decoder.config.max_position_embeddings,
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/pipelines/base.py
+91:         shape = items[0][key].shape
+92:         dim = len(shape)
+93:         if key in ["pixel_values", "image"]:
+94:             # This is probable image so padding shouldn't be necessary
+95:             # B, C, H, W
+183:                 else:
+184:                     _padding_value = t_padding_value
+185:             elif key in {"input_values", "pixel_values", "input_features"}:
+186:                 _padding_value = f_padding_value
+187:             elif key in {"p_mask", "special_tokens_mask"}:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/pipelines/document_question_answering.py
+333:             # Adapted from https://huggingface.co/spaces/nielsr/donut-docvqa/blob/main/app.py
+334:             encoding = {
+335:                 "inputs": image_features["pixel_values"],
+336:                 "decoder_input_ids": self.tokenizer(
+337:                     task_prompt, add_special_tokens=False, return_tensors=self.framework
+380:                 if self.framework == "pt":
+381:                     span_encoding = {k: torch.tensor(v[span_idx : span_idx + 1]) for (k, v) in encoding.items()}
+382:                     if "pixel_values" in image_features:
+383:                         span_encoding["image"] = image_features["pixel_values"]
+384:                 else:
+385:                     raise ValueError("Unsupported: Tensorflow preprocessing for DocumentQuestionAnsweringPipeline")
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib/python3.10/site-packages/transformers/pipelines/mask_generation.py
+188:                 with inference_context():
+189:                     model_inputs = self._ensure_tensor_on_device(model_inputs, device=self.device)
+190:                     image_embeddings = self.model.get_image_embeddings(model_inputs.pop("pixel_values"))
+191:                     model_inputs["image_embeddings"] = image_embeddings
+192: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/text_to_video_synthesis/pipeline_text_to_video_zero.py
+768:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+769:             image, has_nsfw_concept = self.safety_checker(
+770:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+771:             )
+772:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/ledits_pp/pipeline_leditspp_stable_diffusion.py
+397:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+398:             image, has_nsfw_concept = self.safety_checker(
+399:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+400:             )
+401:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_diffedit/pipeline_stable_diffusion_diffedit.py
+599:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+600:             image, has_nsfw_concept = self.safety_checker(
+601:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+602:             )
+603:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_k_diffusion/pipeline_stable_diffusion_k_diffusion.py
+374:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+375:             image, has_nsfw_concept = self.safety_checker(
+376:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+377:             )
+378:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_safe/pipeline_stable_diffusion_safe.py
+314:             safety_checker_input = self.feature_extractor(self.numpy_to_pil(image), return_tensors="pt").to(device)
+315:             image, has_nsfw_concept = self.safety_checker(
+316:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+317:             )
+318:             flagged_images = np.zeros((2, *image.shape[1:]))
+485: 
+486:         if not isinstance(image, torch.Tensor):
+487:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+488: 
+489:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/hunyuandit/pipeline_hunyuandit.py
+416:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+417:             image, has_nsfw_concept = self.safety_checker(
+418:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+419:             )
+420:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_sag/pipeline_stable_diffusion_sag.py
+383: 
+384:         if not isinstance(image, torch.Tensor):
+385:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+386: 
+387:         image = image.to(device=device, dtype=dtype)
+448:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+449:             image, has_nsfw_concept = self.safety_checker(
+450:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+451:             )
+452:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_sd_xl.py
+531: 
+532:         if not isinstance(image, torch.Tensor):
+533:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+534: 
+535:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_inpaint_sd_xl.py
+510: 
+511:         if not isinstance(image, torch.Tensor):
+512:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+513: 
+514:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_img2img.py
+454: 
+455:         if not isinstance(image, torch.Tensor):
+456:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+457: 
+458:         image = image.to(device=device, dtype=dtype)
+531:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+532:             image, has_nsfw_concept = self.safety_checker(
+533:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+534:             )
+535:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_inpaint.py
+456: 
+457:         if not isinstance(image, torch.Tensor):
+458:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+459: 
+460:         image = image.to(device=device, dtype=dtype)
+533:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+534:             image, has_nsfw_concept = self.safety_checker(
+535:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+536:             )
+537:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet.py
+476: 
+477:         if not isinstance(image, torch.Tensor):
+478:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+479: 
+480:         image = image.to(device=device, dtype=dtype)
+553:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+554:             image, has_nsfw_concept = self.safety_checker(
+555:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+556:             )
+557:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_blip_diffusion.py
+214:             do_normalize=False,
+215:             return_tensors="pt",
+216:         )["pixel_values"].to(device)
+217:         image_batch_size = image.shape[0]
+218: 
+306:         reference_image = self.image_processor.preprocess(
+307:             reference_image, image_mean=self.config.mean, image_std=self.config.std, return_tensors="pt"
+308:         )["pixel_values"]
+309:         reference_image = reference_image.to(device)
+310: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_flax_controlnet.py
+210:         # safety_model_params should already be replicated when jit is True
+211:         pil_images = [Image.fromarray(image) for image in images]
+212:         features = self.feature_extractor(pil_images, return_tensors="np").pixel_values
+213: 
+214:         if jit:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/controlnet/pipeline_controlnet_sd_xl_img2img.py
+103: 
+104:         >>> def get_depth_map(image):
+105:         ...     image = feature_extractor(images=image, return_tensors="pt").pixel_values.to("cuda")
+106:         ...     with torch.no_grad(), torch.autocast("cuda"):
+107:         ...         depth_map = depth_estimator(image).predicted_depth
+525: 
+526:         if not isinstance(image, torch.Tensor):
+527:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+528: 
+529:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py
+495:             image, nsfw_detected, watermark_detected = self.safety_checker(
+496:                 images=image,
+497:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+498:             )
+499:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py
+341:             image, nsfw_detected, watermark_detected = self.safety_checker(
+342:                 images=image,
+343:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+344:             )
+345:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py
+316:             image, nsfw_detected, watermark_detected = self.safety_checker(
+317:                 images=image,
+318:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+319:             )
+320:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py
+345:             image, nsfw_detected, watermark_detected = self.safety_checker(
+346:                 images=image,
+347:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+348:             )
+349:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py
+493:             image, nsfw_detected, watermark_detected = self.safety_checker(
+494:                 images=image,
+495:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+496:             )
+497:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py
+451:             image, nsfw_detected, watermark_detected = self.safety_checker(
+452:                 images=image,
+453:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+454:             )
+455:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_gligen/pipeline_stable_diffusion_gligen_text_image.py
+425:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+426:             image, has_nsfw_concept = self.safety_checker(
+427:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+428:             )
+429:         return image, has_nsfw_concept
+585:                 return None
+586:             inputs = self.processor(images=[input], return_tensors="pt").to(device)
+587:             inputs["pixel_values"] = inputs["pixel_values"].to(self.image_encoder.dtype)
+588: 
+589:             outputs = self.image_encoder(**inputs)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_gligen/pipeline_stable_diffusion_gligen.py
+400:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+401:             image, has_nsfw_concept = self.safety_checker(
+402:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+403:             )
+404:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/i2vgen_xl/pipeline_i2vgen_xl.py
+333:                 do_rescale=False,
+334:                 return_tensors="pt",
+335:             ).pixel_values
+336: 
+337:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/shap_e/pipeline_shap_e_img2img.py
+143: 
+144:         if not isinstance(image, torch.Tensor):
+145:             image = self.image_processor(image, return_tensors="pt").pixel_values[0].unsqueeze(0)
+146: 
+147:         image = image.to(dtype=self.image_encoder.dtype, device=device)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/unclip/pipeline_unclip_image_variation.py
+188:         if image_embeddings is None:
+189:             if not isinstance(image, torch.Tensor):
+190:                 image = self.feature_extractor(images=image, return_tensors="pt").pixel_values
+191: 
+192:             image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/kolors/pipeline_kolors_img2img.py
+385: 
+386:         if not isinstance(image, torch.Tensor):
+387:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+388: 
+389:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/kolors/pipeline_kolors.py
+365: 
+366:         if not isinstance(image, torch.Tensor):
+367:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+368: 
+369:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_cascade/pipeline_stable_cascade_prior.py
+253:         image_embeds = []
+254:         for image in images:
+255:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+256:             image = image.to(device=device, dtype=dtype)
+257:             image_embed = self.image_encoder(image).image_embeds.unsqueeze(1)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/paint_by_example/pipeline_paint_by_example.py
+225:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+226:             image, has_nsfw_concept = self.safety_checker(
+227:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+228:             )
+229:         return image, has_nsfw_concept
+370: 
+371:         if not isinstance(image, torch.Tensor):
+372:             image = self.feature_extractor(images=image, return_tensors="pt").pixel_values
+373: 
+374:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/paint_by_example/image_encoder.py
+36:         self.uncond_vector = nn.Parameter(torch.randn((1, 1, self.proj_size)))
+37: 
+38:     def forward(self, pixel_values, return_uncond_vector=False):
+39:         clip_output = self.model(pixel_values=pixel_values)
+40:         latent_states = clip_output.pooler_output
+41:         latent_states = self.mapper(latent_states[:, None])
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/semantic_stable_diffusion/pipeline_semantic_stable_diffusion.py
+103:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+104:             image, has_nsfw_concept = self.safety_checker(
+105:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+106:             )
+107:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/blip_diffusion/blip_image_processing.py
+82:     """
+83: 
+84:     model_input_names = ["pixel_values"]
+85: 
+86:     def __init__(
+295:         ]
+296: 
+297:         encoded_outputs = BatchFeature(data={"pixel_values": images}, tensor_type=return_tensors)
+298:         return encoded_outputs
+299: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/blip_diffusion/modeling_blip2.py
+118:         self.position_embedding = nn.Parameter(torch.randn(1, self.num_positions, self.embed_dim))
+119: 
+120:     def forward(self, pixel_values: torch.Tensor) -> torch.Tensor:
+121:         batch_size = pixel_values.shape[0]
+122:         target_dtype = self.patch_embedding.weight.dtype
+123:         patch_embeds = self.patch_embedding(pixel_values.to(dtype=target_dtype))  # shape = [*, width, grid, grid]
+124:         patch_embeds = patch_embeds.flatten(2).transpose(1, 2)
+125: 
+360: # Copy-pasted from transformers.models.blip.modeling_blip.BlipVisionModel with Blip->Blip2, BLIP->BLIP_2
+361: class Blip2VisionModel(Blip2PreTrainedModel):
+362:     main_input_name = "pixel_values"
+363:     config_class = Blip2VisionConfig
+364: 
+377:     def forward(
+378:         self,
+379:         pixel_values: Optional[torch.Tensor] = None,
+380:         output_attentions: Optional[bool] = None,
+381:         output_hidden_states: Optional[bool] = None,
+392:         return_dict = return_dict if return_dict is not None else self.config.use_return_dict
+393: 
+394:         if pixel_values is None:
+395:             raise ValueError("You have to specify pixel_values")
+396: 
+397:         hidden_states = self.embeddings(pixel_values)
+398:         hidden_states = self.pre_layernorm(hidden_states)
+399:         encoder_outputs = self.encoder(
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/blip_diffusion/pipeline_blip_diffusion.py
+258:         reference_image = self.image_processor.preprocess(
+259:             reference_image, image_mean=self.config.mean, image_std=self.config.std, return_tensors="pt"
+260:         )["pixel_values"]
+261:         reference_image = reference_image.to(device)
+262: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_sd_xl.py
+518: 
+519:         if not isinstance(image, torch.Tensor):
+520:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+521: 
+522:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_sd.py
+464: 
+465:         if not isinstance(image, torch.Tensor):
+466:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+467: 
+468:         image = image.to(device=device, dtype=dtype)
+541:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+542:             image, has_nsfw_concept = self.safety_checker(
+543:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+544:             )
+545:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_kolors.py
+382: 
+383:         if not isinstance(image, torch.Tensor):
+384:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+385: 
+386:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_sd_xl_inpaint.py
+323: 
+324:         if not isinstance(image, torch.Tensor):
+325:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+326: 
+327:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_controlnet_sd.py
+450: 
+451:         if not isinstance(image, torch.Tensor):
+452:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+453: 
+454:         image = image.to(device=device, dtype=dtype)
+527:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+528:             image, has_nsfw_concept = self.safety_checker(
+529:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+530:             )
+531:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_controlnet_sd_xl.py
+538: 
+539:         if not isinstance(image, torch.Tensor):
+540:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+541: 
+542:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_sd_xl_img2img.py
+772: 
+773:         if not isinstance(image, torch.Tensor):
+774:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+775: 
+776:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_sd_animatediff.py
+341: 
+342:         if not isinstance(image, torch.Tensor):
+343:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+344: 
+345:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/pag/pipeline_pag_hunyuandit.py
+426:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+427:             image, has_nsfw_concept = self.safety_checker(
+428:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+429:             )
+430:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/t2i_adapter/pipeline_stable_diffusion_xl_adapter.py
+525: 
+526:         if not isinstance(image, torch.Tensor):
+527:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+528: 
+529:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/t2i_adapter/pipeline_stable_diffusion_adapter.py
+491:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+492:             image, has_nsfw_concept = self.safety_checker(
+493:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+494:             )
+495:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deprecated/versatile_diffusion/pipeline_versatile_diffusion_dual_guided.py
+271:         # get prompt text embeddings
+272:         image_input = self.image_feature_extractor(images=prompt, return_tensors="pt")
+273:         pixel_values = image_input.pixel_values.to(device).to(self.image_encoder.dtype)
+274:         image_embeddings = self.image_encoder(pixel_values)
+275:         image_embeddings = normalize_embeddings(image_embeddings)
+276: 
+284:             uncond_images = [np.zeros((512, 512, 3)) + 0.5] * batch_size
+285:             uncond_images = self.image_feature_extractor(images=uncond_images, return_tensors="pt")
+286:             pixel_values = uncond_images.pixel_values.to(device).to(self.image_encoder.dtype)
+287:             negative_prompt_embeds = self.image_encoder(pixel_values)
+288:             negative_prompt_embeds = normalize_embeddings(negative_prompt_embeds)
+289: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deprecated/versatile_diffusion/pipeline_versatile_diffusion_image_variation.py
+113:         # get prompt text embeddings
+114:         image_input = self.image_feature_extractor(images=prompt, return_tensors="pt")
+115:         pixel_values = image_input.pixel_values.to(device).to(self.image_encoder.dtype)
+116:         image_embeddings = self.image_encoder(pixel_values)
+117:         image_embeddings = normalize_embeddings(image_embeddings)
+118: 
+144: 
+145:             uncond_images = self.image_feature_extractor(images=uncond_images, return_tensors="pt")
+146:             pixel_values = uncond_images.pixel_values.to(device).to(self.image_encoder.dtype)
+147:             negative_prompt_embeds = self.image_encoder(pixel_values)
+148:             negative_prompt_embeds = normalize_embeddings(negative_prompt_embeds)
+149: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_onnx_stable_diffusion_inpaint_legacy.py
+521:             safety_checker_input = self.feature_extractor(
+522:                 self.numpy_to_pil(image), return_tensors="np"
+523:             ).pixel_values.astype(image.dtype)
+524:             # There will throw an error if use safety_checker batchsize>1
+525:             images, has_nsfw_concept = [], []
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_stable_diffusion_model_editing.py
+383:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+384:             image, has_nsfw_concept = self.safety_checker(
+385:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+386:             )
+387:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_stable_diffusion_inpaint_legacy.py
+445:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+446:             image, has_nsfw_concept = self.safety_checker(
+447:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+448:             )
+449:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_stable_diffusion_pix2pix_zero.py
+597:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+598:             image, has_nsfw_concept = self.safety_checker(
+599:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+600:             )
+601:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_stable_diffusion_paradigms.py
+378:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+379:             image, has_nsfw_concept = self.safety_checker(
+380:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+381:             )
+382:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deprecated/stable_diffusion_variants/pipeline_cycle_diffusion.py
+544:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+545:             image, has_nsfw_concept = self.safety_checker(
+546:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+547:             )
+548:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deprecated/alt_diffusion/pipeline_alt_diffusion.py
+494: 
+495:         if not isinstance(image, torch.Tensor):
+496:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+497: 
+498:         image = image.to(device=device, dtype=dtype)
+524:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+525:             image, has_nsfw_concept = self.safety_checker(
+526:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+527:             )
+528:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/deprecated/alt_diffusion/pipeline_alt_diffusion_img2img.py
+534: 
+535:         if not isinstance(image, torch.Tensor):
+536:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+537: 
+538:         image = image.to(device=device, dtype=dtype)
+564:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+565:             image, has_nsfw_concept = self.safety_checker(
+566:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+567:             )
+568:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/animatediff/pipeline_animatediff_controlnet.py
+369: 
+370:         if not isinstance(image, torch.Tensor):
+371:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+372: 
+373:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/animatediff/pipeline_animatediff_video2video.py
+435: 
+436:         if not isinstance(image, torch.Tensor):
+437:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+438: 
+439:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/animatediff/pipeline_animatediff_sparsectrl.py
+383: 
+384:         if not isinstance(image, torch.Tensor):
+385:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+386: 
+387:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/animatediff/pipeline_animatediff.py
+331: 
+332:         if not isinstance(image, torch.Tensor):
+333:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+334: 
+335:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/animatediff/pipeline_animatediff_sdxl.py
+541: 
+542:         if not isinstance(image, torch.Tensor):
+543:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+544: 
+545:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_xl/pipeline_stable_diffusion_xl_inpaint.py
+331: 
+332:         if not isinstance(image, torch.Tensor):
+333:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+334: 
+335:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_xl/pipeline_stable_diffusion_xl.py
+512: 
+513:         if not isinstance(image, torch.Tensor):
+514:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+515: 
+516:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_xl/pipeline_stable_diffusion_xl_img2img.py
+763: 
+764:         if not isinstance(image, torch.Tensor):
+765:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+766: 
+767:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_video_diffusion/pipeline_stable_video_diffusion.py
+208:             do_rescale=False,
+209:             return_tensors="pt",
+210:         ).pixel_values
+211: 
+212:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/controlnet_hunyuandit/pipeline_hunyuandit_controlnet.py
+444:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+445:             image, has_nsfw_concept = self.safety_checker(
+446:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+447:             )
+448:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/controlnet_xs/pipeline_controlnet_xs.py
+413:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+414:             image, has_nsfw_concept = self.safety_checker(
+415:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+416:             )
+417:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_attend_and_excite/pipeline_stable_diffusion_attend_and_excite.py
+474:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+475:             image, has_nsfw_concept = self.safety_checker(
+476:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+477:             )
+478:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/latent_consistency_models/pipeline_latent_consistency_img2img.py
+418: 
+419:         if not isinstance(image, torch.Tensor):
+420:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+421: 
+422:         image = image.to(device=device, dtype=dtype)
+495:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+496:             image, has_nsfw_concept = self.safety_checker(
+497:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+498:             )
+499:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/latent_consistency_models/pipeline_latent_consistency_text2img.py
+402: 
+403:         if not isinstance(image, torch.Tensor):
+404:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+405: 
+406:         image = image.to(device=device, dtype=dtype)
+479:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+480:             image, has_nsfw_concept = self.safety_checker(
+481:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+482:             )
+483:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_panorama/pipeline_stable_diffusion_panorama.py
+444: 
+445:         if not isinstance(image, torch.Tensor):
+446:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+447: 
+448:         image = image.to(device=device, dtype=dtype)
+521:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+522:             image, has_nsfw_concept = self.safety_checker(
+523:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+524:             )
+525:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/kandinsky2_2/pipeline_kandinsky2_2_prior_emb2emb.py
+250:     ):
+251:         if not isinstance(image, torch.Tensor):
+252:             image = self.image_processor(image, return_tensors="pt").pixel_values.to(
+253:                 dtype=self.image_encoder.dtype, device=device
+254:             )
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/kandinsky2_2/pipeline_kandinsky2_2_prior.py
+207:                     cond = (
+208:                         self.image_processor(cond, return_tensors="pt")
+209:                         .pixel_values[0]
+210:                         .unsqueeze(0)
+211:                         .to(dtype=self.image_encoder.dtype, device=device)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_depth2img.py
+376:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+377:             image, has_nsfw_concept = self.safety_checker(
+378:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+379:             )
+380:         return image, has_nsfw_concept
+553: 
+554:         if depth_map is None:
+555:             pixel_values = self.feature_extractor(images=image, return_tensors="pt").pixel_values
+556:             pixel_values = pixel_values.to(device=device, dtype=dtype)
+557:             # The DPT-Hybrid model uses batch-norm layers which are not compatible with fp16.
+558:             # So we use `torch.autocast` here for half precision inference.
+566: 
+567:             with autocast_ctx:
+568:                 depth_map = self.depth_estimator(pixel_values).predicted_depth
+569:         else:
+570:             depth_map = depth_map.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_instruct_pix2pix.py
+634: 
+635:         if not isinstance(image, torch.Tensor):
+636:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+637: 
+638:         image = image.to(device=device, dtype=dtype)
+724:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+725:             image, has_nsfw_concept = self.safety_checker(
+726:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+727:             )
+728:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_flax_stable_diffusion_img2img.py
+196:         # safety_model_params should already be replicated when jit is True
+197:         pil_images = [Image.fromarray(image) for image in images]
+198:         features = self.feature_extractor(pil_images, return_tensors="np").pixel_values
+199: 
+200:         if jit:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_image_variation.py
+135: 
+136:         if not isinstance(image, torch.Tensor):
+137:             image = self.feature_extractor(images=image, return_tensors="pt").pixel_values
+138: 
+139:         image = image.to(device=device, dtype=dtype)
+167:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+168:             image, has_nsfw_concept = self.safety_checker(
+169:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+170:             )
+171:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion.py
+486: 
+487:         if not isinstance(image, torch.Tensor):
+488:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+489: 
+490:         image = image.to(device=device, dtype=dtype)
+561:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+562:             image, has_nsfw_concept = self.safety_checker(
+563:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+564:             )
+565:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_onnx_stable_diffusion_img2img.py
+528:             safety_checker_input = self.feature_extractor(
+529:                 self.numpy_to_pil(image), return_tensors="np"
+530:             ).pixel_values.astype(image.dtype)
+531:             # safety_checker does not support batched inputs yet
+532:             images, has_nsfw_concept = [], []
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_upscale.py
+160:             image, nsfw_detected, watermark_detected = self.safety_checker(
+161:                 images=image,
+162:                 clip_input=safety_checker_input.pixel_values.to(dtype=dtype),
+163:             )
+164:         else:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_onnx_stable_diffusion_upscale.py
+565:             safety_checker_input = self.feature_extractor(
+566:                 self.numpy_to_pil(image), return_tensors="np"
+567:             ).pixel_values.astype(image.dtype)
+568: 
+569:             images, has_nsfw_concept = [], []
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_unclip_img2img.py
+219:         if image_embeds is None:
+220:             if not isinstance(image, torch.Tensor):
+221:                 image = self.feature_extractor(images=image, return_tensors="pt").pixel_values
+222: 
+223:             image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_img2img.py
+530: 
+531:         if not isinstance(image, torch.Tensor):
+532:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+533: 
+534:         image = image.to(device=device, dtype=dtype)
+607:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+608:             image, has_nsfw_concept = self.safety_checker(
+609:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+610:             )
+611:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_flax_stable_diffusion_inpaint.py
+238:         # safety_model_params should already be replicated when jit is True
+239:         pil_images = [Image.fromarray(image) for image in images]
+240:         features = self.feature_extractor(pil_images, return_tensors="np").pixel_values
+241: 
+242:         if jit:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_inpaint.py
+479: 
+480:         if not isinstance(image, torch.Tensor):
+481:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+482: 
+483:         image = image.to(device=device, dtype=dtype)
+556:             safety_checker_input = self.feature_extractor(feature_extractor_input, return_tensors="pt").to(device)
+557:             image, has_nsfw_concept = self.safety_checker(
+558:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+559:             )
+560:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_onnx_stable_diffusion_inpaint.py
+542:             safety_checker_input = self.feature_extractor(
+543:                 self.numpy_to_pil(image), return_tensors="np"
+544:             ).pixel_values.astype(image.dtype)
+545:             # safety_checker does not support batched inputs yet
+546:             images, has_nsfw_concept = [], []
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_onnx_stable_diffusion.py
+440:             safety_checker_input = self.feature_extractor(
+441:                 self.numpy_to_pil(image), return_tensors="np"
+442:             ).pixel_values.astype(image.dtype)
+443: 
+444:             images, has_nsfw_concept = [], []
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion/pipeline_flax_stable_diffusion.py
+185:         # safety_model_params should already be replicated when jit is True
+186:         pil_images = [Image.fromarray(image) for image in images]
+187:         features = self.feature_extractor(pil_images, return_tensors="np").pixel_values
+188: 
+189:         if jit:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/stable_diffusion_ldm3d/pipeline_stable_diffusion_ldm3d.py
+468: 
+469:         if not isinstance(image, torch.Tensor):
+470:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+471: 
+472:         image = image.to(device=device, dtype=dtype)
+545:             safety_checker_input = self.feature_extractor(rgb_feature_extractor_input, return_tensors="pt").to(device)
+546:             image, has_nsfw_concept = self.safety_checker(
+547:                 images=image, clip_input=safety_checker_input.pixel_values.to(dtype)
+548:             )
+549:         return image, has_nsfw_concept
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/kandinsky/pipeline_kandinsky_prior.py
+248:                     cond = (
+249:                         self.image_processor(cond, return_tensors="pt")
+250:                         .pixel_values[0]
+251:                         .unsqueeze(0)
+252:                         .to(dtype=self.image_encoder.dtype, device=device)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/diffusers/pipelines/pia/pipeline_pia.py
+387: 
+388:         if not isinstance(image, torch.Tensor):
+389:             image = self.feature_extractor(image, return_tensors="pt").pixel_values
+390: 
+391:         image = image.to(device=device, dtype=dtype)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/networkx/algorithms/flow/boykovkolmogorov.py
+150:            https://doi.org/10.1109/TPAMI.2004.60
+151: 
+152:     .. [2] Vladimir Kolmogorov. Graph-based Algorithms for Multi-camera
+153:            Reconstruction Problem. PhD thesis, Cornell University, CS Department,
+154:            2003. pp. 109-114.
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/tensorflow_datasets/object_detection/waymo_open_dataset.py
+289:         )
+290: 
+291:       camera_name = open_dataset.CameraName.Name.Name(frame_image.name)
+292:       image_and_annotation["camera_" + camera_name] = {
+293:           "image": frame_image.image,
+294:           "labels": labels,
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/modeling_flax_utils.py
+179:           classes of the same architecture adding modules on top of the base model.
+180:         - **main_input_name** (`str`) -- The name of the principal input to the model (often `input_ids` for NLP
+181:           models, `pixel_values` for vision models and `input_values` for speech models).
+182:     """
+183: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/modeling_tf_outputs.py
+669:             <Tip warning={true}>
+670: 
+671:             The logits returned do not necessarily have the same size as the `pixel_values` passed as inputs. This is
+672:             to avoid doing two interpolations and lose some quality when a user needs to resize the logits to the
+673:             original image size as post-processing. You should always check your logits shape and resize as needed.
+706:             <Tip warning={true}>
+707: 
+708:             The logits returned do not necessarily have the same size as the `pixel_values` passed as inputs. This is
+709:             to avoid doing two interpolations and lose some quality when a user needs to resize the logits to the
+710:             original image size as post-processing. You should always check your logits shape and resize as needed.
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/modeling_utils.py
+1244:         - **is_parallelizable** (`bool`) -- A flag indicating whether this model supports model parallelization.
+1245:         - **main_input_name** (`str`) -- The name of the principal input to the model (often `input_ids` for NLP
+1246:           models, `pixel_values` for vision models and `input_values` for speech models).
+1247:     """
+1248: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/modeling_outputs.py
+1242:             <Tip warning={true}>
+1243: 
+1244:             The logits returned do not necessarily have the same size as the `pixel_values` passed as inputs. This is
+1245:             to avoid doing two interpolations and lose some quality when a user needs to resize the logits to the
+1246:             original image size as post-processing. You should always check your logits shape and resize as needed.
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/modeling_tf_utils.py
+1144:           classes of the same architecture adding modules on top of the base model.
+1145:         - **main_input_name** (`str`) -- The name of the principal input to the model (often `input_ids` for NLP
+1146:           models, `pixel_values` for vision models and `input_values` for speech models).
+1147:     """
+1148: 
+1334:                 if input_name in model_inputs:
+1335:                     sig[input_name] = tf.TensorSpec([None] * text_dims, tf.int32, name=input_name)
+1336:         if "pixel_values" in model_inputs:
+1337:             pixel_values_shape = [None, None, None, None]
+1338:             if hasattr(self.config, "vision_config"):
+1339:                 vision_config = self.config.vision_config
+1341:                 vision_config = self.config
+1342:             if hasattr(vision_config, "num_channels"):
+1343:                 pixel_values_shape[1] = vision_config.num_channels
+1344:             else:
+1345:                 raise NotImplementedError(
+1347:                 )
+1348:             if hasattr(vision_config, "image_size"):
+1349:                 pixel_values_shape[2] = pixel_values_shape[3] = vision_config.image_size
+1350:             elif hasattr(vision_config, "input_size"):
+1351:                 pixel_values_shape[2] = pixel_values_shape[3] = vision_config.input_size
+1352:             else:
+1353:                 raise NotImplementedError(
+1354:                     "Could not infer input image shape from config, please override input_signature to specify input shapes."
+1355:                 )
+1356:             sig["pixel_values"] = tf.TensorSpec(pixel_values_shape, tf.float32, name="pixel_values")
+1357:         if "input_features" in model_inputs:
+1358:             raise NotImplementedError("Audio models need a manually defined input_signature")
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/image_processing_utils.py
+58:     Args:
+59:         data (`dict`):
+60:             Dictionary of lists/arrays/tensors returned by the __call__ method ('pixel_values', etc.).
+61:         tensor_type (`Union[None, str, TensorType]`, *optional*):
+62:             You can give a tensor_type here to convert the lists of integers in PyTorch/TensorFlow/Numpy Tensors at
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/generation/utils.py
+1316:                 method initializes it with `bos_token_id` and a batch size of 1. For decoder-only models `inputs`
+1317:                 should be in the format of `input_ids`. For encoder-decoder models *inputs* can represent any of
+1318:                 `input_ids`, `input_values`, `input_features`, or `pixel_values`.
+1319:             generation_config (`~generation.GenerationConfig`, *optional*):
+1320:                 The generation configuration to be used as base parametrization for the generation call. `**kwargs`
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/generation/tf_utils.py
+670:                 method initializes it with `bos_token_id` and a batch size of 1. For decoder-only models `inputs`
+671:                 should of in the format of `input_ids`. For encoder-decoder models *inputs* can represent any of
+672:                 `input_ids`, `input_values`, `input_features`, or `pixel_values`.
+673:             generation_config (`~generation.GenerationConfig`, *optional*):
+674:                 The generation configuration to be used as base parametrization for the generation call. `**kwargs`
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/utils/backbone_utils.py
+229:     def forward(
+230:         self,
+231:         pixel_values,
+232:         output_hidden_states: Optional[bool] = None,
+233:         output_attentions: Optional[bool] = None,
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/utils/fx.py
+850:                     f"Generating the dummy input named {input_name} for {model_class_name} is not supported yet."
+851:                 )
+852:         elif "pixel_values" in input_name:
+853:             batch_size = shape[0]
+854:             image_size = getattr(model.config, "image_size", None)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/commands/pt_to_tf.py
+234:                 }
+235:             )
+236:         if "pixel_values" in model_forward_signature:
+237:             sample_images = load_dataset("cifar10", "plain_text", split="test")[:2]["img"]
+238:             processor_inputs.update({"images": sample_images})
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/onnx/config.py
+372:             return dict(preprocessor(dummy_input, return_tensors=framework))
+373:         elif isinstance(preprocessor, ImageProcessingMixin):
+374:             if preprocessor.model_input_names[0] != "pixel_values":
+375:                 raise ValueError(
+376:                     f"The `preprocessor` is an image processor ({preprocessor.__class__.__name__}) and expects"
+377:                     f' `model_input_names[0]` to be "pixel_values", but got {preprocessor.model_input_names[0]}'
+378:                 )
+379:             # If dynamic axis (-1) we forward with a fixed dimension of 2 samples to avoid optimizations made by ONNX
+381:             dummy_input = self._generate_dummy_images(batch_size, num_channels, image_height, image_width)
+382:             return dict(preprocessor(images=dummy_input, return_tensors=framework))
+383:         elif isinstance(preprocessor, FeatureExtractionMixin) and preprocessor.model_input_names[0] == "pixel_values":
+384:             # If dynamic axis (-1) we forward with a fixed dimension of 2 samples to avoid optimizations made by ONNX
+385:             batch_size = compute_effective_axis_dimension(batch_size, fixed_dimension=OnnxConfig.default_fixed_batch)
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/tools/document_question_answering.py
+53:             prompt, add_special_tokens=False, return_tensors="pt"
+54:         ).input_ids
+55:         pixel_values = self.pre_processor(document, return_tensors="pt").pixel_values
+56: 
+57:         return {"decoder_input_ids": decoder_input_ids, "pixel_values": pixel_values}
+58: 
+59:     def forward(self, inputs):
+60:         return self.model.generate(
+61:             inputs["pixel_values"].to(self.device),
+62:             decoder_input_ids=inputs["decoder_input_ids"].to(self.device),
+63:             max_length=self.model.decoder.config.max_position_embeddings,
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/pipelines/base.py
+91:         shape = items[0][key].shape
+92:         dim = len(shape)
+93:         if key in ["pixel_values", "image"]:
+94:             # This is probable image so padding shouldn't be necessary
+95:             # B, C, H, W
+183:                 else:
+184:                     _padding_value = t_padding_value
+185:             elif key in {"input_values", "pixel_values", "input_features"}:
+186:                 _padding_value = f_padding_value
+187:             elif key in {"p_mask", "special_tokens_mask"}:
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/pipelines/document_question_answering.py
+333:             # Adapted from https://huggingface.co/spaces/nielsr/donut-docvqa/blob/main/app.py
+334:             encoding = {
+335:                 "inputs": image_features["pixel_values"],
+336:                 "decoder_input_ids": self.tokenizer(
+337:                     task_prompt, add_special_tokens=False, return_tensors=self.framework
+380:                 if self.framework == "pt":
+381:                     span_encoding = {k: torch.tensor(v[span_idx : span_idx + 1]) for (k, v) in encoding.items()}
+382:                     if "pixel_values" in image_features:
+383:                         span_encoding["image"] = image_features["pixel_values"]
+384:                 else:
+385:                     raise ValueError("Unsupported: Tensorflow preprocessing for DocumentQuestionAnsweringPipeline")
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/environment/a6000_ubuntu22_py310/lib64/python3.10/site-packages/transformers/pipelines/mask_generation.py
+188:                 with inference_context():
+189:                     model_inputs = self._ensure_tensor_on_device(model_inputs, device=self.device)
+190:                     image_embeddings = self.model.get_image_embeddings(model_inputs.pop("pixel_values"))
+191:                     model_inputs["image_embeddings"] = image_embeddings
+192: 
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/runtime_state/huggingface/modules/transformers_modules/base_openvla_7b/modeling_prismatic.py
+112:                     ls_apply_patch(module)
+113: 
+114:     def forward(self, pixel_values: torch.Tensor) -> torch.Tensor:
+115:         """Run image (`pixel_values`) through featurizer; if channel-stacked, then dispatch and sequence stack."""
+116:         if not self.use_fused_vision_backbone:
+117:             return self.featurizer(pixel_values)
+118: 
+119:         # Split `pixel_values :: [bsz, 2 * 3, resolution, resolution]` =>> featurize =>> channel stack
+120:         img, img_fused = torch.split(pixel_values, [3, 3], dim=1)
+121:         patches, patches_fused = self.featurizer(img), self.fused_featurizer(img_fused)
+122: 
+293:         input_ids: Optional[torch.LongTensor] = None,
+294:         attention_mask: Optional[torch.Tensor] = None,
+295:         pixel_values: Optional[torch.FloatTensor] = None,
+296:         labels: Optional[torch.LongTensor] = None,
+297:         inputs_embeds: Optional[torch.FloatTensor] = None,
+319:         # Note :: We only support forward passes with the following cases:
+320:         #   => Cached Generation :: (input_ids.shape[1] == 1) and (past_key_values is not None)
+321:         #   => Unimodal Forward :: (pixel_values is None)
+322:         #   => Multimodal Forward :: (pixel_values is not None) and (input_ids/embeds.shape[0] == pixel_values.shape[0])
+323: 
+324:         # === Handle Generation with Cache (`input_ids.shape[1] == 1`) =>> requires `past_keys_values` ===
+342: 
+343:         # === Handle Unimodal Forward ===
+344:         elif pixel_values is None:
+345:             assert (input_ids is not None) and (inputs_embeds is None), "Missing `input_ids` in language-only forward!"
+346:             assert past_key_values is None, "Unexpected key `past_key_values` provided during language-only forward!"
+360: 
+361:         # === Handle Multimodal Forward ===
+362:         elif (input_ids.shape[0] == pixel_values.shape[0]) or (inputs_embeds.shape[0] == pixel_values.shape[0]):
+363:             assert past_key_values is None, "Unexpected key `past_key_values` provided during language-only forward!"
+364: 
+365:             # Visual Feature Extraction
+366:             patch_features = self.vision_backbone(pixel_values)
+367: 
+368:             # Projection Logic =>> Update Attention Mask
+416: 
+417:         # === Otherwise =>> Assume Invalid! ===
+418:         elif (input_ids.shape[0] != pixel_values.shape[0]) or (inputs_embeds.shape[0] != pixel_values.shape[0]):
+419:             raise ValueError("Non-homogenous batch of (text, image) input -- forward() does not support mixed batches!")
+420: 
+424:                 f"=> `input_ids` = {input_ids is not None}\n"
+425:                 f"=> `attention_mask` = {attention_mask is not None}\n"
+426:                 f"=> `pixel_values` = {pixel_values is not None}\n"
+427:                 f"=> `labels` = {labels is not None}\n"
+428:                 f"=> `input_embeds` = {inputs_embeds is not None}\n"
+453:         past_key_values: Optional[List[torch.FloatTensor]] = None,
+454:         inputs_embeds: Optional[torch.FloatTensor] = None,
+455:         pixel_values: Optional[torch.FloatTensor] = None,
+456:         attention_mask: Optional[torch.Tensor] = None,
+457:         **kwargs: str,
+473:             model_inputs = {"input_ids": input_ids}
+474: 
+475:         # Make sure `pixel_values` are preserved in `model_inputs`
+476:         model_inputs.update(
+477:             {
+478:                 "attention_mask": attention_mask,
+479:                 "pixel_values": pixel_values,
+480:                 "past_key_values": past_key_values,
+481:                 "use_cache": kwargs.get("use_cache"),
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/runtime_state/huggingface/modules/transformers_modules/processor/processing_prismatic.py
+31: 
+32: class PrismaticImageProcessor(ImageProcessingMixin):
+33:     model_input_names: ClassVar[List[str]] = ["pixel_values"]
+34: 
+35:     def __init__(
+159:         @param return_tensors: BatchFeature default Tensor format (e.g., "pt" for torch); if None, returns np.ndarray
+160: 
+161:         @return: Instance of `transformers :: BatchFeature` with a single key "pixel_values"
+162:         """
+163:         if not isinstance(images, list):
+165: 
+166:         # Apply `self.img_transform` to each image (will return list of torch.Tensors); stack into "batched" Tensor
+167:         pixel_values = torch.stack([self.apply_transform(img.convert("RGB")) for img in images])
+168: 
+169:         # Return BatchFeature =>> note that for compatibility, constructor expects Dict[str, np.ndarray], so we convert
+170:         return BatchFeature(data={"pixel_values": pixel_values.float().numpy()}, tensor_type=return_tensors)
+171: 
+172:     def __call__(self, images: Union[Image.Image, List[Image.Image]], **kwargs) -> BatchFeature:
+208:         @param return_tensors: Type of return tensors (usually "pt" or TensorType.PYTORCH)
+209: 
+210:         @return: BatchFeature with keys for `input_ids`, `attention_mask` and `pixel_values`.
+211:         """
+212:         pixel_values = self.image_processor(images, return_tensors=return_tensors)["pixel_values"]
+213:         text_inputs = self.tokenizer(
+214:             text, return_tensors=return_tensors, padding=padding, truncation=truncation, max_length=max_length
+216: 
+217:         # [Validate] Need same number of images and text inputs!
+218:         if pixel_values.shape[0] != text_inputs.input_ids.shape[0]:
+219:             raise ValueError("Batch is malformed; expected same number of images and text inputs!")
+220: 
+221:         return BatchFeature(data={**text_inputs, "pixel_values": pixel_values})
+222: 
+223:     # === Tokenizer Dispatch Utilities =>> check `PreTrainedTokenizerBase` for documentation ===
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/runtime_state/huggingface/modules/transformers_modules/oft_mixed480_step28560_merged/modeling_prismatic.py
+184:         self.num_images_in_input = num_images_in_input
+185: 
+186:     def forward(self, pixel_values: torch.Tensor) -> torch.Tensor:
+187:         """
+188:         Implements the forward pass for the vision backbone.
+192: 
+193:         Args:
+194:             pixel_values (torch.Tensor): Pixels for input image(s), (B, C, H, W).
+195:         """
+196:         if self.num_images_in_input == 1:
+197:             if not self.use_fused_vision_backbone:
+198:                 return self.featurizer(pixel_values)
+199: 
+200:             # Split `pixel_values :: [bsz, 2 * 3, resolution, resolution]` =>> featurize =>> channel stack
+201:             img, img_fused = torch.split(pixel_values, [3, 3], dim=1)
+202:             patches, patches_fused = self.featurizer(img), self.fused_featurizer(img_fused)
+203: 
+207:             assert self.use_fused_vision_backbone, "Multi-image inputs require using fused backbone!"
+208: 
+209:             # Split `pixel_values` into individual images (each with 6 channels: 3 for SigLIP + 3 for DINOv2)
+210:             images = torch.split(pixel_values, [6] * self.num_images_in_input, dim=1)
+211: 
+212:             # Process each image and collect patches
+436:         return all_actions_mask
+437: 
+438:     def _process_vision_features(self, pixel_values, language_embeddings=None, use_film=False):
+439:         """Process vision features with optional FiLM conditioning"""
+440:         if use_film:
+441:             # FiLM: Infuse language inputs into visual features
+442:             patch_features = self.vision_backbone(pixel_values, language_embeddings)  # (bsz, 256 * num_images, D)
+443:         else:
+444:             patch_features = self.vision_backbone(pixel_values)  # (bsz, 256 * num_images, D)
+445: 
+446:         # Project patch embeddings into language embedding space
+501:         input_ids: Optional[torch.LongTensor] = None,
+502:         attention_mask: Optional[torch.Tensor] = None,
+503:         pixel_values: Optional[torch.FloatTensor] = None,
+504:         labels: Optional[torch.LongTensor] = None,
+505:         inputs_embeds: Optional[torch.FloatTensor] = None,
+551: 
+552:         # === Handle Unimodal Forward ===
+553:         elif pixel_values is None:
+554:             assert (input_ids is not None) and (inputs_embeds is None), "Missing `input_ids` in language-only forward!"
+555:             assert past_key_values is None, "Unexpected key `past_key_values` provided during language-only forward!"
+569: 
+570:         # === Handle Multimodal Forward ===
+571:         elif (input_ids.shape[0] == pixel_values.shape[0]) or (inputs_embeds.shape[0] == pixel_values.shape[0]):
+572:             assert past_key_values is None, "Unexpected key `past_key_values` provided during multimodal forward!"
+573: 
+584: 
+585:             # Get visual features
+586:             projected_patch_embeddings = self._process_vision_features(pixel_values, language_embeddings, use_film)
+587: 
+588:             # Add proprioceptive state if provided
+644: 
+645:         # === Otherwise =>> Assume Invalid! ===
+646:         elif (input_ids.shape[0] != pixel_values.shape[0]) or (inputs_embeds.shape[0] != pixel_values.shape[0]):
+647:             raise ValueError("Non-homogenous batch of (text, image) input -- forward() does not support mixed batches!")
+648: 
+652:                 f"=> `input_ids` = {input_ids is not None}\n"
+653:                 f"=> `attention_mask` = {attention_mask is not None}\n"
+654:                 f"=> `pixel_values` = {pixel_values is not None}\n"
+655:                 f"=> `labels` = {labels is not None}\n"
+656:                 f"=> `input_embeds` = {inputs_embeds is not None}\n"
+681:         past_key_values: Optional[List[torch.FloatTensor]] = None,
+682:         inputs_embeds: Optional[torch.FloatTensor] = None,
+683:         pixel_values: Optional[torch.FloatTensor] = None,
+684:         attention_mask: Optional[torch.Tensor] = None,
+685:         **kwargs: str,
+701:             model_inputs = {"input_ids": input_ids}
+702: 
+703:         # Make sure `pixel_values` are preserved in `model_inputs`
+704:         model_inputs.update(
+705:             {
+706:                 "attention_mask": attention_mask,
+707:                 "pixel_values": pixel_values,
+708:                 "past_key_values": past_key_values,
+709:                 "use_cache": kwargs.get("use_cache"),
+965:             noisy_action_projector: Projector for noisy actions in diffusion-based prediction
+966:             use_film: Whether to use FiLM conditioning
+967:             **kwargs: Additional arguments including pixel_values and attention_mask
+968: 
+969:         Returns:
+977:             )
+978: 
+979:         pixel_values = kwargs["pixel_values"]
+980:         attention_mask = kwargs["attention_mask"]
+981: 
+1003: 
+1004:         # Process vision features
+1005:         projected_patch_embeddings = self._process_vision_features(pixel_values, language_embeddings, use_film)
+1006: 
+1007:         # Add proprioceptive features if provided
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/runtime_state/huggingface/modules/transformers_modules/oft_mixed480_step28560_merged/processing_prismatic.py
+31: 
+32: class PrismaticImageProcessor(ImageProcessingMixin):
+33:     model_input_names: ClassVar[List[str]] = ["pixel_values"]
+34: 
+35:     def __init__(
+159:         @param return_tensors: BatchFeature default Tensor format (e.g., "pt" for torch); if None, returns np.ndarray
+160: 
+161:         @return: Instance of `transformers :: BatchFeature` with a single key "pixel_values"
+162:         """
+163:         if not isinstance(images, list):
+165: 
+166:         # Apply `self.img_transform` to each image (will return list of torch.Tensors); stack into "batched" Tensor
+167:         pixel_values = torch.stack([self.apply_transform(img.convert("RGB")) for img in images])
+168: 
+169:         # Return BatchFeature =>> note that for compatibility, constructor expects Dict[str, np.ndarray], so we convert
+170:         return BatchFeature(data={"pixel_values": pixel_values.float().numpy()}, tensor_type=return_tensors)
+171: 
+172:     def __call__(self, images: Union[Image.Image, List[Image.Image]], **kwargs) -> BatchFeature:
+208:         @param return_tensors: Type of return tensors (usually "pt" or TensorType.PYTORCH)
+209: 
+210:         @return: BatchFeature with keys for `input_ids`, `attention_mask` and `pixel_values`.
+211:         """
+212:         pixel_values = self.image_processor(images, return_tensors=return_tensors)["pixel_values"]
+213:         text_inputs = self.tokenizer(
+214:             text, return_tensors=return_tensors, padding=padding, truncation=truncation, max_length=max_length
+216: 
+217:         # [Validate] Need same number of images and text inputs!
+218:         if pixel_values.shape[0] != text_inputs.input_ids.shape[0]:
+219:             raise ValueError("Batch is malformed; expected same number of images and text inputs!")
+220: 
+221:         return BatchFeature(data={**text_inputs, "pixel_values": pixel_values})
+222: 
+223:     # === Tokenizer Dispatch Utilities =>> check `PreTrainedTokenizerBase` for documentation ===
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/runtime_state/oft_mixed480_step28560_merged/modeling_prismatic.py
+184:         self.num_images_in_input = num_images_in_input
+185: 
+186:     def forward(self, pixel_values: torch.Tensor) -> torch.Tensor:
+187:         """
+188:         Implements the forward pass for the vision backbone.
+192: 
+193:         Args:
+194:             pixel_values (torch.Tensor): Pixels for input image(s), (B, C, H, W).
+195:         """
+196:         if self.num_images_in_input == 1:
+197:             if not self.use_fused_vision_backbone:
+198:                 return self.featurizer(pixel_values)
+199: 
+200:             # Split `pixel_values :: [bsz, 2 * 3, resolution, resolution]` =>> featurize =>> channel stack
+201:             img, img_fused = torch.split(pixel_values, [3, 3], dim=1)
+202:             patches, patches_fused = self.featurizer(img), self.fused_featurizer(img_fused)
+203: 
+207:             assert self.use_fused_vision_backbone, "Multi-image inputs require using fused backbone!"
+208: 
+209:             # Split `pixel_values` into individual images (each with 6 channels: 3 for SigLIP + 3 for DINOv2)
+210:             images = torch.split(pixel_values, [6] * self.num_images_in_input, dim=1)
+211: 
+212:             # Process each image and collect patches
+436:         return all_actions_mask
+437: 
+438:     def _process_vision_features(self, pixel_values, language_embeddings=None, use_film=False):
+439:         """Process vision features with optional FiLM conditioning"""
+440:         if use_film:
+441:             # FiLM: Infuse language inputs into visual features
+442:             patch_features = self.vision_backbone(pixel_values, language_embeddings)  # (bsz, 256 * num_images, D)
+443:         else:
+444:             patch_features = self.vision_backbone(pixel_values)  # (bsz, 256 * num_images, D)
+445: 
+446:         # Project patch embeddings into language embedding space
+501:         input_ids: Optional[torch.LongTensor] = None,
+502:         attention_mask: Optional[torch.Tensor] = None,
+503:         pixel_values: Optional[torch.FloatTensor] = None,
+504:         labels: Optional[torch.LongTensor] = None,
+505:         inputs_embeds: Optional[torch.FloatTensor] = None,
+551: 
+552:         # === Handle Unimodal Forward ===
+553:         elif pixel_values is None:
+554:             assert (input_ids is not None) and (inputs_embeds is None), "Missing `input_ids` in language-only forward!"
+555:             assert past_key_values is None, "Unexpected key `past_key_values` provided during language-only forward!"
+569: 
+570:         # === Handle Multimodal Forward ===
+571:         elif (input_ids.shape[0] == pixel_values.shape[0]) or (inputs_embeds.shape[0] == pixel_values.shape[0]):
+572:             assert past_key_values is None, "Unexpected key `past_key_values` provided during multimodal forward!"
+573: 
+584: 
+585:             # Get visual features
+586:             projected_patch_embeddings = self._process_vision_features(pixel_values, language_embeddings, use_film)
+587: 
+588:             # Add proprioceptive state if provided
+644: 
+645:         # === Otherwise =>> Assume Invalid! ===
+646:         elif (input_ids.shape[0] != pixel_values.shape[0]) or (inputs_embeds.shape[0] != pixel_values.shape[0]):
+647:             raise ValueError("Non-homogenous batch of (text, image) input -- forward() does not support mixed batches!")
+648: 
+652:                 f"=> `input_ids` = {input_ids is not None}\n"
+653:                 f"=> `attention_mask` = {attention_mask is not None}\n"
+654:                 f"=> `pixel_values` = {pixel_values is not None}\n"
+655:                 f"=> `labels` = {labels is not None}\n"
+656:                 f"=> `input_embeds` = {inputs_embeds is not None}\n"
+681:         past_key_values: Optional[List[torch.FloatTensor]] = None,
+682:         inputs_embeds: Optional[torch.FloatTensor] = None,
+683:         pixel_values: Optional[torch.FloatTensor] = None,
+684:         attention_mask: Optional[torch.Tensor] = None,
+685:         **kwargs: str,
+701:             model_inputs = {"input_ids": input_ids}
+702: 
+703:         # Make sure `pixel_values` are preserved in `model_inputs`
+704:         model_inputs.update(
+705:             {
+706:                 "attention_mask": attention_mask,
+707:                 "pixel_values": pixel_values,
+708:                 "past_key_values": past_key_values,
+709:                 "use_cache": kwargs.get("use_cache"),
+965:             noisy_action_projector: Projector for noisy actions in diffusion-based prediction
+966:             use_film: Whether to use FiLM conditioning
+967:             **kwargs: Additional arguments including pixel_values and attention_mask
+968: 
+969:         Returns:
+977:             )
+978: 
+979:         pixel_values = kwargs["pixel_values"]
+980:         attention_mask = kwargs["attention_mask"]
+981: 
+1003: 
+1004:         # Process vision features
+1005:         projected_patch_embeddings = self._process_vision_features(pixel_values, language_embeddings, use_film)
+1006: 
+1007:         # Add proprioceptive features if provided
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/runtime_state/oft_mixed480_step28560_merged/processing_prismatic.py
+31: 
+32: class PrismaticImageProcessor(ImageProcessingMixin):
+33:     model_input_names: ClassVar[List[str]] = ["pixel_values"]
+34: 
+35:     def __init__(
+159:         @param return_tensors: BatchFeature default Tensor format (e.g., "pt" for torch); if None, returns np.ndarray
+160: 
+161:         @return: Instance of `transformers :: BatchFeature` with a single key "pixel_values"
+162:         """
+163:         if not isinstance(images, list):
+165: 
+166:         # Apply `self.img_transform` to each image (will return list of torch.Tensors); stack into "batched" Tensor
+167:         pixel_values = torch.stack([self.apply_transform(img.convert("RGB")) for img in images])
+168: 
+169:         # Return BatchFeature =>> note that for compatibility, constructor expects Dict[str, np.ndarray], so we convert
+170:         return BatchFeature(data={"pixel_values": pixel_values.float().numpy()}, tensor_type=return_tensors)
+171: 
+172:     def __call__(self, images: Union[Image.Image, List[Image.Image]], **kwargs) -> BatchFeature:
+208:         @param return_tensors: Type of return tensors (usually "pt" or TensorType.PYTORCH)
+209: 
+210:         @return: BatchFeature with keys for `input_ids`, `attention_mask` and `pixel_values`.
+211:         """
+212:         pixel_values = self.image_processor(images, return_tensors=return_tensors)["pixel_values"]
+213:         text_inputs = self.tokenizer(
+214:             text, return_tensors=return_tensors, padding=padding, truncation=truncation, max_length=max_length
+216: 
+217:         # [Validate] Need same number of images and text inputs!
+218:         if pixel_values.shape[0] != text_inputs.input_ids.shape[0]:
+219:             raise ValueError("Batch is malformed; expected same number of images and text inputs!")
+220: 
+221:         return BatchFeature(data={**text_inputs, "pixel_values": pixel_values})
+222: 
+223:     # === Tokenizer Dispatch Utilities =>> check `PreTrainedTokenizerBase` for documentation ===
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/runtime/openvla-oft/prismatic/training/strategies/base_strategy.py
+197:                             input_ids=batch["input_ids"],
+198:                             attention_mask=batch["attention_mask"],
+199:                             pixel_values=batch["pixel_values"],
+200:                             labels=batch["labels"],
+201:                             multimodal_indices=batch["multimodal_indices"],
+304:                         input_ids=batch["input_ids"],
+305:                         attention_mask=batch["attention_mask"],
+306:                         pixel_values=batch["pixel_values"],
+307:                         labels=batch["labels"],
+308:                     )
+
+FILE /home/ubuntu/a0509_vla_linux_field_bundle_20260903/runtime/openvla-oft/prismatic/preprocessing/datasets/datasets.py
+64:         :param idx: Index to retrieve from the dataset.
+65: 
+66:         :return: Dictionary of {"pixel_values": torch.Tensor, "input_ids": torch.Tensor, "labels": torch.Tensor}
+67:         """
+68:         image_path, conversation = Path(self.examples[idx]["image"]), self.examples[idx]["conversations"]
+84:         labels[0] = IGNORE_INDEX
+85: 
+86:         # Process Image --> get "pixel_values" (will either be a torch.Tensor OR a Dict[str,torch.Tensor])
+87:         pixel_values = self.image_transform(Image.open(self.image_dir / image_path).convert("RGB"))
+88: 
+89:         return dict(pixel_values=pixel_values, input_ids=input_ids, labels=labels)
+90: 
+91:     def get_modality_lengths(self, n_image_patches: int) -> List[Tuple[bool, int]]:
+132:         :param idx: Index to retrieve from the dataset.
+133: 
+134:         :return: Dictionary of {"pixel_values": torch.Tensor, "input_ids": torch.Tensor, "labels": torch.Tensor}
+135:         """
+136:         conversation = self.examples[idx]["conversations"]
+179:             labels[0] = IGNORE_INDEX
+180: 
+181:             # Process Image --> get "pixel_values" (will either be a torch.Tensor OR a Dict[str,torch.Tensor])
+182:             pixel_values = self.image_transform(Image.open(self.image_dir / image_path).convert("RGB"))
+183: 
+184:             return dict(pixel_values=pixel_values, input_ids=input_ids, labels=labels)
+185: 
+186:         else:
+187:             # No image --> return `pixel_values` = None; Collator will do the smart batch handling for us!
+188:             return dict(pixel_values=None, input_ids=input_ids, labels=labels)
+189: 
+190:     def get_modality_lengths(self) -> List[Tuple[bool, int]]:
+TRUNCATED

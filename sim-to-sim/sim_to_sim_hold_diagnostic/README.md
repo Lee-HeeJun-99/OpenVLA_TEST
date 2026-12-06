@@ -1,0 +1,5 @@
+# Hold instability diagnostic
+
+Run from the existing sim-to-sim project directory with the same MuJoCo Python environment as the previous followup. Requires MuJoCo 3.15.0 and NumPy. Default model: reports/alignment/prephysics_followup_20261206_141231_132248/tint.xml. Override with `bash sim_to_sim_hold_diagnostic/run.sh /absolute/model.xml` or set S2S_PYTHON to the correct interpreter.
+
+Runs baseline, repeat, gravity off, contact off, actuation off for 3600 simulation steps each. Writes per-tick JSONL, actuator config, summary, log and compressed result under reports/alignment. Original model is not modified. Diagnostic-only ablations, not proposed fixes. Camera displacement from initial is not identical to historical camera range; per-step forward call may differ from original loop. If baseline is not reproduced, do not infer historical root cause. No approval for physics alignment. Shell syntax and embedded Python compilation checked; actual simulator execution requires the user's environment.

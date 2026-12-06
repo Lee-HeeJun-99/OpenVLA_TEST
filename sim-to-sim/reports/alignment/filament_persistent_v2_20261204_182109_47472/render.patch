@@ -1,0 +1,103 @@
+diff --git a/sample/render.cc b/sample/render.cc
+index 7d86205..d3c1f5d 100644
+--- a/sample/render.cc
++++ b/sample/render.cc
+@@ -22,6 +22,8 @@
+ #include <filesystem>  // NOLINT
+ #include <fstream>
+ #include <ios>
++#include <iostream>
++#include <chrono>
+ #include <memory>
+ #include <optional>
+ #include <string>
+@@ -508,14 +510,9 @@ static vector<unsigned char> RenderFilament(const mjModel*   m,
+     }
+   };
+ 
+-  // update scene components
+-  model_renderables->SetOptions(opt);
+-  model_lights->Update(d);
+-  model_renderables->Update(d);
+-  mjrRect   viewport = {0, 0, width, height};
++  mjrRect viewport = {0, 0, width, height};
+   mjvCamera cam_copy = cam;
+-  model_decorations->Update(d, &opt, nullptr, &cam_copy, viewport, draw_text);
+-
++  model_renderables->SetOptions(opt);
+   // create render target
+   mjrfRenderTargetConfig target_cfg;
+   mjrf_defaultRenderTargetConfig(&target_cfg);
+@@ -567,12 +564,58 @@ static vector<unsigned char> RenderFilament(const mjModel*   m,
+   read_request.output    = rgb.data();
+   read_request.num_bytes = width * height * 3;
+ 
+-  // render and wait for frame
+-  const mjrfFrameHandle frame = mjrf_render(ctx.get(), &request, 1, &read_request, 1);
+-  mjrf_waitForFrame(ctx.get(), frame);
+-
+-  // draw text labels
+-  DrawBitmapText(rgb, width, height, labels);
++  const char* batch_dir = std::getenv("S2S_PERSIST_DIR");
++  auto render_current = [&]() {
++    labels.clear();
++    model_lights->Update(d);
++    model_renderables->Update(d);
++    cam_copy = cam;
++    model_decorations->Update(d, &opt, nullptr, &cam_copy, viewport, draw_text);
++    request.camera = mjv_camera2GLCamera(m, d, &cam);
++    const auto frame = mjrf_render(ctx.get(), &request, 1, &read_request, 1);
++    mjrf_waitForFrame(ctx.get(), frame);
++    DrawBitmapText(rgb, width, height, labels);
++  };
++  if (!batch_dir) {
++    render_current();
++  } else {
++    const std::filesystem::path dir(batch_dir);
++    // The ready file is created only after GPU context, scene and target exist.
++    std::ofstream(dir / "ready").put('1');
++    int id;
++    while (std::cin >> id) {
++      if (id < 0) break;
++      mj_resetData(m, d);
++      auto read = [&](mjtNum* dst, int n) {
++        for (int i = 0; i < n; ++i) {
++          if (!(std::cin >> dst[i])) mju_error("Incomplete snapshot input");
++        }
++      };
++      read(&d->time, 1);
++      read(d->qpos, m->nq);
++      read(d->qvel, m->nv);
++      read(d->ctrl, m->nu);
++      read(d->act, m->na);
++      read(d->mocap_pos, 3*m->nmocap);
++      read(d->mocap_quat, 4*m->nmocap);
++      mj_forward(m, d);
++      const auto start = std::chrono::steady_clock::now();
++      render_current();
++      const double elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
++      const auto stem = std::to_string(id);
++      {
++        std::ofstream f(dir / (stem+".tmp"), std::ios::binary);
++        f.write(reinterpret_cast<const char*>(rgb.data()), rgb.size());
++        if (!f) mju_error("RGB write failed");
++      }
++      {
++        std::ofstream f(dir / (stem+".seconds"));
++        f.precision(17); f << elapsed;
++        if (!f) mju_error("Timing write failed");
++      }
++      std::filesystem::rename(dir / (stem+".tmp"), dir / (stem+".rgb"));
++    }
++  }
+ 
+   // clear decorations before destroying scene
+   model_decorations->Clear();
+@@ -780,6 +823,7 @@ int main(int argc, char** argv) {
+     return EXIT_FAILURE;
+   }
+ 
++  if (std::getenv("S2S_PERSIST_DIR")) return EXIT_SUCCESS;
+   // encode and write PNG
+   unsigned error_code =
+       lodepng_encode24_file(output_file.c_str(), rgb.data(), opt.width, opt.height);

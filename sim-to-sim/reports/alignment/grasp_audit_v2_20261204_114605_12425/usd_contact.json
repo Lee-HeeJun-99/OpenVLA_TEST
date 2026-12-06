@@ -1,0 +1,1648 @@
+{
+  "scene": "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/a0509_version_1_scaled_85x60.usda",
+  "note": "Composed USD only; unauthored engine defaults and runtime overrides are not confirmed.",
+  "rows": [
+    {
+      "path": "/World/a0509/base/visuals/A0509_base/mesh/defaultplastic_002",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_002",
+          "schemas": [],
+          "relationship": "/World/a0509/base/visuals/A0509_base/mesh/defaultplastic_002.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_002",
+          "schemas": [],
+          "relationship": "/World/a0509/base/visuals/A0509_base/mesh/defaultplastic_002.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/base/visuals/A0509_base/mesh/defaultplastic_003",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/base/visuals/A0509_base/mesh/defaultplastic_003.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/base/visuals/A0509_base/mesh/defaultplastic_003.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/base/visuals/A0509_0_0/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_001",
+          "schemas": [],
+          "relationship": "/World/a0509/base/visuals/A0509_0_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_001",
+          "schemas": [],
+          "relationship": "/World/a0509/base/visuals/A0509_0_0/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/base/collisions/A0509_base/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/base/collisions/A0509_base/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/base/collisions/A0509_base/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/base/collisions/A0509_0_0/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/base/collisions/A0509_0_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/base/collisions/A0509_0_0/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_1/visuals/A0509_1_0/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_002",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/visuals/A0509_1_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_002",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/visuals/A0509_1_0/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_1/visuals/A0509_1_1/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/visuals/A0509_1_1/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/visuals/A0509_1_1/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_1/visuals/A0509_1_2/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_002",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/visuals/A0509_1_2/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_002",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/visuals/A0509_1_2/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_1/collisions/A0509_1_0/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/collisions/A0509_1_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/collisions/A0509_1_0/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_1/collisions/A0509_1_1/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/collisions/A0509_1_1/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/collisions/A0509_1_1/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_1/collisions/A0509_1_2/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/collisions/A0509_1_2/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_1/collisions/A0509_1_2/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_2/visuals/A0509_2_0/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/visuals/A0509_2_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/visuals/A0509_2_0/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_2/visuals/A0509_2_1/mesh/Material_002",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_3",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/visuals/A0509_2_1/mesh/Material_002.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_3",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/visuals/A0509_2_1/mesh/Material_002.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_2/visuals/A0509_2_1/mesh/Material_003",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/visuals/A0509_2_1/mesh/Material_003.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/visuals/A0509_2_1/mesh/Material_003.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_2/visuals/A0509_2_2/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/visuals/A0509_2_2/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/visuals/A0509_2_2/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_2/collisions/A0509_2_0/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/collisions/A0509_2_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/collisions/A0509_2_0/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_2/collisions/A0509_2_1/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        },
+        "allPurpose": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_2/collisions/A0509_2_1/mesh/Material_002",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_3",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/collisions/A0509_2_1/mesh/Material_002.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_3",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/collisions/A0509_2_1/mesh/Material_002.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_2/collisions/A0509_2_1/mesh/Material_003",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/collisions/A0509_2_1/mesh/Material_003.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/collisions/A0509_2_1/mesh/Material_003.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_2/collisions/A0509_2_2/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/collisions/A0509_2_2/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_2/collisions/A0509_2_2/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_3/visuals/A0509_3_0/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_002",
+          "schemas": [],
+          "relationship": "/World/a0509/link_3/visuals/A0509_3_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_002",
+          "schemas": [],
+          "relationship": "/World/a0509/link_3/visuals/A0509_3_0/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_3/visuals/A0509_3_1/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_3/visuals/A0509_3_1/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_3/visuals/A0509_3_1/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_3/collisions/A0509_3_0/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_3/collisions/A0509_3_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_3/collisions/A0509_3_0/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_3/collisions/A0509_3_1/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_3/collisions/A0509_3_1/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_3/collisions/A0509_3_1/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_4/visuals/A0509_4_0/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_4/visuals/A0509_4_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_4/visuals/A0509_4_0/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_4/visuals/A0509_4_1/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_4/visuals/A0509_4_1/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_4/visuals/A0509_4_1/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_4/collisions/A0509_4_0/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_4/collisions/A0509_4_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_4/collisions/A0509_4_0/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_4/collisions/A0509_4_1/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_4/collisions/A0509_4_1/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_4/collisions/A0509_4_1/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_5/visuals/A0509_5_0/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_002",
+          "schemas": [],
+          "relationship": "/World/a0509/link_5/visuals/A0509_5_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_002",
+          "schemas": [],
+          "relationship": "/World/a0509/link_5/visuals/A0509_5_0/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_5/visuals/A0509_5_1/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_5/visuals/A0509_5_1/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_5/visuals/A0509_5_1/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_5/collisions/A0509_5_0/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_5/collisions/A0509_5_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_5/collisions/A0509_5_0/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_5/collisions/A0509_5_1/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_5/collisions/A0509_5_1/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_5/collisions/A0509_5_1/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/A0509_6_0/mesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_002",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/A0509_6_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_002",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/A0509_6_0/mesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_007",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_3",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_007.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_3",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_007.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_011",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_011",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_011.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_011",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_011.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_012",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_012",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_012.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_012",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_012.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_013",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_013",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_013.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_013",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_013.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_009",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_009",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_009.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_009",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_009.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_014",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_014",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_014.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_014",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_014.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_015",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_015.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/defaultplastic_015.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_006",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_3",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_006.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_3",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_006.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_012",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_012",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_012.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_012",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_012.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_011",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_012",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_011.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_012",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/Material_011.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/subset_",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_009",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/subset_.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_009",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh/subset_.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/link_6/collisions/A0509_6_0/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/collisions/A0509_6_0/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_2",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/collisions/A0509_6_0/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_6/collisions/gripper_body_with_camera/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/collisions/gripper_body_with_camera/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/link_6/collisions/gripper_body_with_camera/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/defaultplastic_034",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_014",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/defaultplastic_034.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_014",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/defaultplastic_034.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/Material_009",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_10",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/Material_009.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_10",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/Material_009.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/defaultplastic_027",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_027",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/defaultplastic_027.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_027",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/defaultplastic_027.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/defaultplastic_028",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_014",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/defaultplastic_028.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_014",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh/defaultplastic_028.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/tool1_1/collisions/left_finger_v2/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_1/collisions/left_finger_v2/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_1/collisions/left_finger_v2/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/defaultplastic_034",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_014",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/defaultplastic_034.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_014",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/defaultplastic_034.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/defaultplastic_027",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_027",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/defaultplastic_027.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_027",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/defaultplastic_027.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/defaultplastic_028",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_014",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/defaultplastic_028.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_014",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/defaultplastic_028.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/Material_008",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/Material_10",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/Material_008.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/Material_10",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh/Material_008.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/a0509/tool1_2/collisions/right_finger_v2/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_2/collisions/right_finger_v2/mesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/a0509/Looks/defaultplastic_003",
+          "schemas": [],
+          "relationship": "/World/a0509/tool1_2/collisions/right_finger_v2/mesh.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:approximation": {
+          "value": "convexHull",
+          "authored": true
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/GroundPlane/CollisionMesh",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/Environment/Looks/ArtificialTurf",
+          "schemas": [],
+          "relationship": "/World/GroundPlane/CollisionMesh.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/Environment/Looks/ArtificialTurf",
+          "schemas": [],
+          "relationship": "/World/GroundPlane/CollisionMesh.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/GroundPlane/CollisionPlane",
+      "schemas": [
+        "PhysicsCollisionAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        },
+        "allPurpose": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        }
+      },
+      "attributes": {
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/Environment/Table/Top",
+      "schemas": [
+        "MaterialBindingAPI",
+        "PhysicsCollisionAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/Environment/Looks/TableLightOak",
+          "schemas": [],
+          "relationship": "/World/Environment/Table/Top.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/Environment/Looks/TableLightOak",
+          "schemas": [],
+          "relationship": "/World/Environment/Table/Top.material:binding"
+        }
+      },
+      "attributes": {
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/Environment/Table/TopWoodSurface",
+      "schemas": [
+        "MaterialBindingAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": "/World/Environment/Looks/TableLightOak",
+          "schemas": [],
+          "relationship": "/World/Environment/Table/TopWoodSurface.material:binding"
+        },
+        "allPurpose": {
+          "path": "/World/Environment/Looks/TableLightOak",
+          "schemas": [],
+          "relationship": "/World/Environment/Table/TopWoodSurface.material:binding"
+        }
+      },
+      "attributes": {}
+    },
+    {
+      "path": "/World/Environment/Table/LegFrontLeft",
+      "schemas": [
+        "PhysicsCollisionAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        },
+        "allPurpose": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        }
+      },
+      "attributes": {
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/Environment/Table/LegFrontRight",
+      "schemas": [
+        "PhysicsCollisionAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        },
+        "allPurpose": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        }
+      },
+      "attributes": {
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/Environment/Table/LegBackLeft",
+      "schemas": [
+        "PhysicsCollisionAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        },
+        "allPurpose": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        }
+      },
+      "attributes": {
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/Environment/Table/LegBackRight",
+      "schemas": [
+        "PhysicsCollisionAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        },
+        "allPurpose": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        }
+      },
+      "attributes": {
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/Environment/Objects/BlueCube",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsRigidBodyAPI",
+        "PhysicsMassAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        },
+        "allPurpose": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        }
+      },
+      "attributes": {
+        "physics:angularVelocity": {
+          "value": "(0, 0, 0)",
+          "authored": false
+        },
+        "physics:centerOfMass": {
+          "value": "(-inf, -inf, -inf)",
+          "authored": false
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        },
+        "physics:density": {
+          "value": "0.0",
+          "authored": false
+        },
+        "physics:diagonalInertia": {
+          "value": "(0, 0, 0)",
+          "authored": false
+        },
+        "physics:kinematicEnabled": {
+          "value": "False",
+          "authored": false
+        },
+        "physics:mass": {
+          "value": "0.15000000596046448",
+          "authored": true
+        },
+        "physics:principalAxes": {
+          "value": "(0, 0, 0, 0)",
+          "authored": false
+        },
+        "physics:rigidBodyEnabled": {
+          "value": "True",
+          "authored": false
+        },
+        "physics:startsAsleep": {
+          "value": "False",
+          "authored": false
+        },
+        "physics:velocity": {
+          "value": "(0, 0, 0)",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/Environment/Objects/YellowCube",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsRigidBodyAPI",
+        "PhysicsMassAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        },
+        "allPurpose": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        }
+      },
+      "attributes": {
+        "physics:angularVelocity": {
+          "value": "(0, 0, 0)",
+          "authored": false
+        },
+        "physics:centerOfMass": {
+          "value": "(-inf, -inf, -inf)",
+          "authored": false
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        },
+        "physics:density": {
+          "value": "0.0",
+          "authored": false
+        },
+        "physics:diagonalInertia": {
+          "value": "(0, 0, 0)",
+          "authored": false
+        },
+        "physics:kinematicEnabled": {
+          "value": "False",
+          "authored": false
+        },
+        "physics:mass": {
+          "value": "0.15000000596046448",
+          "authored": true
+        },
+        "physics:principalAxes": {
+          "value": "(0, 0, 0, 0)",
+          "authored": false
+        },
+        "physics:rigidBodyEnabled": {
+          "value": "True",
+          "authored": false
+        },
+        "physics:startsAsleep": {
+          "value": "False",
+          "authored": false
+        },
+        "physics:velocity": {
+          "value": "(0, 0, 0)",
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/Cube_7cm",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsRigidBodyAPI",
+        "PhysicsMassAPI"
+      ],
+      "bindings": {
+        "physics": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        },
+        "allPurpose": {
+          "path": null,
+          "schemas": [],
+          "relationship": null
+        }
+      },
+      "attributes": {
+        "physics:angularVelocity": {
+          "value": "(0, 0, 0)",
+          "authored": false
+        },
+        "physics:centerOfMass": {
+          "value": "(-inf, -inf, -inf)",
+          "authored": false
+        },
+        "physics:collisionEnabled": {
+          "value": "True",
+          "authored": false
+        },
+        "physics:density": {
+          "value": "0.0",
+          "authored": false
+        },
+        "physics:diagonalInertia": {
+          "value": "(0, 0, 0)",
+          "authored": false
+        },
+        "physics:kinematicEnabled": {
+          "value": "False",
+          "authored": false
+        },
+        "physics:mass": {
+          "value": "0.15000000596046448",
+          "authored": true
+        },
+        "physics:principalAxes": {
+          "value": "(0, 0, 0, 0)",
+          "authored": false
+        },
+        "physics:rigidBodyEnabled": {
+          "value": "True",
+          "authored": false
+        },
+        "physics:startsAsleep": {
+          "value": "False",
+          "authored": false
+        },
+        "physics:velocity": {
+          "value": "(0, 0, 0)",
+          "authored": false
+        }
+      }
+    }
+  ]
+}

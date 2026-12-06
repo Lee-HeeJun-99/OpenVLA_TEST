@@ -1,0 +1,4 @@
+# Zero Delay validation
+Run `bash sim_to_sim_zero_delay/run_zero_delay.sh` from the sim-to-sim workspace. Upload `zero_delay_*.tar.gz`.
+Uses the existing latency experiment (720 ticks, seed 20261204, left camera 10Hz, physics 60Hz) with only the SimulationApp experience changed. Original app and assets are not edited. The official legacy kit filename is preferred; the new base zero-delay filename is checked second. Missing kit or incompatible constructor fails explicitly. Runtime settings are recorded rather than assumed. No physics pause, gain changes, or MuJoCo rerun.
+The binary marker is a statistical test and not proof of exact exposure. Compare new RGB and metadata zero-lag scores, best lag, and frame count to the earlier baseline (0ms 48/110, best 50ms 73/110). Do not declare synchronization solely from a kit name. Runtime not tested here.

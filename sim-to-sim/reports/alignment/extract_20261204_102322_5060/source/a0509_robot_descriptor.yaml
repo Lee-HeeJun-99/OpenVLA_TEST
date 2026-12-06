@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+api_version: 1.0
+
+# Only the six arm joints participate in IK, RRT, and arm trajectories.
+cspace:
+  - joint_1
+  - joint_2
+  - joint_3
+  - joint_4
+  - joint_5
+  - joint_6
+
+root_link: base
+
+default_q: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+# Conservative initial limits for time-parameterized demonstration trajectories.
+# Retune these against the real A0509 controller before hardware deployment.
+acceleration_limits: [3.0, 3.0, 3.0, 6.0, 6.0, 6.0]
+jerk_limits: [30.0, 30.0, 30.0, 60.0, 60.0, 60.0]
+
+cspace_to_urdf_rules:
+  - {name: gripper_joint_1, rule: fixed, value: 0.0}
+  - {name: gripper_joint_2, rule: fixed, value: 0.0}
+
+# These spheres preserve the supplied package's initial approximation. They are
+# sufficient for bringing up IK/RRT, but must be refitted in the XRDF editor
+# before collision-avoidance results are treated as physically reliable.
+collision_spheres:
+  - link_1:
+      - {center: [0.0, 0.0, 0.0], radius: 0.10}
+  - link_2:
+      - {center: [0.0, 0.0, 0.10], radius: 0.08}
+      - {center: [0.0, 0.0, 0.30], radius: 0.08}
+  - link_3:
+      - {center: [0.0, 0.0, 0.05], radius: 0.07}
+      - {center: [0.0, 0.0, 0.15], radius: 0.07}
+  - link_4:
+      - {center: [0.0, 0.0, 0.05], radius: 0.06}
+  - link_5:
+      - {center: [0.0, 0.0, 0.0], radius: 0.05}
+  - link_6:
+      - {center: [0.0, 0.0, 0.0], radius: 0.04}
+  - tool0:
+      - {center: [0.0, 0.0, 0.0], radius: 0.05}
+  - tool1_1:
+      - {center: [0.0, 0.0, 0.0], radius: 0.02}
+  - tool1_2:
+      - {center: [0.0, 0.0, 0.0], radius: 0.02}

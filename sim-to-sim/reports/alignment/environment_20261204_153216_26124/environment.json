@@ -1,0 +1,3965 @@
+{
+  "source_sha256": "cb0fe50d9191187987b722f7745d501858273fd48372d9f8bae3cb9fc79b0cf0",
+  "candidate_sha256": "df872de23f7850a2e2b2d2c095025012188f14f8ebe2a1a506948f5edc633ab8",
+  "mujoco_version": "3.15.0",
+  "controller_unchanged": true,
+  "geometry_unchanged": true,
+  "physics_steps": 0,
+  "rows": [
+    {
+      "item": "oak texture SHA256",
+      "status": "EXACT",
+      "reference": "458cbaacdcbdd3736ccc25aba20857df59f88bcf5408df4de8eecea465f82246",
+      "applied": "458cbaacdcbdd3736ccc25aba20857df59f88bcf5408df4de8eecea465f82246",
+      "note": ""
+    },
+    {
+      "item": "oak texture scale",
+      "status": "STORED",
+      "reference": [
+        0.8299999833106995,
+        0.4399999976158142,
+        0.4399999976158142,
+        1.0
+      ],
+      "applied": [
+        0.8299999833106995,
+        0.4399999976158142,
+        0.4399999976158142,
+        1.0
+      ],
+      "note": "native texture modulation and sRGB decoding not certified"
+    },
+    {
+      "item": "oak roughness",
+      "status": "STORED_NOT_NATIVE_EQUIVALENT",
+      "reference": 0.7200000286102295,
+      "applied": 0.7200000286102295,
+      "note": "PBR attribute; classic renderer does not reproduce USD shader"
+    },
+    {
+      "item": "oak metallic",
+      "status": "STORED_NOT_NATIVE_EQUIVALENT",
+      "reference": 0.0,
+      "applied": 0.0,
+      "note": "PBR attribute; classic renderer does not reproduce USD shader"
+    },
+    {
+      "item": "oak specularColor",
+      "status": "UNMAPPED",
+      "reference": [
+        0.18000000715255737,
+        0.18000000715255737,
+        0.18000000715255737
+      ],
+      "applied": "0.1",
+      "note": "scalar Phong versus USD shader color"
+    },
+    {
+      "item": "oak UV repeat",
+      "status": "STORED",
+      "reference": [
+        1,
+        1
+      ],
+      "applied": [
+        1,
+        1
+      ],
+      "note": "primitive UV coordinates and sampling still require comparison"
+    },
+    {
+      "item": "turf texture SHA256",
+      "status": "EXACT",
+      "reference": "ff711781b0ba0d7007fb9dac9c5277900708a673ddbbd9392c02c4b8989bde52",
+      "applied": "ff711781b0ba0d7007fb9dac9c5277900708a673ddbbd9392c02c4b8989bde52",
+      "note": ""
+    },
+    {
+      "item": "turf texture scale",
+      "status": "STORED",
+      "reference": [
+        0.25,
+        0.27000001072883606,
+        0.23999999463558197,
+        1.0
+      ],
+      "applied": [
+        0.25,
+        0.27000001072883606,
+        0.23999999463558197,
+        1.0
+      ],
+      "note": "native texture modulation and sRGB decoding not certified"
+    },
+    {
+      "item": "turf roughness",
+      "status": "STORED_NOT_NATIVE_EQUIVALENT",
+      "reference": 0.9599999785423279,
+      "applied": 0.9599999785423279,
+      "note": "PBR attribute; classic renderer does not reproduce USD shader"
+    },
+    {
+      "item": "turf metallic",
+      "status": "STORED_NOT_NATIVE_EQUIVALENT",
+      "reference": 0.0,
+      "applied": 0.0,
+      "note": "PBR attribute; classic renderer does not reproduce USD shader"
+    },
+    {
+      "item": "turf specularColor",
+      "status": "UNMAPPED",
+      "reference": [
+        0.07999999821186066,
+        0.07999999821186066,
+        0.07999999821186066
+      ],
+      "applied": "0.1",
+      "note": "scalar Phong versus USD shader color"
+    },
+    {
+      "item": "turf UV repeat",
+      "status": "STORED",
+      "reference": [
+        100.0,
+        100.0
+      ],
+      "applied": [
+        100.0,
+        100.0
+      ],
+      "note": "primitive UV coordinates and sampling still require comparison"
+    },
+    {
+      "item": "BlueCube RGB",
+      "status": "EXACT",
+      "reference": [
+        0.03999999910593033,
+        0.18000000715255737,
+        0.8999999761581421
+      ],
+      "applied": [
+        0.03999999910593033,
+        0.18000000715255737,
+        0.8999999761581421
+      ],
+      "note": ""
+    },
+    {
+      "item": "YellowCube RGB",
+      "status": "EXACT",
+      "reference": [
+        0.949999988079071,
+        0.7200000286102295,
+        0.029999999329447746
+      ],
+      "applied": [
+        0.949999988079071,
+        0.7200000286102295,
+        0.029999999329447746
+      ],
+      "note": ""
+    },
+    {
+      "item": "Cube_7cm RGB",
+      "status": "EXACT",
+      "reference": [
+        0.8500000238418579,
+        0.07999999821186066,
+        0.03999999910593033
+      ],
+      "applied": [
+        0.8500000238418579,
+        0.07999999821186066,
+        0.03999999910593033
+      ],
+      "note": ""
+    },
+    {
+      "item": "key light color and direction",
+      "status": "EXACT",
+      "reference": {
+        "color": [
+          1.0,
+          0.9399999976158142,
+          0.8399999737739563
+        ],
+        "direction": [
+          0.6125710384338148,
+          0.27128067940940276,
+          -0.7424038765061041
+        ]
+      },
+      "applied": {
+        "color": [
+          1.0,
+          0.9399999976158142,
+          0.8399999737739563
+        ],
+        "direction": [
+          0.6125710384338148,
+          0.27128067940940276,
+          -0.7424038765061041
+        ]
+      },
+      "note": ""
+    },
+    {
+      "item": "key intensity",
+      "status": "STORED_NOT_NATIVE_EQUIVALENT",
+      "reference": 1985.0,
+      "applied": 1985.0,
+      "note": "raw source number stored; units and native renderer not equivalent"
+    },
+    {
+      "item": "fill DomeLight",
+      "status": "APPROXIMATION",
+      "reference": {
+        "intensity": 555.0,
+        "color": [
+          0.8199999928474426,
+          0.8799999952316284,
+          1.0
+        ],
+        "exposure": 0.0
+      },
+      "applied": "0.22926951941074591 0.24604533871715556 0.2795969773299748",
+      "note": "existing ratio proxy retained, not physical equivalence"
+    },
+    {
+      "item": "key angle and exposure",
+      "status": "UNMAPPED",
+      "reference": {
+        "angle": 2.0,
+        "exposure": 0.0
+      },
+      "applied": null,
+      "note": ""
+    },
+    {
+      "item": "native skybox and Phong specular",
+      "status": "UNMAPPED",
+      "reference": null,
+      "applied": {
+        "skybox": "<texture name=\"sky\" type=\"skybox\" builtin=\"flat\" rgb1=\".75 .77 .8\" width=\"64\" height=\"64\" />\n  ",
+        "light_specular": [
+          [
+            0.30000001192092896,
+            0.30000001192092896,
+            0.30000001192092896
+          ]
+        ]
+      },
+      "note": "legacy native settings, not source-equivalent"
+    },
+    {
+      "item": "headlight",
+      "status": "EXACT",
+      "reference": "absent",
+      "applied": false,
+      "note": ""
+    },
+    {
+      "item": "base sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          7,
+          8
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "base contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871,
+            0.011999838054180145
+          ]
+        ],
+        "rest": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "base mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            9999.0
+          ]
+        ],
+        "inertia": [
+          [
+            0.024842040613293648,
+            9.957253496395424e-06,
+            1.4368211850523949e-05,
+            9.957260772353038e-06,
+            0.0278860405087471,
+            -4.705795436166227e-05,
+            1.4368211850523949e-05,
+            -4.705792525783181e-05,
+            0.02496200054883957
+          ]
+        ],
+        "com": [
+          [
+            -9.999999974752427e-07,
+            -0.001095999963581562,
+            0.8530064821243286,
+            -0.007926223799586296,
+            0.059700898826122284,
+            -0.002073961077257991,
+            0.9981827735900879
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "link_1 sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          14,
+          15,
+          16
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "link_1 contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871,
+            0.005450000986456871,
+            0.005450000986456871
+          ]
+        ],
+        "rest": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "link_1 mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            3.7149999141693115
+          ]
+        ],
+        "inertia": [
+          [
+            0.01899000070989132,
+            7.857488526497036e-07,
+            1.864998193923384e-05,
+            7.857452146708965e-07,
+            0.013730998151004314,
+            -0.0007282798178493977,
+            1.864998193923384e-05,
+            -0.0007282800506800413,
+            0.016860000789165497
+          ]
+        ],
+        "com": [
+          [
+            -6.900000153109431e-05,
+            0.02442299947142601,
+            -0.007375000044703484,
+            0.10870572179555893,
+            -0.0046017528511583805,
+            -5.7994009694084525e-05,
+            0.9940633773803711
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "link_2 sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          19,
+          20,
+          21
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "link_2 contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871,
+            0.005450000986456871,
+            0.005450000986456871
+          ]
+        ],
+        "rest": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "link_2 mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            6.836999416351318
+          ]
+        ],
+        "inertia": [
+          [
+            0.019399000331759453,
+            0.00010315819235984236,
+            4.298468411434442e-06,
+            0.00010315819235984236,
+            0.25627005100250244,
+            5.167268682271242e-06,
+            4.298468411434442e-06,
+            5.167326889932156e-06,
+            0.25442007184028625
+          ]
+        ],
+        "com": [
+          [
+            0.20449000597000122,
+            -1.2520999844990678e-17,
+            0.13270999491214752,
+            0.001397068495862186,
+            8.835843800625298e-06,
+            -0.00021776409994345158,
+            0.9999990463256836
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "link_3 sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          26,
+          27
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "link_3 contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871,
+            0.005450000986456871
+          ]
+        ],
+        "rest": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "link_3 mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            2.7690000534057617
+          ]
+        ],
+        "inertia": [
+          [
+            0.012525999918580055,
+            -7.186882612586487e-06,
+            1.3345001207198948e-05,
+            -7.186889888544101e-06,
+            0.01386799942702055,
+            -0.00047287007328122854,
+            1.3345003026188351e-05,
+            -0.00047287001507356763,
+            0.008818600326776505
+          ]
+        ],
+        "com": [
+          [
+            7.100000220816582e-05,
+            -0.005123000126332045,
+            0.03300900012254715,
+            -0.046273618936538696,
+            -0.0015406707534566522,
+            0.0031013665720820427,
+            0.9989228844642639
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "link_4 sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          30,
+          31
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "link_4 contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871,
+            0.005450000986456871
+          ]
+        ],
+        "rest": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "link_4 mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            2.678999900817871
+          ]
+        ],
+        "inertia": [
+          [
+            0.056067999452352524,
+            2.210898310295306e-05,
+            1.4522020137519576e-05,
+            2.210898310295306e-05,
+            0.047122009098529816,
+            -0.014996995218098164,
+            1.4522012861561961e-05,
+            -0.014996993355453014,
+            0.013328993692994118
+          ]
+        ],
+        "com": [
+          [
+            -8.600000001024455e-05,
+            0.08634799718856812,
+            -0.0860309973359108,
+            -0.18048317730426788,
+            0.00021311946329660714,
+            0.002386917592957616,
+            0.983575165271759
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "link_5 sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          34,
+          35
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "link_5 contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871,
+            0.005450000986456871
+          ]
+        ],
+        "rest": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "link_5 mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            2.0510001182556152
+          ]
+        ],
+        "inertia": [
+          [
+            0.009078798815608025,
+            -5.399714609666262e-06,
+            8.395501936320215e-06,
+            -5.399714154918911e-06,
+            0.008472098968923092,
+            -0.00018160016043111682,
+            8.395494660362601e-06,
+            -0.00018160016043111682,
+            0.01045299880206585
+          ]
+        ],
+        "com": [
+          [
+            9.100000170292333e-05,
+            -0.0064570000395178795,
+            0.015433999709784985,
+            0.04531365633010864,
+            0.003346268320456147,
+            -0.0035564859863370657,
+            0.9989609122276306
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "link_6 sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          37,
+          38
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "link_6 contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871,
+            0.005450000986456871
+          ]
+        ],
+        "rest": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "link_6 mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            2.7730000019073486
+          ]
+        ],
+        "inertia": [
+          [
+            0.01565108634531498,
+            1.2828697038003156e-07,
+            6.917067366885021e-06,
+            1.2828697038003156e-07,
+            0.01659918762743473,
+            7.161816029110923e-06,
+            6.917063728906214e-06,
+            7.16181421012152e-06,
+            0.012518102303147316
+          ]
+        ],
+        "com": [
+          [
+            1.9832037651212886e-05,
+            2.1849531549378298e-05,
+            -0.042872581630945206,
+            0.0008774794987402856,
+            -0.0011037944350391626,
+            -7.502453809138387e-05,
+            0.9999989867210388
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "tool1_1 sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          50
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "tool1_1 contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871
+          ]
+        ],
+        "rest": [
+          [
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "tool1_1 mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            0.5
+          ]
+        ],
+        "inertia": [
+          [
+            0.008658197708427906,
+            7.819794518582057e-06,
+            2.2494932636618614e-06,
+            7.81979633757146e-06,
+            0.006818400230258703,
+            5.611498636426404e-06,
+            2.2494932636618614e-06,
+            5.611498636426404e-06,
+            0.008072898723185062
+          ]
+        ],
+        "com": [
+          [
+            -3.300000025774352e-05,
+            3.600000127335079e-05,
+            -0.04944299906492233,
+            -0.0022284728474915028,
+            -0.0019466736121103168,
+            0.002126692095771432,
+            0.9999934434890747
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "tool1_2 sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          55
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "tool1_2 contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871
+          ]
+        ],
+        "rest": [
+          [
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "tool1_2 mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            0.5
+          ]
+        ],
+        "inertia": [
+          [
+            0.008658197708427906,
+            7.819794518582057e-06,
+            2.2494932636618614e-06,
+            7.81979633757146e-06,
+            0.006818400230258703,
+            5.611498636426404e-06,
+            2.2494932636618614e-06,
+            5.611498636426404e-06,
+            0.008072898723185062
+          ]
+        ],
+        "com": [
+          [
+            -3.300000025774352e-05,
+            3.600000127335079e-05,
+            -0.04944299906492233,
+            -0.0022284728474915028,
+            -0.0019466736121103168,
+            0.002126692095771432,
+            0.9999934434890747
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "BlueCube sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          60
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "BlueCube contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871
+          ]
+        ],
+        "rest": [
+          [
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "BlueCube mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            0.15000000596046448
+          ]
+        ],
+        "inertia": [
+          [
+            3.0625000363215804e-05,
+            0.0,
+            0.0,
+            0.0,
+            3.0625000363215804e-05,
+            0.0,
+            0.0,
+            0.0,
+            3.0625000363215804e-05
+          ]
+        ],
+        "com": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "YellowCube sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          61
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "YellowCube contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871
+          ]
+        ],
+        "rest": [
+          [
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "YellowCube mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            0.15000000596046448
+          ]
+        ],
+        "inertia": [
+          [
+            3.0625000363215804e-05,
+            0.0,
+            0.0,
+            0.0,
+            3.0625000363215804e-05,
+            0.0,
+            0.0,
+            0.0,
+            3.0625000363215804e-05
+          ]
+        ],
+        "com": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "Cube_7cm sliding friction",
+      "status": "APPLIED",
+      "reference": 0.5,
+      "applied": {
+        "coefficient": 0.5,
+        "geom_ids": [
+          62
+        ]
+      },
+      "note": "static/dynamic source equal; torsional/rolling and contact law not equivalent"
+    },
+    {
+      "item": "Cube_7cm contact/rest offsets",
+      "status": "UNMAPPED",
+      "reference": {
+        "contact": [
+          [
+            0.005450000986456871
+          ]
+        ],
+        "rest": [
+          [
+            0.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "no contact-law equivalence asserted; no solver tuning"
+    },
+    {
+      "item": "Cube_7cm mass / inertia runtime",
+      "status": "MEASURED",
+      "reference": {
+        "mass": [
+          [
+            0.15000000596046448
+          ]
+        ],
+        "inertia": [
+          [
+            3.0625000363215804e-05,
+            0.0,
+            0.0,
+            0.0,
+            3.0625000363215804e-05,
+            0.0,
+            0.0,
+            0.0,
+            3.0625000363215804e-05
+          ]
+        ],
+        "com": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "applied": null,
+      "note": "compare compiled data in environment.json"
+    },
+    {
+      "item": "static table/floor friction",
+      "status": "UNVERIFIED",
+      "reference": null,
+      "applied": null,
+      "note": "static rigid-body tensor view not available in prior audit"
+    },
+    {
+      "item": "robot material subsets",
+      "status": "UNVERIFIED",
+      "reference": null,
+      "applied": null,
+      "note": "source bindings included in Isaac dump; no output RGB fitting"
+    },
+    {
+      "item": "world base",
+      "status": "UNVERIFIED",
+      "reference": null,
+      "applied": null,
+      "note": "runtime displacement is not a permanent coordinate calibration; pose data retained"
+    },
+    {
+      "item": "camera time sync",
+      "status": "NOT_TESTED",
+      "reference": null,
+      "applied": null,
+      "note": "no simulation stepping in MuJoCo"
+    }
+  ],
+  "compiled": {
+    "body_pos": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.979528009892
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.409000009298,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.36700001359,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.123999997973,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.00999999977648
+      ],
+      [
+        0.0,
+        0.0,
+        0.00999999977648
+      ],
+      [
+        0.62,
+        0.000488163954463,
+        0.861529
+      ],
+      [
+        0.5,
+        -0.179511836046,
+        0.861529
+      ],
+      [
+        0.5,
+        0.180488163954,
+        0.861529
+      ]
+    ],
+    "body_quat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.49989818731332647,
+        -0.500101817320379,
+        -0.4999999873168522,
+        -0.4999999873168522
+      ],
+      [
+        0.7070347625201404,
+        0.0,
+        0.0,
+        0.7071787925186167
+      ],
+      [
+        0.7070347625201404,
+        0.7071787925186167,
+        0.0,
+        0.0
+      ],
+      [
+        0.7070347625201404,
+        -0.7071787925186167,
+        0.0,
+        0.0
+      ],
+      [
+        0.7070347625201404,
+        0.7071787925186167,
+        0.0,
+        0.0
+      ],
+      [
+        0.7071054811853872,
+        0.0,
+        0.0,
+        -0.707108081185318
+      ],
+      [
+        0.7071054811853872,
+        0.0,
+        0.0,
+        -0.707108081185318
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "body_mass": [
+      0.0,
+      0.0,
+      3.7149999141693115,
+      6.836999893188477,
+      2.7690000534057617,
+      2.678999900817871,
+      2.0510001182556152,
+      2.7730000019073486,
+      0.5,
+      0.5,
+      0.15000000596046448,
+      0.15000000596046448,
+      0.15000000596046448
+    ],
+    "body_inertia": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0189901702106,
+        0.0135697899386,
+        0.0170210395008
+      ],
+      [
+        0.0193989556283,
+        0.256270080805,
+        0.254420042038
+      ],
+      [
+        0.012525992468,
+        0.0139119522646,
+        0.00877465587109
+      ],
+      [
+        0.0560680814087,
+        0.0528175011277,
+        0.00763341877609
+      ],
+      [
+        0.00907877739519,
+        0.00845555309206,
+        0.0104695660993
+      ],
+      [
+        0.0156511031091,
+        0.016599200666,
+        0.0125180752948
+      ],
+      [
+        0.00865824054927,
+        0.0068183420226,
+        0.00807291548699
+      ],
+      [
+        0.00865824054927,
+        0.0068183420226,
+        0.00807291548699
+      ],
+      [
+        3.062500121692817e-05,
+        3.062500121692817e-05,
+        3.062500121692817e-05
+      ],
+      [
+        3.062500121692817e-05,
+        3.062500121692817e-05,
+        3.062500121692817e-05
+      ],
+      [
+        3.062500121692817e-05,
+        3.062500121692817e-05,
+        3.062500121692817e-05
+      ]
+    ],
+    "body_ipos": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -6.90000015311e-05,
+        0.0244229994714,
+        -0.0073750000447
+      ],
+      [
+        0.20449000597,
+        -1.2520999845e-17,
+        0.132709994912
+      ],
+      [
+        7.10000022082e-05,
+        -0.00512300012633,
+        0.0330090001225
+      ],
+      [
+        -8.60000000102e-05,
+        0.0863479971886,
+        -0.0860309973359
+      ],
+      [
+        9.10000017029e-05,
+        -0.00645700003952,
+        0.0154339997098
+      ],
+      [
+        1.98320376512e-05,
+        2.18495315494e-05,
+        -0.0428725816309
+      ],
+      [
+        -3.30000002577e-05,
+        3.60000012734e-05,
+        -0.0494429990649
+      ],
+      [
+        -3.30000002577e-05,
+        3.60000012734e-05,
+        -0.0494429990649
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "body_iquat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.9940633223267495,
+        0.10870571150604819,
+        -0.004601752640432276,
+        -5.799400546851512e-05
+      ],
+      [
+        0.9999990003497651,
+        0.001397068430635155,
+        8.835843561297853e-06,
+        -0.000217764089187951
+      ],
+      [
+        0.9989228000110214,
+        -0.04627361536815905,
+        -0.0015406706457837941,
+        0.0031013662895631503
+      ],
+      [
+        0.9835751522469729,
+        -0.1804831767423712,
+        0.0002131194561533031,
+        0.0023869175569173617
+      ],
+      [
+        0.9989608734011187,
+        0.04531365479345372,
+        0.0033462682109004233,
+        -0.0035564859053030516
+      ],
+      [
+        0.9999990030188715,
+        0.0008774795149009615,
+        -0.0011037944929526576,
+        -7.50245377240284e-05
+      ],
+      [
+        0.9999933607550184,
+        -0.0022284726234035553,
+        -0.0019466734457348745,
+        0.002126691831469226
+      ],
+      [
+        0.9999933607550184,
+        -0.0022284726234035553,
+        -0.0019466734457348745,
+        0.002126691831469226
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "jnt_axis": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "jnt_range": [
+      [
+        -6.28319968825,
+        6.28319968825
+      ],
+      [
+        -6.28319968825,
+        6.28319968825
+      ],
+      [
+        -2.79249990526,
+        2.79249990526
+      ],
+      [
+        -6.28319968825,
+        6.28319968825
+      ],
+      [
+        -6.28319968825,
+        6.28319968825
+      ],
+      [
+        -6.28319968825,
+        6.28319968825
+      ],
+      [
+        -0.0289999991655,
+        0.0
+      ],
+      [
+        0.0,
+        0.0289999991655
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "geom_pos": [
+      [
+        0.620488119843,
+        0.000488163954463,
+        0.818029
+      ],
+      [
+        0.390488119843,
+        0.530488163954,
+        0.3965145
+      ],
+      [
+        0.390488119843,
+        -0.529511836045,
+        0.3965145
+      ],
+      [
+        0.850488119843,
+        0.530488163954,
+        0.3965145
+      ],
+      [
+        0.850488119843,
+        -0.529511836045,
+        0.3965145
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        3.0071954381560675e-06,
+        -0.0006943533353720635,
+        0.8642759870917606
+      ],
+      [
+        0.0005458935982623945,
+        -0.006159229080184169,
+        0.4176525182605449
+      ],
+      [
+        3.0071954381560675e-06,
+        -0.0006943533353720635,
+        0.8642759870917606
+      ],
+      [
+        0.00021718602952366288,
+        -7.931122071251627e-05,
+        0.17997521608044234
+      ],
+      [
+        0.0005372754501622967,
+        -0.006720428403797599,
+        0.42990518566063624
+      ],
+      [
+        1.5094680750692984e-07,
+        0.07225113677931197,
+        -1.6603416658267891e-06
+      ],
+      [
+        6.933254727069347e-07,
+        0.005493314392047616,
+        0.013494634434905176
+      ],
+      [
+        -5.699107297037573e-06,
+        -0.00823614780438556,
+        0.09013975446493937
+      ],
+      [
+        1.5094680750692984e-07,
+        0.07225113677931197,
+        -1.6603416658267891e-06
+      ],
+      [
+        6.933254727069347e-07,
+        0.005493314392047616,
+        0.013494634434905176
+      ],
+      [
+        -5.699107297037573e-06,
+        -0.00823614780438556,
+        0.09013975446493937
+      ],
+      [
+        0.005470732569513621,
+        2.6132408409077916e-06,
+        0.15500973515179278
+      ],
+      [
+        0.4035285916048989,
+        5.162360938652424e-07,
+        0.15502182300097278
+      ],
+      [
+        0.005470732569513621,
+        2.6132408409077916e-06,
+        0.15500973515179278
+      ],
+      [
+        0.2047119452733521,
+        -0.0006687200700611232,
+        0.1414974806802159
+      ],
+      [
+        0.4035285916048989,
+        5.162360938652424e-07,
+        0.15502182300097278
+      ],
+      [
+        0.21698456201570884,
+        -0.04088168296676494,
+        0.14147425539889222
+      ],
+      [
+        0.2044915198938853,
+        2.3213078628807546e-05,
+        0.14149835055249463
+      ],
+      [
+        2.2183151114476224e-07,
+        6.863646586441472e-07,
+        0.07229522408376408
+      ],
+      [
+        2.1674024016262334e-06,
+        0.010261805064429403,
+        0.009965586271449242
+      ],
+      [
+        2.2183151114476224e-07,
+        6.863646586441472e-07,
+        0.07229522408376408
+      ],
+      [
+        2.1674024016262334e-06,
+        0.010261805064429403,
+        0.009965586271449242
+      ],
+      [
+        -1.249017788569545e-05,
+        0.05606221372940108,
+        -0.18851713834653797
+      ],
+      [
+        4.973279997700508e-07,
+        0.13341202414703604,
+        -0.002905310831693894
+      ],
+      [
+        -1.249017788569545e-05,
+        0.05606221372940108,
+        -0.18851713834653797
+      ],
+      [
+        4.973279997700508e-07,
+        0.13341202414703604,
+        -0.002905310831693894
+      ],
+      [
+        2.8074090164613912e-06,
+        6.76458555939813e-07,
+        0.05740822296364537
+      ],
+      [
+        7.959777335601328e-07,
+        0.012517401077018228,
+        0.002567008905145739
+      ],
+      [
+        2.8074090164613912e-06,
+        6.76458555939813e-07,
+        0.05740822296364537
+      ],
+      [
+        7.959777335601328e-07,
+        0.012517401077018228,
+        0.002567008905145739
+      ],
+      [
+        1.4115824320441067e-06,
+        3.30493587261184e-05,
+        -0.033211544698325456
+      ],
+      [
+        1.4115824320441067e-06,
+        3.30493587261184e-05,
+        -0.033211544698325456
+      ],
+      [
+        -0.016967693203052064,
+        -0.000461164886308696,
+        0.07067887445472734
+      ],
+      [
+        0.009787656481341887,
+        -3.425047073274198e-08,
+        0.017475408804932684
+      ],
+      [
+        0.029932531719027235,
+        0.0002535230189059172,
+        0.1089984712679712
+      ],
+      [
+        0.030914667991143337,
+        -0.019041207379849115,
+        0.08528043485339167
+      ],
+      [
+        0.028388725989037633,
+        0.040000870490931505,
+        0.13865885897061705
+      ],
+      [
+        0.030009062641148877,
+        -1.0569725837691038e-05,
+        0.17403034340069062
+      ],
+      [
+        0.029666208083928294,
+        -0.015638698027032633,
+        0.14143888141663036
+      ],
+      [
+        0.030544843703374135,
+        0.03999985291312102,
+        0.14564979624306948
+      ],
+      [
+        0.057478802800754264,
+        -2.032518356874583e-07,
+        0.09769852659720096
+      ],
+      [
+        -0.10543202673754419,
+        0.00022136755751566543,
+        0.026639225620845794
+      ],
+      [
+        -0.014843556463319708,
+        4.059452723006066e-07,
+        0.004950144063798098
+      ],
+      [
+        -0.11554864814496775,
+        0.00023403966796828037,
+        0.059201246180726225
+      ],
+      [
+        -0.02549713386695564,
+        0.03000600090148921,
+        0.19178629747286988
+      ],
+      [
+        -0.030653971863706483,
+        0.030007794119215933,
+        0.1970788222103312
+      ],
+      [
+        -0.020974442440962825,
+        0.030008248714121923,
+        0.24692673173807228
+      ],
+      [
+        -0.023337626371580766,
+        0.030007398244388188,
+        0.15584975196552
+      ],
+      [
+        -0.0162463683963172,
+        0.030007434425451972,
+        0.15908183879348123
+      ],
+      [
+        0.02547834662008975,
+        0.030005999260644525,
+        0.1917909749385546
+      ],
+      [
+        0.03061876161530549,
+        0.030007794155073677,
+        0.19707872103256038
+      ],
+      [
+        0.023349630104553293,
+        0.03000743998459012,
+        0.15584975148779845
+      ],
+      [
+        0.016258371178076835,
+        0.03000743486520148,
+        0.15908184031970324
+      ],
+      [
+        0.020939206825875814,
+        0.030008248689271298,
+        0.24692673173764879
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "geom_quat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0018275364415059614,
+        0.7070976150903124,
+        0.001864389789837717,
+        0.7071111276842301
+      ],
+      [
+        0.6752663263382287,
+        0.7375334504469749,
+        0.007584813656467389,
+        -0.0015061830068530324
+      ],
+      [
+        0.0018275364415059614,
+        0.7070976150903124,
+        0.001864389789837717,
+        0.7071111276842301
+      ],
+      [
+        0.4999078452071883,
+        0.5001222953706723,
+        -0.4998923706849214,
+        0.5000774477063408
+      ],
+      [
+        0.6189380927164482,
+        0.7853965242828816,
+        0.008041857005325148,
+        -0.0018070873808003905
+      ],
+      [
+        0.7007457575051642,
+        0.09463723041294099,
+        0.09464172619553825,
+        0.7007439772277831
+      ],
+      [
+        0.9999535909187969,
+        0.00963301751580501,
+        5.032355712931134e-05,
+        0.00013582961090036747
+      ],
+      [
+        -0.11161333219273945,
+        0.6982423355249132,
+        -0.11236719591088373,
+        0.6981215640851364
+      ],
+      [
+        0.7007457575051642,
+        0.09463723041294099,
+        0.09464172619553825,
+        0.7007439772277831
+      ],
+      [
+        0.9999535909187969,
+        0.00963301751580501,
+        5.032355712931134e-05,
+        0.00013582961090036747
+      ],
+      [
+        -0.11161333219273945,
+        0.6982423355249132,
+        -0.11236719591088373,
+        0.6981215640851364
+      ],
+      [
+        0.7072174449256106,
+        -0.007256404123800167,
+        -0.007235044379397265,
+        0.706921837493306
+      ],
+      [
+        0.7072271527823338,
+        0.007294508748360913,
+        0.007296603832707173,
+        0.7069111005508572
+      ],
+      [
+        0.7072174449256106,
+        -0.007256404123800167,
+        -0.007235044379397265,
+        0.706921837493306
+      ],
+      [
+        -0.00016946962034353197,
+        0.7070958720239959,
+        -0.0008933846550237545,
+        0.7071171055140266
+      ],
+      [
+        0.7072271527823338,
+        0.007294508748360913,
+        0.007296603832707173,
+        0.7069111005508572
+      ],
+      [
+        0.5001402653030271,
+        0.4996635242046353,
+        0.49842032366310357,
+        0.5017701252183027
+      ],
+      [
+        -0.09907759554917556,
+        0.7001229192174079,
+        -0.09907820066231299,
+        0.7001392991399724
+      ],
+      [
+        0.5011266120793888,
+        0.49887084367182183,
+        -0.5011221540703805,
+        0.49887532179880706
+      ],
+      [
+        0.7535248603294734,
+        0.6574194098683682,
+        5.628704057752442e-05,
+        -3.5007784182893824e-05
+      ],
+      [
+        0.5011266120793888,
+        0.49887084367182183,
+        -0.5011221540703805,
+        0.49887532179880706
+      ],
+      [
+        0.7535248603294734,
+        0.6574194098683682,
+        5.628704057752442e-05,
+        -3.5007784182893824e-05
+      ],
+      [
+        0.6810101298706748,
+        -0.18265761935357633,
+        0.18383331114160523,
+        0.6848844507070704
+      ],
+      [
+        0.6954673415239851,
+        0.718557685169861,
+        0.00014514100351188832,
+        -9.429200526448177e-05
+      ],
+      [
+        0.6810101298706748,
+        -0.18265761935357633,
+        0.18383331114160523,
+        0.6848844507070704
+      ],
+      [
+        0.6954673415239851,
+        0.718557685169861,
+        0.00014514100351188832,
+        -9.429200526448177e-05
+      ],
+      [
+        -0.07599171262960125,
+        0.7030227045092534,
+        0.0759959461517517,
+        0.7029999663759735
+      ],
+      [
+        0.7256320457667984,
+        0.6880828574474409,
+        -0.00021662058893546157,
+        0.000261760917082726
+      ],
+      [
+        -0.07599171262960125,
+        0.7030227045092534,
+        0.0759959461517517,
+        0.7029999663759735
+      ],
+      [
+        0.7256320457667984,
+        0.6880828574474409,
+        -0.00021662058893546157,
+        0.000261760917082726
+      ],
+      [
+        -0.007305990937794937,
+        0.7067984749207943,
+        0.014413598370321856,
+        0.7072303631265273
+      ],
+      [
+        -0.007305990937794937,
+        0.7067984749207943,
+        0.014413598370321856,
+        0.7072303631265273
+      ],
+      [
+        0.6080864428921382,
+        0.3650184341535367,
+        0.35944056828913445,
+        0.6064609621128749
+      ],
+      [
+        1.2394666362713913e-06,
+        0.7077241550027629,
+        -1.2373032267087858e-06,
+        0.7064888678688168
+      ],
+      [
+        0.9995443345014745,
+        0.029984708759398224,
+        0.0013626767783279253,
+        -0.0031911939169312143
+      ],
+      [
+        0.5527499315377629,
+        0.8150514716709085,
+        0.1419244978971878,
+        -0.10008021087466597
+      ],
+      [
+        0.5180314417573572,
+        0.4812953299622969,
+        0.4812934919057138,
+        0.5180297340466908
+      ],
+      [
+        0.5001272666260412,
+        0.49991324202710613,
+        -0.5000951741376958,
+        0.49986426600358547
+      ],
+      [
+        0.9577084086905601,
+        -0.28771930625468267,
+        -0.0010796658977540701,
+        0.0033225070757472845
+      ],
+      [
+        0.4993579872289981,
+        0.5006429817184113,
+        0.5006411894666729,
+        0.499356190365254
+      ],
+      [
+        0.999999964184507,
+        -4.75715052992078e-10,
+        0.0002676337523703002,
+        -1.7774852078294879e-06
+      ],
+      [
+        0.5963035440860812,
+        0.5962190909160748,
+        -0.380125661007628,
+        0.3800649428467522
+      ],
+      [
+        -8.775729299415058e-06,
+        0.7071098901849849,
+        8.775806471295056e-06,
+        0.7071036720655288
+      ],
+      [
+        0.6910453507645351,
+        0.6910962457147896,
+        0.14974461084999566,
+        -0.14972926857174276
+      ],
+      [
+        0.7070586620027216,
+        0.0082491506788156,
+        0.0082491506788156,
+        0.7070586620027216
+      ],
+      [
+        0.9976403445104707,
+        -4.505169171580845e-06,
+        0.06865670385793836,
+        3.10041657141396e-07
+      ],
+      [
+        0.9999999999893461,
+        -4.616041436447936e-06,
+        0.0,
+        0.0
+      ],
+      [
+        0.00015318649298856624,
+        0.7425570213907223,
+        0.00017010278250806365,
+        0.6697828137406068
+      ],
+      [
+        2.7030670360361775e-06,
+        0.7015963980036177,
+        4.287821973203432e-06,
+        0.7125745534908341
+      ],
+      [
+        0.7070568157719875,
+        -0.008405906874241791,
+        -0.008405906874241791,
+        0.7070568157719875
+      ],
+      [
+        0.9976403306527267,
+        -4.505137186265088e-06,
+        -0.06865690522246219,
+        -3.100403695680792e-07
+      ],
+      [
+        -0.0001526335300748305,
+        0.6697828771481754,
+        -0.00013615604143679683,
+        0.7425569713117335
+      ],
+      [
+        4.395783567257006e-06,
+        0.7125750081268405,
+        2.611274310782008e-06,
+        0.7015959362531228
+      ],
+      [
+        0.9999999999893365,
+        -4.618145613726344e-06,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "geom_size": [
+      [
+        0.3,
+        0.6,
+        0.025
+      ],
+      [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      [
+        25.0,
+        25.0,
+        0.1
+      ],
+      [
+        0.05402702560767488,
+        0.08244439819169384,
+        0.08821247336111714
+      ],
+      [
+        0.29947717340869917,
+        0.44106964092491124,
+        0.4897976112935067
+      ],
+      [
+        0.05402702560767488,
+        0.08244439819169384,
+        0.08821247336111714
+      ],
+      [
+        0.08357653948584452,
+        0.2911207644661548,
+        0.38095782360198394
+      ],
+      [
+        0.2991780291825558,
+        0.4813157911895198,
+        0.5331409704646572
+      ],
+      [
+        0.008249038698056812,
+        0.05870763327670122,
+        0.05870878221128757
+      ],
+      [
+        0.06107405823749885,
+        0.06645483474461314,
+        0.09557468708608921
+      ],
+      [
+        0.005344313174826692,
+        0.04967798653296875,
+        0.04950803172062673
+      ],
+      [
+        0.008249038698056812,
+        0.05870763327670122,
+        0.05870878221128757
+      ],
+      [
+        0.06107405823749885,
+        0.06645483474461314,
+        0.09557468708608921
+      ],
+      [
+        0.005344313174826692,
+        0.04967798653296875,
+        0.04950803172062673
+      ],
+      [
+        0.061074830075694905,
+        0.06648211386588745,
+        0.09553815924494376
+      ],
+      [
+        0.06107457814857723,
+        0.06648782247699972,
+        0.09552362390649859
+      ],
+      [
+        0.061074830075694905,
+        0.06648211386588745,
+        0.09553815924494376
+      ],
+      [
+        0.058765761884921705,
+        0.05957332681392647,
+        0.14077220570118976
+      ],
+      [
+        0.06107457814857723,
+        0.06648782247699972,
+        0.09552362390649859
+      ],
+      [
+        0.0024464111225298685,
+        0.007876002058550711,
+        0.059579755052937465
+      ],
+      [
+        0.058765620011442685,
+        0.058775872904003136,
+        0.14050985942505065
+      ],
+      [
+        0.008294333535686859,
+        0.058732329680188516,
+        0.05873240590201407
+      ],
+      [
+        0.05778639138865268,
+        0.06398889614943569,
+        0.08686486264436052
+      ],
+      [
+        0.008294333535686859,
+        0.058732329680188516,
+        0.05873240590201407
+      ],
+      [
+        0.05778639138865268,
+        0.06398889614943569,
+        0.08686486264436052
+      ],
+      [
+        0.050759431691747944,
+        0.04529621846652282,
+        0.17455273481186073
+      ],
+      [
+        0.05035382195860505,
+        0.05339740286203873,
+        0.08520851838214193
+      ],
+      [
+        0.050759431691747944,
+        0.04529621846652282,
+        0.17455273481186073
+      ],
+      [
+        0.05035382195860505,
+        0.05339740286203873,
+        0.08520851838214193
+      ],
+      [
+        0.0065931268646524255,
+        0.045065179682797545,
+        0.04506732507967487
+      ],
+      [
+        0.050353829807791746,
+        0.053315442523885474,
+        0.0849166424270474
+      ],
+      [
+        0.0065931268646524255,
+        0.045065179682797545,
+        0.04506732507967487
+      ],
+      [
+        0.050353829807791746,
+        0.053315442523885474,
+        0.0849166424270474
+      ],
+      [
+        0.0335147839084696,
+        0.0437183577617327,
+        0.04344485580437101
+      ],
+      [
+        0.0335147839084696,
+        0.0437183577617327,
+        0.04344485580437101
+      ],
+      [
+        0.08774428980194761,
+        0.0924431410924862,
+        0.12572853846565796
+      ],
+      [
+        0.007620283692018547,
+        0.04999995228475784,
+        0.05980052239248098
+      ],
+      [
+        0.020347603397819457,
+        0.052250837173338255,
+        0.06632414752901468
+      ],
+      [
+        0.022122953653492466,
+        0.037071621171087366,
+        0.07179877543214429
+      ],
+      [
+        3.43174682395763e-09,
+        0.008838092244392559,
+        0.01475531865362238
+      ],
+      [
+        0.0010327802175420623,
+        0.01982402554307142,
+        0.04001784782095955
+      ],
+      [
+        0.020345230467747916,
+        0.08798329768272342,
+        0.07777676038148003
+      ],
+      [
+        2.280577105910098e-09,
+        0.0031845909060270704,
+        0.013440589342679873
+      ],
+      [
+        0.007560242472786319,
+        0.049999950882111906,
+        0.07730489007460951
+      ],
+      [
+        0.005077893649201082,
+        0.052448970779862776,
+        0.08500503668854704
+      ],
+      [
+        0.004950012406638565,
+        0.03508813486552566,
+        0.049724777813702645
+      ],
+      [
+        0.015458819968508784,
+        0.026006194439113617,
+        0.08764350455282577
+      ],
+      [
+        0.014999999794094537,
+        0.02537132269743427,
+        0.07529641285326577
+      ],
+      [
+        0.017340605419182187,
+        0.015000001541849703,
+        0.07010825677686627
+      ],
+      [
+        0.003027882505154643,
+        0.014999984343205389,
+        0.019999993371765574
+      ],
+      [
+        0.011649312014320953,
+        0.010502401412448726,
+        0.020031617360766717
+      ],
+      [
+        0.006979741301087283,
+        0.010450017402713122,
+        0.018109128476338502
+      ],
+      [
+        0.015000000244875366,
+        0.025355582204110425,
+        0.07529469030315661
+      ],
+      [
+        0.017340608914813756,
+        0.015000001503054194,
+        0.07010835598313306
+      ],
+      [
+        0.011649172094858053,
+        0.010502234487137876,
+        0.020031621075685593
+      ],
+      [
+        0.0069797533674954785,
+        0.010450021662755077,
+        0.018109121968666254
+      ],
+      [
+        0.003027906762742575,
+        0.014999984452223036,
+        0.019999993435314525
+      ],
+      [
+        0.0175,
+        0.0175,
+        0.0175
+      ],
+      [
+        0.0175,
+        0.0175,
+        0.0175
+      ],
+      [
+        0.0175,
+        0.0175,
+        0.0175
+      ]
+    ],
+    "geom_friction": [
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      [
+        0.5,
+        0.005,
+        0.0001
+      ]
+    ],
+    "geom_margin": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "geom_gap": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "geom_contype": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "geom_conaffinity": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      3,
+      3,
+      3
+    ],
+    "geom_rgba": [
+      [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      [
+        0.1599999964237213,
+        0.18000000715255737,
+        0.20000000298023224,
+        1.0
+      ],
+      [
+        0.1599999964237213,
+        0.18000000715255737,
+        0.20000000298023224,
+        1.0
+      ],
+      [
+        0.1599999964237213,
+        0.18000000715255737,
+        0.20000000298023224,
+        1.0
+      ],
+      [
+        0.1599999964237213,
+        0.18000000715255737,
+        0.20000000298023224,
+        1.0
+      ],
+      [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      [
+        0.4000000059604645,
+        0.4000000059604645,
+        0.4000000059604645,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      [
+        0.012663720175623894,
+        0.012663720175623894,
+        0.012663720175623894,
+        1.0
+      ],
+      [
+        0.016988050192594528,
+        0.016988050192594528,
+        0.016988050192594528,
+        1.0
+      ],
+      [
+        0.0,
+        0.0009923740290105343,
+        0.1332084983587265,
+        1.0
+      ],
+      [
+        0.5234432220458984,
+        0.5113977789878845,
+        0.49950531125068665,
+        1.0
+      ],
+      [
+        0.5295233130455017,
+        0.5295233130455017,
+        0.5295233130455017,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      [
+        0.11193159967660904,
+        0.11193250119686127,
+        0.11193239688873291,
+        1.0
+      ],
+      [
+        0.11193159967660904,
+        0.11193250119686127,
+        0.11193239688873291,
+        1.0
+      ],
+      [
+        0.00834375899285078,
+        0.00834375899285078,
+        0.00834375899285078,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.5295233130455017,
+        0.5295233130455017,
+        0.5295233130455017,
+        1.0
+      ],
+      [
+        0.02028794027864933,
+        0.014443540014326572,
+        0.7991030812263489,
+        1.0
+      ],
+      [
+        1.0,
+        0.9764941930770874,
+        0.953277587890625,
+        1.0
+      ],
+      [
+        0.5295233130455017,
+        0.5295233130455017,
+        0.5295233130455017,
+        1.0
+      ],
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.0
+      ],
+      [
+        0.5295233130455017,
+        0.5295233130455017,
+        0.5295233130455017,
+        1.0
+      ],
+      [
+        1.0,
+        0.9764941930770874,
+        0.953277587890625,
+        1.0
+      ],
+      [
+        0.5295233130455017,
+        0.5295233130455017,
+        0.5295233130455017,
+        1.0
+      ],
+      [
+        0.02028794027864933,
+        0.014443540014326572,
+        0.7991030812263489,
+        1.0
+      ],
+      [
+        0.03999999910593033,
+        0.18000000715255737,
+        0.8999999761581421,
+        1.0
+      ],
+      [
+        0.949999988079071,
+        0.7200000286102295,
+        0.029999999329447746,
+        1.0
+      ],
+      [
+        0.8500000238418579,
+        0.07999999821186066,
+        0.03999999910593033,
+        1.0
+      ]
+    ],
+    "geom_matid": [
+      1,
+      -1,
+      -1,
+      -1,
+      -1,
+      0,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "mat_rgba": [
+      [
+        0.25,
+        0.27000001072883606,
+        0.23999999463558197,
+        1.0
+      ],
+      [
+        0.8299999833106995,
+        0.4399999976158142,
+        0.4399999976158142,
+        1.0
+      ]
+    ],
+    "mat_texrepeat": [
+      [
+        100.0,
+        100.0
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "mat_roughness": [
+      0.9599999785423279,
+      0.7200000286102295
+    ],
+    "mat_metallic": [
+      0.0,
+      0.0
+    ],
+    "light_intensity": [
+      1985.0
+    ],
+    "light_dir": [
+      [
+        0.6125710384338148,
+        0.27128067940940276,
+        -0.7424038765061041
+      ]
+    ],
+    "light_diffuse": [
+      [
+        1.0,
+        0.9399999976158142,
+        0.8399999737739563
+      ]
+    ],
+    "light_ambient": [
+      [
+        0.22926951944828033,
+        0.2460453361272812,
+        0.2795969843864441
+      ]
+    ],
+    "cam_pos": [
+      [
+        -0.108424838169,
+        0.0602231812325,
+        0.0748377479185
+      ],
+      [
+        -0.108425248998,
+        -0.0597768187668,
+        0.0748377479185
+      ]
+    ],
+    "cam_quat": [
+      [
+        -0.15304553224990555,
+        -0.690344318277574,
+        0.690346785959574,
+        0.15304607932090555
+      ],
+      [
+        -0.15304553224990555,
+        -0.690344318277574,
+        0.690346785959574,
+        0.15304607932090555
+      ]
+    ],
+    "cam_fovy": [
+      70.99350614434516,
+      70.99350614434516
+    ]
+  },
+  "names": {
+    "body": [
+      "world",
+      "base",
+      "link_1",
+      "link_2",
+      "link_3",
+      "link_4",
+      "link_5",
+      "link_6",
+      "tool1_1",
+      "tool1_2",
+      "BlueCube",
+      "YellowCube",
+      "Cube_7cm"
+    ],
+    "geom": [
+      "Top",
+      "LegFrontLeft",
+      "LegFrontRight",
+      "LegBackLeft",
+      "LegBackRight",
+      "floor",
+      "mesh_001",
+      "mesh_002",
+      "mesh_003",
+      "mesh_000_mat0",
+      "mesh_000_mat1",
+      "mesh_004",
+      "mesh_005",
+      "mesh_006",
+      "mesh_007",
+      "mesh_008",
+      "mesh_009",
+      "mesh_010",
+      "mesh_012",
+      "mesh_013",
+      "mesh_014",
+      "mesh_015",
+      "mesh_011_mat0",
+      "mesh_011_mat1",
+      "mesh_016",
+      "mesh_017",
+      "mesh_018",
+      "mesh_019",
+      "mesh_020",
+      "mesh_021",
+      "mesh_022",
+      "mesh_023",
+      "mesh_024",
+      "mesh_025",
+      "mesh_026",
+      "mesh_027",
+      "mesh_028",
+      "mesh_030",
+      "mesh_031",
+      "mesh_029_mat0",
+      "mesh_029_mat1",
+      "mesh_029_mat2",
+      "mesh_029_mat3",
+      "mesh_029_mat4",
+      "mesh_029_mat5",
+      "mesh_029_mat6",
+      "mesh_029_mat7",
+      "mesh_029_mat8",
+      "mesh_029_mat9",
+      "mesh_029_mat10",
+      "mesh_033",
+      "mesh_032_mat0",
+      "mesh_032_mat1",
+      "mesh_032_mat2",
+      "mesh_032_mat3",
+      "mesh_035",
+      "mesh_034_mat0",
+      "mesh_034_mat1",
+      "mesh_034_mat2",
+      "mesh_034_mat3",
+      null,
+      null,
+      null
+    ],
+    "material": [
+      "turf",
+      "oak"
+    ]
+  },
+  "world_body_pos": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.979528009892
+    ],
+    [
+      0.0,
+      0.0,
+      0.979528009892
+    ],
+    [
+      2.0749630016059296e-08,
+      8.328467266518047e-05,
+      1.3885280107103704
+    ],
+    [
+      7.479329736649428e-05,
+      0.00015800166243131272,
+      1.7555280090775336
+    ],
+    [
+      7.479329736649428e-05,
+      0.00015800166243131272,
+      1.7555280090775336
+    ],
+    [
+      0.00010005704511697115,
+      0.00018324663855248392,
+      1.879528001907123
+    ],
+    [
+      0.00010209402930234221,
+      0.00018324563203730093,
+      1.8895280014761378
+    ],
+    [
+      0.00010209402930234221,
+      0.00018324563203730093,
+      1.8895280014761378
+    ],
+    [
+      0.62,
+      0.000488163954463,
+      0.861529
+    ],
+    [
+      0.5,
+      -0.179511836046,
+      0.861529
+    ],
+    [
+      0.5,
+      0.180488163954,
+      0.861529
+    ]
+  ],
+  "world_body_quat": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.49989818731332647,
+      -0.500101817320379,
+      -0.4999999873168522,
+      -0.4999999873168522
+    ],
+    [
+      0.7070347834413817,
+      -0.7071787569350599,
+      0.00014402701634763648,
+      2.4193839709418796e-08
+    ],
+    [
+      0.9999999896281082,
+      3.995386976818338e-08,
+      0.00010184921667018764,
+      -0.00010183574562506724
+    ],
+    [
+      0.7070347834413817,
+      -0.7071787569350599,
+      0.00014402701634763648,
+      2.4193839709418796e-08
+    ],
+    [
+      0.9999999896281082,
+      3.995386976818338e-08,
+      0.00010184921667018764,
+      -0.00010183574562506724
+    ],
+    [
+      0.7070334649726807,
+      -7.199015256957643e-05,
+      7.204639106611549e-05,
+      -0.7071800824651816
+    ],
+    [
+      0.7070334649726807,
+      -7.199015256957643e-05,
+      7.204639106611549e-05,
+      -0.7071800824651816
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "gravity": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "timestep": 0.016666666666666666,
+  "environment_approval": false
+}

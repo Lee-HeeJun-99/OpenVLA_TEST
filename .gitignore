@@ -12,3 +12,45 @@ __pycache__/
 
 # Large raw JointState logs
 jointstate_all_samples.json
+
+# Filament temporary build environments
+/sim-to-sim/tools/filament_persistent*/
+
+# Compressed experiment archives
+/sim-to-sim/reports/alignment/*.tar.gz
+
+# Python cache
+__pycache__/
+*.pyc
+
+# ===== Sim-to-Sim generated artifacts =====
+
+# Temporary renderer environments
+/sim-to-sim/tools/filament_persistent*/
+/sim-to-sim/tools/pbr_release_*/
+
+# Experiment archives
+/sim-to-sim/reports/alignment/*.tar.gz
+
+# Large generated geometry
+/sim-to-sim/reports/alignment/**/source_geometry.json
+
+# Build artifacts
+/sim-to-sim/**/build/
+/sim-to-sim/**/_deps/
+*.o
+*.a
+*.so
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated experiment data
+/sim-to-sim/reports/alignment/**/*.png
+/sim-to-sim/reports/alignment/**/*.jpg
+/sim-to-sim/reports/alignment/**/*.jpeg
+/sim-to-sim/reports/alignment/**/*.npy
+/sim-to-sim/reports/alignment/**/*.npz
+/sim-to-sim/reports/alignment/**/*.log
+/sim-to-sim/reports/alignment/**/*.seconds

@@ -1,0 +1,1 @@
+Same multitest trajectory except 25 mm finger travel takes 3 s each way (15 x 200 ms), hold 1 s. Existing thresholds unchanged. Contact counts are MuJoCo post-step contact samples, not independent events. No grasp is commanded. Run from project with bash sim_to_sim_gripper_rate/run_gripper_rate.sh. Outputs use unique run directories.

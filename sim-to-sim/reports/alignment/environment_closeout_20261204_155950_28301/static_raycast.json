@@ -1,0 +1,81 @@
+{
+  "raycasts": [
+    {
+      "label": "table_a",
+      "origin": [
+        0.85,
+        0.4,
+        1.4
+      ],
+      "hit": {
+        "hit": "True",
+        "position": "(0.85,0.4,0.843029)",
+        "normal": "(0,0,1)",
+        "distance": "0.55697101354599",
+        "faceIndex": "0",
+        "collision": "/World/Environment/Table/Top",
+        "rigidBody": "/World/Environment/Table/Top",
+        "material": "",
+        "protoIndex": "4294967295"
+      }
+    },
+    {
+      "label": "table_b",
+      "origin": [
+        0.85,
+        -0.4,
+        1.4
+      ],
+      "hit": {
+        "hit": "True",
+        "position": "(0.85,-0.4,0.843029)",
+        "normal": "(0,0,1)",
+        "distance": "0.55697101354599",
+        "faceIndex": "0",
+        "collision": "/World/Environment/Table/Top",
+        "rigidBody": "/World/Environment/Table/Top",
+        "material": "",
+        "protoIndex": "4294967295"
+      }
+    },
+    {
+      "label": "floor_a",
+      "origin": [
+        2.0,
+        2.0,
+        1.4
+      ],
+      "hit": {
+        "hit": "True",
+        "position": "(2,2,-2.38419e-07)",
+        "normal": "(1.19209e-07,0,1)",
+        "distance": "1.4000002145767212",
+        "faceIndex": "0",
+        "collision": "/World/GroundPlane/CollisionPlane",
+        "rigidBody": "/World/GroundPlane/CollisionPlane",
+        "material": "",
+        "protoIndex": "4294967295"
+      }
+    },
+    {
+      "label": "floor_b",
+      "origin": [
+        -2.0,
+        2.0,
+        1.4
+      ],
+      "hit": {
+        "hit": "True",
+        "position": "(-2,2,2.38419e-07)",
+        "normal": "(1.19209e-07,0,1)",
+        "distance": "1.399999737739563",
+        "faceIndex": "0",
+        "collision": "/World/GroundPlane/CollisionPlane",
+        "rigidBody": "/World/GroundPlane/CollisionPlane",
+        "material": "",
+        "protoIndex": "4294967295"
+      }
+    }
+  ],
+  "notes": "Read-only runtime raycasts; missing material path is not proof of friction."
+}

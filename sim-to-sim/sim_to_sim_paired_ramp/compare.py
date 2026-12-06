@@ -1,0 +1,27 @@
+import os,json
+from pathlib import Path
+import numpy as np
+import mujoco as mj
+out=Path(os.environ['RESPONSE_DIR']); r=json.loads((out/'isaac_response.json').read_text()); names=r['names']; targets=np.asarray(r['targets']); ref=np.asarray([s['qpos'] for s in r['samples']]); refv=np.asarray([s['qvel'] for s in r['samples']]); times=np.asarray([s['time'] for s in r['samples']]); expected=np.arange(1,len(times)+1)/60
+assert len(times)==len(targets)*12 and len(r['physics_ticks'])==len(times) and np.allclose(r['physics_ticks'],1/60,atol=1e-6,rtol=0) and np.allclose(times,expected,atol=1e-4,rtol=0)
+refcmd=np.asarray([s['command'] for s in r['samples']]); results=[]
+for hz,mode in [(60,'linear'),(120,'linear'),(300,'linear'),(600,'linear'),(600,'hold_isaac_60hz')]:
+ m=mj.MjModel.from_xml_path(os.environ['CANDIDATE']); m.opt.timestep=1/hz; m.opt.integrator=mj.mjtIntegrator.mjINT_IMPLICITFAST; d=mj.MjData(m)
+ key=mj.mj_name2id(m,mj.mjtObj.mjOBJ_KEY,'home'); assert key>=0; mj.mj_resetDataKeyframe(m,d,key)
+ js=[mj.mj_name2id(m,mj.mjtObj.mjOBJ_JOINT,n) for n in names]; acts=[mj.mj_name2id(m,mj.mjtObj.mjOBJ_ACTUATOR,n+'_position') for n in names]; assert min(js+acts)>=0
+ qa=m.jnt_qposadr[js]; va=m.jnt_dofadr[js]; d.qpos[qa]=r['initial']; d.qvel[:]=0; d.qvel[va]=r['initial_velocity']; d.ctrl[acts]=r['initial']
+ for i,a in enumerate(acts):
+  p,v=(1718873.375,57295.78125) if i<6 else (30000.,1000.); m.actuator_gainprm[a,0]=p; m.actuator_biasprm[a,1]=-p; m.actuator_biasprm[a,2]=-v
+ mj.mj_forward(m,d); prev=np.asarray(r['initial']); rows=[]; n=hz//5; ratio=hz//60
+ for k,target in enumerate(targets):
+  for j in range(n):
+   cmd=prev+(target-prev)*(j+1)/n if mode=='linear' else refcmd[k*12+j//ratio]
+   d.ctrl[acts]=cmd; mj.mj_step(m,d); assert np.isfinite(d.qpos).all() and np.isfinite(d.qvel).all(); assert abs(d.time-(k*n+j+1)/hz)<1e-5
+   rows.append(np.concatenate(([d.time],d.qpos[qa],d.qvel[va],cmd,d.actuator_force[acts])))
+  prev=target.copy()
+ a=np.asarray(rows); q=a[:,1:9]; v=a[:,9:17]; cmd=a[:,17:25]; ix=np.arange(ratio-1,len(a),ratio); assert np.allclose(cmd[ix],refcmd,atol=1e-8,rtol=0)
+ e=q[ix]-ref; lim=m.jnt_range[js[6:]]; viol=np.maximum(np.maximum(lim[:,0]-q[:,6:],q[:,6:]-lim[:,1]),0); warn=sum(int(w.number) for w in d.warning)
+ row=dict(hz=hz,mode=mode,arm_rmse_deg=np.rad2deg(np.sqrt(np.mean(e[:,:6]**2,axis=0))).tolist(),finger_paired_rmse_mm=(1000*np.sqrt(np.mean(e[:,6:]**2,axis=0))).tolist(),finger_paired_max_mm=float(1000*np.max(abs(e[:,6:]))),finger_tracking_mm=float(1000*np.max(abs(q[:,6:]-cmd[:,6:]))),finger_speed=float(np.max(abs(v[:,6:]))),finger_limit_mm=float(1000*np.max(viol)),peak_arm_force_Nm=float(np.max(abs(a[:,25:31]))),warnings=warn)
+ row['screen_pass']=max(row['arm_rmse_deg'])<=.1 and row['finger_tracking_mm']<=.5 and row['finger_limit_mm']<=.1+1e-9 and row['finger_speed']<=.21 and warn==0
+ results.append(row); np.savez_compressed(out/f'{mode}_{hz}.npz',time=a[:,0],qpos=q,qvel=v,target=cmd,actuator_force=a[:,25:33]); print(row,flush=True)
+(out/'comparison.json').write_text(json.dumps(dict(results=results,isaac_finger_tracking_mm=float(1000*np.max(abs(ref[:,6:]-refcmd[:,6:]))),isaac_finger_speed=float(np.max(abs(refv[:,6:]))),note='Linear modes sample the same ramp at different internal rates. hold_isaac_60hz repeats exact Isaac commands within each 60Hz interval. Diagnostic only, no contact or VLA validation.'),indent=2,allow_nan=False))

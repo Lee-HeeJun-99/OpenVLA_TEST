@@ -1,0 +1,28 @@
+--- src/render/filament/core/scene_view.cc
++++ src/render/filament/core/scene_view.cc
+@@ -133,6 +133,12 @@
+   main_view_ = engine->createView();
+   main_view_->setScene(scene_);
+   main_view_->setCamera(camera_);
++  const char* s2s_camera = std::getenv("S2S_CAMERA_SOURCE_EXPOSURE");
++  if (s2s_camera && std::strcmp(s2s_camera, "1") == 0) {
++    camera_->setExposure(5.0f, 1.0f / 50.0f, 100.0f);
++  }
++  std::fprintf(stderr, "S2S_CAMERA aperture=%g shutter=%g iso=%g\n",
++      camera_->getAperture(), camera_->getShutterSpeed(), camera_->getSensitivity());
+   main_view_->setVisibleLayers(0xff, kLayerMask_All);
+   const char* s2s_dither = std::getenv("S2S_DITHER_OFF");
+   if (s2s_dither && std::strcmp(s2s_dither, "1") == 0) {
+@@ -400,7 +406,11 @@
+ 
+ void SceneView::SetColorGradingOptions(const ColorGradingOptions& opts) {
+   auto tone_mapper = CreateToneMapper(opts.tone_mapper);
+-  auto color_grading = ToBuilder(color_grading_options_)
++  const char* s2s_cg = std::getenv("S2S_CG_FIX");
++  const bool s2s_use_new = s2s_cg && std::strcmp(s2s_cg, "1") == 0;
++  std::fprintf(stderr, "S2S_CG requested=%g previous=%g use_new=%d\n",
++      opts.exposure, color_grading_options_.exposure, static_cast<int>(s2s_use_new));
++  auto color_grading = ToBuilder(s2s_use_new ? opts : color_grading_options_)
+                            .toneMapper(tone_mapper.get())
+                            .build(*GetEngine());
+   main_view_->setColorGrading(color_grading);

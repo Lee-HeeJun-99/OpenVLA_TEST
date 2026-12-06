@@ -1,0 +1,1034 @@
+{
+  "target": "BlueCube",
+  "mode": "hold",
+  "samples": 3009,
+  "warnings": 0,
+  "arm_rmse_deg": [
+    0.01222836573947965,
+    0.09369684572584028,
+    0.018082614369284055,
+    0.01631200847797518,
+    0.005208752255969322,
+    0.003313982268309075
+  ],
+  "finger_max_difference_mm": 2.5939424317188147,
+  "ee_rmse_mm": 1.5630777230025947,
+  "cube_rmse_mm": 535.4819020837433,
+  "reference_lift_final_mm": 149.79076385498047,
+  "dynamic_lift_final_mm": -843.1367013430678,
+  "dynamic_min_hold_lift_mm": -843.1367013430678,
+  "bilateral_substeps": 1299,
+  "peak_normal_N": 474.8487823172719,
+  "common_rgb_mae": 0.041148857175007346,
+  "frames": [
+    {
+      "index": 59,
+      "time": 1.0000000521540642,
+      "phase": "settle",
+      "camera": "left_Camera",
+      "mae": 0.00336238057144154,
+      "exact_pixel_fraction": 0.4260915798611111
+    },
+    {
+      "index": 59,
+      "time": 1.0000000521540642,
+      "phase": "settle",
+      "camera": "right_Camera",
+      "mae": 0.00345387107389252,
+      "exact_pixel_fraction": 0.4195822482638889
+    },
+    {
+      "index": 119,
+      "time": 2.0000001043081284,
+      "phase": "settle_capture_hold",
+      "camera": "left_Camera",
+      "mae": 0.0037135090436637617,
+      "exact_pixel_fraction": 0.4095855034722222
+    },
+    {
+      "index": 119,
+      "time": 2.0000001043081284,
+      "phase": "settle_capture_hold",
+      "camera": "right_Camera",
+      "mae": 0.003778898307007988,
+      "exact_pixel_fraction": 0.40422634548611114
+    },
+    {
+      "index": 179,
+      "time": 3.0000001564621925,
+      "phase": "open",
+      "camera": "left_Camera",
+      "mae": 0.0034733072916666666,
+      "exact_pixel_fraction": 0.42266384548611113
+    },
+    {
+      "index": 179,
+      "time": 3.0000001564621925,
+      "phase": "open",
+      "camera": "right_Camera",
+      "mae": 0.0035606362336601306,
+      "exact_pixel_fraction": 0.41800672743055556
+    },
+    {
+      "index": 239,
+      "time": 4.000000208616257,
+      "phase": "open",
+      "camera": "left_Camera",
+      "mae": 0.0030277026030319535,
+      "exact_pixel_fraction": 0.45316840277777776
+    },
+    {
+      "index": 239,
+      "time": 4.000000208616257,
+      "phase": "open",
+      "camera": "right_Camera",
+      "mae": 0.0031724508669208427,
+      "exact_pixel_fraction": 0.4475368923611111
+    },
+    {
+      "index": 299,
+      "time": 5.000000260770321,
+      "phase": "open",
+      "camera": "left_Camera",
+      "mae": 0.0031977365309549745,
+      "exact_pixel_fraction": 0.4478841145833333
+    },
+    {
+      "index": 299,
+      "time": 5.000000260770321,
+      "phase": "open",
+      "camera": "right_Camera",
+      "mae": 0.0033209663784495276,
+      "exact_pixel_fraction": 0.442734375
+    },
+    {
+      "index": 359,
+      "time": 6.000000312924385,
+      "phase": "open_hold",
+      "camera": "left_Camera",
+      "mae": 0.003121841242283951,
+      "exact_pixel_fraction": 0.45009657118055557
+    },
+    {
+      "index": 359,
+      "time": 6.000000312924385,
+      "phase": "open_hold",
+      "camera": "right_Camera",
+      "mae": 0.0032737892610748003,
+      "exact_pixel_fraction": 0.4444390190972222
+    },
+    {
+      "index": 419,
+      "time": 7.000000365078449,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.0034035550562817717,
+      "exact_pixel_fraction": 0.4463129340277778
+    },
+    {
+      "index": 419,
+      "time": 7.000000365078449,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.0035889629289215684,
+      "exact_pixel_fraction": 0.43822916666666667
+    },
+    {
+      "index": 479,
+      "time": 8.000000417232513,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.003220331506445171,
+      "exact_pixel_fraction": 0.44435655381944444
+    },
+    {
+      "index": 479,
+      "time": 8.000000417232513,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.0034164227033405955,
+      "exact_pixel_fraction": 0.43494249131944446
+    },
+    {
+      "index": 539,
+      "time": 9.000000469386578,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.003376957380174292,
+      "exact_pixel_fraction": 0.43550347222222224
+    },
+    {
+      "index": 539,
+      "time": 9.000000469386578,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.003601257545842411,
+      "exact_pixel_fraction": 0.4275954861111111
+    },
+    {
+      "index": 599,
+      "time": 10.000000521540642,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.0034423750113471317,
+      "exact_pixel_fraction": 0.43449978298611114
+    },
+    {
+      "index": 599,
+      "time": 10.000000521540642,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.0036396307076071166,
+      "exact_pixel_fraction": 0.42609375
+    },
+    {
+      "index": 659,
+      "time": 11.000000573694706,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.00358082419889252,
+      "exact_pixel_fraction": 0.41886067708333335
+    },
+    {
+      "index": 659,
+      "time": 11.000000573694706,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.003745190234658678,
+      "exact_pixel_fraction": 0.4114594184027778
+    },
+    {
+      "index": 719,
+      "time": 12.00000062584877,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.004090357207697894,
+      "exact_pixel_fraction": 0.36129014756944444
+    },
+    {
+      "index": 719,
+      "time": 12.00000062584877,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.004260677650689906,
+      "exact_pixel_fraction": 0.35349934895833335
+    },
+    {
+      "index": 779,
+      "time": 13.000000678002834,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.004210794242465505,
+      "exact_pixel_fraction": 0.36980794270833334
+    },
+    {
+      "index": 779,
+      "time": 13.000000678002834,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.0044141830632716044,
+      "exact_pixel_fraction": 0.36211805555555554
+    },
+    {
+      "index": 839,
+      "time": 14.000000730156898,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.004223632103304284,
+      "exact_pixel_fraction": 0.35549370659722224
+    },
+    {
+      "index": 839,
+      "time": 14.000000730156898,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.004558393756808279,
+      "exact_pixel_fraction": 0.34673828125
+    },
+    {
+      "index": 899,
+      "time": 15.000000782310963,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.005168666598583878,
+      "exact_pixel_fraction": 0.29353081597222225
+    },
+    {
+      "index": 899,
+      "time": 15.000000782310963,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.005489420218318809,
+      "exact_pixel_fraction": 0.28679144965277775
+    },
+    {
+      "index": 959,
+      "time": 16.000000834465027,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.007843161367556282,
+      "exact_pixel_fraction": 0.23581597222222223
+    },
+    {
+      "index": 959,
+      "time": 16.000000834465027,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.008043265193809004,
+      "exact_pixel_fraction": 0.2345334201388889
+    },
+    {
+      "index": 1019,
+      "time": 17.00000088661909,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.009657959161673928,
+      "exact_pixel_fraction": 0.18459635416666667
+    },
+    {
+      "index": 1019,
+      "time": 17.00000088661909,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.009161349117193173,
+      "exact_pixel_fraction": 0.17815972222222223
+    },
+    {
+      "index": 1079,
+      "time": 18.000000938773155,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.009322428740014524,
+      "exact_pixel_fraction": 0.16728407118055555
+    },
+    {
+      "index": 1079,
+      "time": 18.000000938773155,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.006819628835330428,
+      "exact_pixel_fraction": 0.17431640625
+    },
+    {
+      "index": 1139,
+      "time": 19.00000099092722,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.010861952217229484,
+      "exact_pixel_fraction": 0.15745659722222222
+    },
+    {
+      "index": 1139,
+      "time": 19.00000099092722,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.008939603474491648,
+      "exact_pixel_fraction": 0.16069661458333334
+    },
+    {
+      "index": 1199,
+      "time": 20.000001043081284,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.015984546625363107,
+      "exact_pixel_fraction": 0.15542860243055556
+    },
+    {
+      "index": 1199,
+      "time": 20.000001043081284,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.013049480585058098,
+      "exact_pixel_fraction": 0.15840169270833335
+    },
+    {
+      "index": 1259,
+      "time": 21.000001095235348,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.023398599196623095,
+      "exact_pixel_fraction": 0.1530078125
+    },
+    {
+      "index": 1259,
+      "time": 21.000001095235348,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.016848785289578793,
+      "exact_pixel_fraction": 0.1614626736111111
+    },
+    {
+      "index": 1319,
+      "time": 22.000001147389412,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.04431396945352215,
+      "exact_pixel_fraction": 0.14550672743055557
+    },
+    {
+      "index": 1319,
+      "time": 22.000001147389412,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.02558817714006899,
+      "exact_pixel_fraction": 0.15029296875
+    },
+    {
+      "index": 1379,
+      "time": 23.000001199543476,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.06133657435775236,
+      "exact_pixel_fraction": 0.1973361545138889
+    },
+    {
+      "index": 1379,
+      "time": 23.000001199543476,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.039599959717683375,
+      "exact_pixel_fraction": 0.16477973090277778
+    },
+    {
+      "index": 1439,
+      "time": 24.00000125169754,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.05935871828476761,
+      "exact_pixel_fraction": 0.21948350694444443
+    },
+    {
+      "index": 1439,
+      "time": 24.00000125169754,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.04592352458923384,
+      "exact_pixel_fraction": 0.1717730034722222
+    },
+    {
+      "index": 1499,
+      "time": 25.000001303851604,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.05638822933687364,
+      "exact_pixel_fraction": 0.2523773871527778
+    },
+    {
+      "index": 1499,
+      "time": 25.000001303851604,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.04659175006808279,
+      "exact_pixel_fraction": 0.18440212673611112
+    },
+    {
+      "index": 1559,
+      "time": 26.00000135600567,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.0532731921182825,
+      "exact_pixel_fraction": 0.27095811631944444
+    },
+    {
+      "index": 1559,
+      "time": 26.00000135600567,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.05219245727805011,
+      "exact_pixel_fraction": 0.18857096354166666
+    },
+    {
+      "index": 1619,
+      "time": 27.000001408159733,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.05303316908360566,
+      "exact_pixel_fraction": 0.28896484375
+    },
+    {
+      "index": 1619,
+      "time": 27.000001408159733,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.05080036424291939,
+      "exact_pixel_fraction": 0.1962282986111111
+    },
+    {
+      "index": 1679,
+      "time": 28.000001460313797,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.05082732360884168,
+      "exact_pixel_fraction": 0.30300672743055557
+    },
+    {
+      "index": 1679,
+      "time": 28.000001460313797,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.049723965425290485,
+      "exact_pixel_fraction": 0.20421115451388888
+    },
+    {
+      "index": 1739,
+      "time": 29.00000151246786,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.051804020856027595,
+      "exact_pixel_fraction": 0.2517263454861111
+    },
+    {
+      "index": 1739,
+      "time": 29.00000151246786,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.049574098186728394,
+      "exact_pixel_fraction": 0.17707465277777779
+    },
+    {
+      "index": 1799,
+      "time": 30.000001564621925,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.0504614509576979,
+      "exact_pixel_fraction": 0.31796875
+    },
+    {
+      "index": 1799,
+      "time": 30.000001564621925,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.049275935287309364,
+      "exact_pixel_fraction": 0.22260416666666666
+    },
+    {
+      "index": 1859,
+      "time": 31.00000161677599,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.045633133056463326,
+      "exact_pixel_fraction": 0.30726128472222225
+    },
+    {
+      "index": 1859,
+      "time": 31.00000161677599,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.0480178788239833,
+      "exact_pixel_fraction": 0.22461371527777776
+    },
+    {
+      "index": 1878,
+      "time": 31.31666829995811,
+      "phase": "pregrasp",
+      "camera": "left_Camera",
+      "mae": 0.05001607888525781,
+      "exact_pixel_fraction": 0.2651953125
+    },
+    {
+      "index": 1878,
+      "time": 31.31666829995811,
+      "phase": "pregrasp",
+      "camera": "right_Camera",
+      "mae": 0.048821189065904144,
+      "exact_pixel_fraction": 0.20257703993055556
+    },
+    {
+      "index": 1919,
+      "time": 32.000001668930054,
+      "phase": "pregrasp_hold",
+      "camera": "left_Camera",
+      "mae": 0.04880857672930283,
+      "exact_pixel_fraction": 0.2652615017361111
+    },
+    {
+      "index": 1919,
+      "time": 32.000001668930054,
+      "phase": "pregrasp_hold",
+      "camera": "right_Camera",
+      "mae": 0.046763296001270875,
+      "exact_pixel_fraction": 0.20159613715277777
+    },
+    {
+      "index": 1938,
+      "time": 32.316668352112174,
+      "phase": "pregrasp_hold",
+      "camera": "left_Camera",
+      "mae": 0.05067497985884169,
+      "exact_pixel_fraction": 0.2648654513888889
+    },
+    {
+      "index": 1938,
+      "time": 32.316668352112174,
+      "phase": "pregrasp_hold",
+      "camera": "right_Camera",
+      "mae": 0.04735940478622005,
+      "exact_pixel_fraction": 0.20197699652777779
+    },
+    {
+      "index": 1968,
+      "time": 32.816668378189206,
+      "phase": "pregrasp_capture_hold",
+      "camera": "left_Camera",
+      "mae": 0.04918524901279956,
+      "exact_pixel_fraction": 0.2649381510416667
+    },
+    {
+      "index": 1968,
+      "time": 32.816668378189206,
+      "phase": "pregrasp_capture_hold",
+      "camera": "right_Camera",
+      "mae": 0.046995191653050106,
+      "exact_pixel_fraction": 0.202001953125
+    },
+    {
+      "index": 1979,
+      "time": 33.00000172108412,
+      "phase": "approach",
+      "camera": "left_Camera",
+      "mae": 0.04774245983115468,
+      "exact_pixel_fraction": 0.29989366319444444
+    },
+    {
+      "index": 1979,
+      "time": 33.00000172108412,
+      "phase": "approach",
+      "camera": "right_Camera",
+      "mae": 0.048150687068809005,
+      "exact_pixel_fraction": 0.22105360243055555
+    },
+    {
+      "index": 2039,
+      "time": 34.00000177323818,
+      "phase": "approach",
+      "camera": "left_Camera",
+      "mae": 0.056105426198257084,
+      "exact_pixel_fraction": 0.26653103298611114
+    },
+    {
+      "index": 2039,
+      "time": 34.00000177323818,
+      "phase": "approach",
+      "camera": "right_Camera",
+      "mae": 0.0531765216503268,
+      "exact_pixel_fraction": 0.19912000868055554
+    },
+    {
+      "index": 2099,
+      "time": 35.000001825392246,
+      "phase": "approach",
+      "camera": "left_Camera",
+      "mae": 0.06542083248229848,
+      "exact_pixel_fraction": 0.23538628472222223
+    },
+    {
+      "index": 2099,
+      "time": 35.000001825392246,
+      "phase": "approach",
+      "camera": "right_Camera",
+      "mae": 0.0557209485067175,
+      "exact_pixel_fraction": 0.18676649305555557
+    },
+    {
+      "index": 2159,
+      "time": 36.00000187754631,
+      "phase": "approach",
+      "camera": "left_Camera",
+      "mae": 0.0833261534359114,
+      "exact_pixel_fraction": 0.20427191840277778
+    },
+    {
+      "index": 2159,
+      "time": 36.00000187754631,
+      "phase": "approach",
+      "camera": "right_Camera",
+      "mae": 0.05770056764025054,
+      "exact_pixel_fraction": 0.1613205295138889
+    },
+    {
+      "index": 2168,
+      "time": 36.15000188536942,
+      "phase": "approach",
+      "camera": "left_Camera",
+      "mae": 0.08025350910039941,
+      "exact_pixel_fraction": 0.20535590277777777
+    },
+    {
+      "index": 2168,
+      "time": 36.15000188536942,
+      "phase": "approach",
+      "camera": "right_Camera",
+      "mae": 0.05492823364878359,
+      "exact_pixel_fraction": 0.16363389756944444
+    },
+    {
+      "index": 2219,
+      "time": 37.000001929700375,
+      "phase": "approach_hold",
+      "camera": "left_Camera",
+      "mae": 0.08067734999092228,
+      "exact_pixel_fraction": 0.21901584201388888
+    },
+    {
+      "index": 2219,
+      "time": 37.000001929700375,
+      "phase": "approach_hold",
+      "camera": "right_Camera",
+      "mae": 0.0588906760620915,
+      "exact_pixel_fraction": 0.1590256076388889
+    },
+    {
+      "index": 2228,
+      "time": 37.150001937523484,
+      "phase": "approach_hold",
+      "camera": "left_Camera",
+      "mae": 0.0775794994212963,
+      "exact_pixel_fraction": 0.21955946180555555
+    },
+    {
+      "index": 2228,
+      "time": 37.150001937523484,
+      "phase": "approach_hold",
+      "camera": "right_Camera",
+      "mae": 0.05943434549745824,
+      "exact_pixel_fraction": 0.16135091145833333
+    },
+    {
+      "index": 2258,
+      "time": 37.650001963600516,
+      "phase": "approach_capture_hold",
+      "camera": "left_Camera",
+      "mae": 0.07690686700027233,
+      "exact_pixel_fraction": 0.21958767361111112
+    },
+    {
+      "index": 2258,
+      "time": 37.650001963600516,
+      "phase": "approach_capture_hold",
+      "camera": "right_Camera",
+      "mae": 0.05948121766067538,
+      "exact_pixel_fraction": 0.16133355034722222
+    },
+    {
+      "index": 2279,
+      "time": 38.00000198185444,
+      "phase": "close",
+      "camera": "left_Camera",
+      "mae": 0.08155927741466958,
+      "exact_pixel_fraction": 0.2157595486111111
+    },
+    {
+      "index": 2279,
+      "time": 38.00000198185444,
+      "phase": "close",
+      "camera": "right_Camera",
+      "mae": 0.059460811263162675,
+      "exact_pixel_fraction": 0.15471245659722221
+    },
+    {
+      "index": 2339,
+      "time": 39.0000020340085,
+      "phase": "close",
+      "camera": "left_Camera",
+      "mae": 0.07958057314360929,
+      "exact_pixel_fraction": 0.20853841145833332
+    },
+    {
+      "index": 2339,
+      "time": 39.0000020340085,
+      "phase": "close",
+      "camera": "right_Camera",
+      "mae": 0.06071920672204067,
+      "exact_pixel_fraction": 0.14877604166666666
+    },
+    {
+      "index": 2399,
+      "time": 40.00000208616257,
+      "phase": "close",
+      "camera": "left_Camera",
+      "mae": 0.07782490950662672,
+      "exact_pixel_fraction": 0.20289713541666668
+    },
+    {
+      "index": 2399,
+      "time": 40.00000208616257,
+      "phase": "close",
+      "camera": "right_Camera",
+      "mae": 0.06013522518382353,
+      "exact_pixel_fraction": 0.1467892795138889
+    },
+    {
+      "index": 2438,
+      "time": 40.65000212006271,
+      "phase": "close",
+      "camera": "left_Camera",
+      "mae": 0.08084345781136529,
+      "exact_pixel_fraction": 0.19609809027777778
+    },
+    {
+      "index": 2438,
+      "time": 40.65000212006271,
+      "phase": "close",
+      "camera": "right_Camera",
+      "mae": 0.06310536946259986,
+      "exact_pixel_fraction": 0.12969401041666667
+    },
+    {
+      "index": 2459,
+      "time": 41.00000213831663,
+      "phase": "close_hold",
+      "camera": "left_Camera",
+      "mae": 0.07963094164170298,
+      "exact_pixel_fraction": 0.19624131944444445
+    },
+    {
+      "index": 2459,
+      "time": 41.00000213831663,
+      "phase": "close_hold",
+      "camera": "right_Camera",
+      "mae": 0.0646097083219862,
+      "exact_pixel_fraction": 0.12939778645833333
+    },
+    {
+      "index": 2498,
+      "time": 41.65000217221677,
+      "phase": "close_hold",
+      "camera": "left_Camera",
+      "mae": 0.07830761505991285,
+      "exact_pixel_fraction": 0.19633572048611111
+    },
+    {
+      "index": 2498,
+      "time": 41.65000217221677,
+      "phase": "close_hold",
+      "camera": "right_Camera",
+      "mae": 0.06632828385984023,
+      "exact_pixel_fraction": 0.12932725694444444
+    },
+    {
+      "index": 2519,
+      "time": 42.000002190470695,
+      "phase": "close_capture_hold",
+      "camera": "left_Camera",
+      "mae": 0.07947725609340958,
+      "exact_pixel_fraction": 0.19618272569444445
+    },
+    {
+      "index": 2519,
+      "time": 42.000002190470695,
+      "phase": "close_capture_hold",
+      "camera": "right_Camera",
+      "mae": 0.06423070136619463,
+      "exact_pixel_fraction": 0.12951714409722223
+    },
+    {
+      "index": 2546,
+      "time": 42.450002213940024,
+      "phase": "close_capture_hold",
+      "camera": "left_Camera",
+      "mae": 0.07910758924518882,
+      "exact_pixel_fraction": 0.19622504340277777
+    },
+    {
+      "index": 2546,
+      "time": 42.450002213940024,
+      "phase": "close_capture_hold",
+      "camera": "right_Camera",
+      "mae": 0.06812976437681555,
+      "exact_pixel_fraction": 0.12935221354166668
+    },
+    {
+      "index": 2579,
+      "time": 43.00000224262476,
+      "phase": "lift",
+      "camera": "left_Camera",
+      "mae": 0.08661908388934278,
+      "exact_pixel_fraction": 0.182333984375
+    },
+    {
+      "index": 2579,
+      "time": 43.00000224262476,
+      "phase": "lift",
+      "camera": "right_Camera",
+      "mae": 0.06814609999092229,
+      "exact_pixel_fraction": 0.13216688368055557
+    },
+    {
+      "index": 2639,
+      "time": 44.000002294778824,
+      "phase": "lift",
+      "camera": "left_Camera",
+      "mae": 0.07516430646332607,
+      "exact_pixel_fraction": 0.2000933159722222
+    },
+    {
+      "index": 2639,
+      "time": 44.000002294778824,
+      "phase": "lift",
+      "camera": "right_Camera",
+      "mae": 0.06718849429239288,
+      "exact_pixel_fraction": 0.15017252604166667
+    },
+    {
+      "index": 2699,
+      "time": 45.00000234693289,
+      "phase": "lift",
+      "camera": "left_Camera",
+      "mae": 0.06465563299972767,
+      "exact_pixel_fraction": 0.2084375
+    },
+    {
+      "index": 2699,
+      "time": 45.00000234693289,
+      "phase": "lift",
+      "camera": "right_Camera",
+      "mae": 0.06332765976761075,
+      "exact_pixel_fraction": 0.1593283420138889
+    },
+    {
+      "index": 2759,
+      "time": 46.00000239908695,
+      "phase": "lift",
+      "camera": "left_Camera",
+      "mae": 0.06156646014887437,
+      "exact_pixel_fraction": 0.26300455729166666
+    },
+    {
+      "index": 2759,
+      "time": 46.00000239908695,
+      "phase": "lift",
+      "camera": "right_Camera",
+      "mae": 0.05741628086419753,
+      "exact_pixel_fraction": 0.18668728298611112
+    },
+    {
+      "index": 2819,
+      "time": 47.000002451241016,
+      "phase": "lift",
+      "camera": "left_Camera",
+      "mae": 0.05654797425335875,
+      "exact_pixel_fraction": 0.28965711805555555
+    },
+    {
+      "index": 2819,
+      "time": 47.000002451241016,
+      "phase": "lift",
+      "camera": "right_Camera",
+      "mae": 0.053543636812363835,
+      "exact_pixel_fraction": 0.20105577256944446
+    },
+    {
+      "index": 2858,
+      "time": 47.65000248514116,
+      "phase": "lift",
+      "camera": "left_Camera",
+      "mae": 0.05181012277596223,
+      "exact_pixel_fraction": 0.23526041666666667
+    },
+    {
+      "index": 2858,
+      "time": 47.65000248514116,
+      "phase": "lift",
+      "camera": "right_Camera",
+      "mae": 0.05462882398329702,
+      "exact_pixel_fraction": 0.16941840277777778
+    },
+    {
+      "index": 2879,
+      "time": 48.00000250339508,
+      "phase": "lift_hold",
+      "camera": "left_Camera",
+      "mae": 0.054550257863562095,
+      "exact_pixel_fraction": 0.23531792534722223
+    },
+    {
+      "index": 2879,
+      "time": 48.00000250339508,
+      "phase": "lift_hold",
+      "camera": "right_Camera",
+      "mae": 0.05404561688680102,
+      "exact_pixel_fraction": 0.17037326388888888
+    },
+    {
+      "index": 2918,
+      "time": 48.65000253729522,
+      "phase": "lift_hold",
+      "camera": "left_Camera",
+      "mae": 0.052492961941721136,
+      "exact_pixel_fraction": 0.2351638454861111
+    },
+    {
+      "index": 2918,
+      "time": 48.65000253729522,
+      "phase": "lift_hold",
+      "camera": "right_Camera",
+      "mae": 0.05309242947757807,
+      "exact_pixel_fraction": 0.1695627170138889
+    },
+    {
+      "index": 2939,
+      "time": 49.000002555549145,
+      "phase": "final_hold",
+      "camera": "left_Camera",
+      "mae": 0.05299709513435003,
+      "exact_pixel_fraction": 0.2350466579861111
+    },
+    {
+      "index": 2939,
+      "time": 49.000002555549145,
+      "phase": "final_hold",
+      "camera": "right_Camera",
+      "mae": 0.053053062023420486,
+      "exact_pixel_fraction": 0.1700217013888889
+    },
+    {
+      "index": 2978,
+      "time": 49.65000258944929,
+      "phase": "final_hold",
+      "camera": "left_Camera",
+      "mae": 0.053846609477124184,
+      "exact_pixel_fraction": 0.2353396267361111
+    },
+    {
+      "index": 2978,
+      "time": 49.65000258944929,
+      "phase": "final_hold",
+      "camera": "right_Camera",
+      "mae": 0.05386397200662672,
+      "exact_pixel_fraction": 0.17007161458333334
+    },
+    {
+      "index": 2999,
+      "time": 50.00000260770321,
+      "phase": "lift_capture_hold",
+      "camera": "left_Camera",
+      "mae": 0.052972707312091506,
+      "exact_pixel_fraction": 0.23511176215277776
+    },
+    {
+      "index": 2999,
+      "time": 50.00000260770321,
+      "phase": "lift_capture_hold",
+      "camera": "right_Camera",
+      "mae": 0.05351323642883079,
+      "exact_pixel_fraction": 0.169443359375
+    },
+    {
+      "index": 3008,
+      "time": 50.15000261552632,
+      "phase": "lift_capture_hold",
+      "camera": "left_Camera",
+      "mae": 0.05348899186410676,
+      "exact_pixel_fraction": 0.2352072482638889
+    },
+    {
+      "index": 3008,
+      "time": 50.15000261552632,
+      "phase": "lift_capture_hold",
+      "camera": "right_Camera",
+      "mae": 0.05351716253631082,
+      "exact_pixel_fraction": 0.16967230902777777
+    }
+  ],
+  "note": "Fixed dynamic base uses first recorded base (initial proxy); reference uses per-step recorded base. Initial object velocities assumed zero. EE reference reconstructed from recorded joints in shared model. Images at 1Hz and phase endpoints, not 5Hz training dataset."
+}

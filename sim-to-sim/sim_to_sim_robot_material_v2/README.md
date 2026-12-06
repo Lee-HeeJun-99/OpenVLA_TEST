@@ -1,0 +1,1 @@
+Robot Material v2: reuses previous USD bindings and reads installed MDL; accepts float(literal) defaults and tuple-string color. Preserves original source XML and physical arrays. Requires all 36 mapped and repeat hash equal; no BRDF equivalence claim. Run bash sim_to_sim_robot_material_v2/run_robot_material.sh; upload robot_material_v2_*.tar.gz.

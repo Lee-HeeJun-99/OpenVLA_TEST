@@ -1,0 +1,1233 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = """Generated from Composed Stage of root layer 
+"""
+    endTimeCode = 1000000
+    metersPerUnit = 1
+    startTimeCode = 0
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def "Render" (
+    hide_in_stage_window = true
+    no_delete = true
+)
+{
+    def "OmniverseKit"
+    {
+        def "HydraTextures" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            def RenderProduct "omni_kit_widget_viewport_ViewportTexture_0" (
+                apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </OmniverseKit_Persp>
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:dlss:frameGeneration = 0
+                bool omni:rtx:material:db:nonVisualMaterialCSV:enabled = 0
+                bool omni:rtx:material:db:syncLoads = 1
+                token omni:rtx:post:dlss:execMode = "performance"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                token omni:rtx:post:tonemap:operator = "none"
+                int omni:rtx:pt:clampSpp = 64
+                bool omni:rtx:pt:lightcache:cached:dontResolveConflicts = 1
+                int omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                int omni:rtx:pt:maxVolumeBounces = 4
+                int omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                int omni:rtx:pt:samplesPerIteration = 64
+                int omni:rtx:pt:samplesPerPixel = 64
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
+                uint omni:rtx:viewTile:limit = 4294967295
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+                custom uint64 viewPickingId = 12534723367843622340
+                custom int viewportHandle = 0
+            }
+
+            def RenderProduct "Replicator" (
+                apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/Camera>
+                custom string ogPostProcessPath = "/Render/OmniverseKit/HydraTextures/Replicator/PostRender"
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:dlss:frameGeneration = 0
+                bool omni:rtx:material:db:nonVisualMaterialCSV:enabled = 0
+                bool omni:rtx:material:db:syncLoads = 1
+                token omni:rtx:post:dlss:execMode = "performance"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                token omni:rtx:post:tonemap:operator = "none"
+                int omni:rtx:pt:clampSpp = 64
+                bool omni:rtx:pt:lightcache:cached:dontResolveConflicts = 1
+                int omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                int omni:rtx:pt:maxVolumeBounces = 4
+                int omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                int omni:rtx:pt:samplesPerIteration = 64
+                int omni:rtx:pt:samplesPerPixel = 64
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
+                uint omni:rtx:viewTile:limit = 4294967295
+                rel orderedVars = [
+                    </Render/Vars/LdrColorSD>,
+                    </Render/Vars/HdrColor>,
+                    </Render/Vars/DiffuseAlbedo>,
+                    </Render/Vars/SpecularAlbedo>,
+                    </Render/Vars/DirectDiffuse>,
+                    </Render/Vars/DirectSpecular>,
+                    </Render/Vars/IndirectDiffuse>,
+                    </Render/Vars/Reflections>,
+                    </Render/Vars/EmissionAndForegroundMask>,
+                    </Render/Vars/Roughness>,
+                    </Render/Vars/LdrColor>,
+                ]
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+                custom uint64 viewPickingId = 10848464752809415867
+                custom int viewportHandle = 1
+
+                def "PostRender"
+                {
+                    def OmniGraph "SDGPipeline"
+                    {
+                        token evaluationMode = "Automatic"
+                        token evaluator:type = "push"
+                        token fabricCacheBacking = "Shared"
+                        int2 fileFormatVersion = (1, 9)
+                        token pipelineStage = "pipelineStagePostRender"
+
+                        def OmniGraphNode "Replicator_LdrColorSDPostCopyToHost"
+                        {
+                            custom uint inputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            uint inputs:exec.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:exec>
+                            custom uint64 inputs:gpu
+                            uint64 inputs:gpu.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:gpu>
+                            custom token inputs:renderVar = "LdrColorSD"
+                            custom string inputs:renderVarHostSuffix = "host"
+                            custom uint64 inputs:rp
+                            uint64 inputs:rp.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:rp>
+                            token node:type = "omni.syntheticdata.SdPostRenderVarToHost"
+                            int node:typeVersion = 1
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom token outputs:renderVar
+                            custom uint64[] state:_sdp_intergraph_downstream_node_handles_
+                        }
+
+                        def OmniGraphNode "Replicator_GpuInteropEntry"
+                        {
+                            token node:type = "omni.graph.nodes.GpuInteropRenderProductEntry"
+                            int node:typeVersion = 2
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom uint64 outputs:gpu
+                            custom double outputs:hydraTime
+                            custom uint64 outputs:rp
+                            custom double outputs:simTime
+                        }
+
+                        def OmniGraphNode "Replicator_HdrColorPostCopyToHost"
+                        {
+                            custom uint inputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            uint inputs:exec.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:exec>
+                            custom uint64 inputs:gpu
+                            uint64 inputs:gpu.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:gpu>
+                            custom token inputs:renderVar = "HdrColor"
+                            custom string inputs:renderVarHostSuffix = "host"
+                            custom uint64 inputs:rp
+                            uint64 inputs:rp.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:rp>
+                            token node:type = "omni.syntheticdata.SdPostRenderVarToHost"
+                            int node:typeVersion = 1
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom token outputs:renderVar
+                            custom uint64[] state:_sdp_intergraph_downstream_node_handles_
+                        }
+
+                        def OmniGraphNode "Replicator_LdrColorPostCopyToHost"
+                        {
+                            custom uint inputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            uint inputs:exec.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:exec>
+                            custom uint64 inputs:gpu
+                            uint64 inputs:gpu.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:gpu>
+                            custom token inputs:renderVar = "LdrColor"
+                            custom string inputs:renderVarHostSuffix = "host"
+                            custom uint64 inputs:rp
+                            uint64 inputs:rp.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:rp>
+                            token node:type = "omni.syntheticdata.SdPostRenderVarToHost"
+                            int node:typeVersion = 1
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom token outputs:renderVar
+                            custom uint64[] state:_sdp_intergraph_downstream_node_handles_
+                        }
+
+                        def OmniGraphNode "Replicator_DiffuseAlbedoPostCopyToHost"
+                        {
+                            custom uint inputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            uint inputs:exec.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:exec>
+                            custom uint64 inputs:gpu
+                            uint64 inputs:gpu.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:gpu>
+                            custom token inputs:renderVar = "DiffuseAlbedo"
+                            custom string inputs:renderVarHostSuffix = "host"
+                            custom uint64 inputs:rp
+                            uint64 inputs:rp.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:rp>
+                            token node:type = "omni.syntheticdata.SdPostRenderVarToHost"
+                            int node:typeVersion = 1
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom token outputs:renderVar
+                            custom uint64[] state:_sdp_intergraph_downstream_node_handles_
+                        }
+
+                        def OmniGraphNode "Replicator_SpecularAlbedoPostCopyToHost"
+                        {
+                            custom uint inputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            uint inputs:exec.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:exec>
+                            custom uint64 inputs:gpu
+                            uint64 inputs:gpu.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:gpu>
+                            custom token inputs:renderVar = "SpecularAlbedo"
+                            custom string inputs:renderVarHostSuffix = "host"
+                            custom uint64 inputs:rp
+                            uint64 inputs:rp.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:rp>
+                            token node:type = "omni.syntheticdata.SdPostRenderVarToHost"
+                            int node:typeVersion = 1
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom token outputs:renderVar
+                            custom uint64[] state:_sdp_intergraph_downstream_node_handles_
+                        }
+
+                        def OmniGraphNode "Replicator_DirectDiffusePostCopyToHost"
+                        {
+                            custom uint inputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            uint inputs:exec.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:exec>
+                            custom uint64 inputs:gpu
+                            uint64 inputs:gpu.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:gpu>
+                            custom token inputs:renderVar = "DirectDiffuse"
+                            custom string inputs:renderVarHostSuffix = "host"
+                            custom uint64 inputs:rp
+                            uint64 inputs:rp.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:rp>
+                            token node:type = "omni.syntheticdata.SdPostRenderVarToHost"
+                            int node:typeVersion = 1
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom token outputs:renderVar
+                            custom uint64[] state:_sdp_intergraph_downstream_node_handles_
+                        }
+
+                        def OmniGraphNode "Replicator_DirectSpecularPostCopyToHost"
+                        {
+                            custom uint inputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            uint inputs:exec.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:exec>
+                            custom uint64 inputs:gpu
+                            uint64 inputs:gpu.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:gpu>
+                            custom token inputs:renderVar = "DirectSpecular"
+                            custom string inputs:renderVarHostSuffix = "host"
+                            custom uint64 inputs:rp
+                            uint64 inputs:rp.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:rp>
+                            token node:type = "omni.syntheticdata.SdPostRenderVarToHost"
+                            int node:typeVersion = 1
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom token outputs:renderVar
+                            custom uint64[] state:_sdp_intergraph_downstream_node_handles_
+                        }
+
+                        def OmniGraphNode "Replicator_IndirectDiffusePostCopyToHost"
+                        {
+                            custom uint inputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            uint inputs:exec.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:exec>
+                            custom uint64 inputs:gpu
+                            uint64 inputs:gpu.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:gpu>
+                            custom token inputs:renderVar = "IndirectDiffuse"
+                            custom string inputs:renderVarHostSuffix = "host"
+                            custom uint64 inputs:rp
+                            uint64 inputs:rp.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:rp>
+                            token node:type = "omni.syntheticdata.SdPostRenderVarToHost"
+                            int node:typeVersion = 1
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom token outputs:renderVar
+                            custom uint64[] state:_sdp_intergraph_downstream_node_handles_
+                        }
+
+                        def OmniGraphNode "Replicator_ReflectionsPostCopyToHost"
+                        {
+                            custom uint inputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            uint inputs:exec.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:exec>
+                            custom uint64 inputs:gpu
+                            uint64 inputs:gpu.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:gpu>
+                            custom token inputs:renderVar = "Reflections"
+                            custom string inputs:renderVarHostSuffix = "host"
+                            custom uint64 inputs:rp
+                            uint64 inputs:rp.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:rp>
+                            token node:type = "omni.syntheticdata.SdPostRenderVarToHost"
+                            int node:typeVersion = 1
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom token outputs:renderVar
+                            custom uint64[] state:_sdp_intergraph_downstream_node_handles_
+                        }
+
+                        def OmniGraphNode "Replicator_EmissionAndForegroundMaskPostCopyToHost"
+                        {
+                            custom uint inputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            uint inputs:exec.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:exec>
+                            custom uint64 inputs:gpu
+                            uint64 inputs:gpu.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:gpu>
+                            custom token inputs:renderVar = "EmissionAndForegroundMask"
+                            custom string inputs:renderVarHostSuffix = "host"
+                            custom uint64 inputs:rp
+                            uint64 inputs:rp.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:rp>
+                            token node:type = "omni.syntheticdata.SdPostRenderVarToHost"
+                            int node:typeVersion = 1
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom token outputs:renderVar
+                            custom uint64[] state:_sdp_intergraph_downstream_node_handles_
+                        }
+
+                        def OmniGraphNode "Replicator_RoughnessPostCopyToHost"
+                        {
+                            custom uint inputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            uint inputs:exec.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:exec>
+                            custom uint64 inputs:gpu
+                            uint64 inputs:gpu.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:gpu>
+                            custom token inputs:renderVar = "Roughness"
+                            custom string inputs:renderVarHostSuffix = "host"
+                            custom uint64 inputs:rp
+                            uint64 inputs:rp.connect = </Render/OmniverseKit/HydraTextures/Replicator/PostRender/SDGPipeline/Replicator_GpuInteropEntry.outputs:rp>
+                            token node:type = "omni.syntheticdata.SdPostRenderVarToHost"
+                            int node:typeVersion = 1
+                            custom uint outputs:exec (
+                                customData = {
+                                    bool isExecution = 1
+                                }
+                            )
+                            custom token outputs:renderVar
+                            custom uint64[] state:_sdp_intergraph_downstream_node_handles_
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    def RenderSettings "OmniverseGlobalRenderSettings" (
+        apiSchemas = ["OmniRtxSettingsGlobalRtAdvancedAPI_1", "OmniRtxSettingsGlobalPtAdvancedAPI_1"]
+        no_delete = true
+    )
+    {
+        rel products = [
+            </Render/OmniverseKit/HydraTextures/omni_kit_widget_viewport_ViewportTexture_0>,
+            </Render/OmniverseKit/HydraTextures/Replicator>,
+        ]
+    }
+
+    def "Vars"
+    {
+        def RenderVar "LdrColor" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            uniform string sourceName = "LdrColor"
+        }
+
+        def "LdrColorSD" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            custom string sourceName = "LdrColorSD"
+        }
+
+        def "HdrColor" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            custom string sourceName = "HdrColor"
+        }
+
+        def "DiffuseAlbedo" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            custom string sourceName = "DiffuseAlbedo"
+        }
+
+        def "SpecularAlbedo" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            custom string sourceName = "SpecularAlbedo"
+        }
+
+        def "DirectDiffuse" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            custom string sourceName = "DirectDiffuse"
+        }
+
+        def "DirectSpecular" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            custom string sourceName = "DirectSpecular"
+        }
+
+        def "IndirectDiffuse" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            custom string sourceName = "IndirectDiffuse"
+        }
+
+        def "Reflections" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            custom string sourceName = "Reflections"
+        }
+
+        def "EmissionAndForegroundMask" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            custom string sourceName = "EmissionAndForegroundMask"
+        }
+
+        def "Roughness" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            custom string sourceName = "Roughness"
+        }
+    }
+
+    def "PostProcess"
+    {
+        def OmniGraph "SDGPipeline"
+        {
+            token evaluationMode = "Automatic"
+            token evaluator:type = "execution"
+            token fabricCacheBacking = "Shared"
+            int2 fileFormatVersion = (1, 9)
+            token pipelineStage = "pipelineStageOnDemand"
+
+            def OmniGraphNode "Replicator_LdrColorSDhostPtr"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:exec>
+                custom uint64 inputs:renderResults
+                uint64 inputs:renderResults.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:renderResults>
+                custom token inputs:renderVar = "LdrColorSDhost"
+                token node:type = "omni.syntheticdata.SdRenderVarPtr"
+                int node:typeVersion = 2
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint64 outputs:bufferSize
+                custom int outputs:cudaDeviceIndex
+                custom uint64 outputs:dataPtr
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:format
+                custom uint outputs:height
+                custom int2 outputs:strides
+                custom uint outputs:width
+            }
+
+            def OmniGraphNode "Replicator_PostProcessDispatch"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/DispatchSync.outputs:exec>
+                custom uint64[] inputs:renderProductDataPtrs
+                uint64[] inputs:renderProductDataPtrs.connect = </Render/PostProcess/SDGPipeline/PostProcessDispatcher.outputs:renderProductDataPtrs>
+                custom token inputs:renderProductPath = "/Render/OmniverseKit/HydraTextures/Replicator"
+                custom token[] inputs:renderProductPaths
+                token[] inputs:renderProductPaths.connect = </Render/PostProcess/SDGPipeline/PostProcessDispatcher.outputs:renderProductPaths>
+                token node:type = "omni.syntheticdata.SdOnNewRenderProductFrame"
+                int node:typeVersion = 1
+                custom uint64 outputs:cudaStream
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom token outputs:renderProductPath
+                custom uint64 outputs:renderResults
+            }
+
+            def OmniGraphNode "DispatchSync"
+            {
+                custom bool inputs:enabled = 1
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/PostProcessDispatcher.outputs:exec>
+                custom uint64 inputs:referenceTimeDenominator
+                uint64 inputs:referenceTimeDenominator.connect = </Render/PostProcess/SDGPipeline/PostProcessDispatcher.outputs:referenceTimeDenominator>
+                custom int64 inputs:referenceTimeNumerator
+                int64 inputs:referenceTimeNumerator.connect = </Render/PostProcess/SDGPipeline/PostProcessDispatcher.outputs:referenceTimeNumerator>
+                custom int2[] inputs:simTimesToWrite = [(9572, 15), (3829, 6), (3191, 5), (19147, 30), (9574, 15), (6383, 10), (1915, 3), (19151, 30), (3192, 5), (19153, 30)]
+                token node:type = "omni.replicator.core.OgnRefTimeGate"
+                int node:typeVersion = 1
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:referenceTimeDenominator
+                custom int64 outputs:referenceTimeNumerator
+            }
+
+            def OmniGraphNode "PostProcessDispatcher"
+            {
+                token node:type = "omni.syntheticdata.SdOnNewFrame"
+                int node:typeVersion = 1
+                custom uint64 outputs:cudaStream
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:referenceTimeDenominator
+                custom int64 outputs:referenceTimeNumerator
+                custom uint64[] outputs:renderProductDataPtrs
+                custom token[] outputs:renderProductPaths
+            }
+
+            def OmniGraphNode "Replicator_ReferenceTime"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/PostProcessDispatcher.outputs:exec>
+                custom uint64 inputs:referenceTimeDenominator
+                uint64 inputs:referenceTimeDenominator.connect = </Render/PostProcess/SDGPipeline/PostProcessDispatcher.outputs:referenceTimeDenominator>
+                custom int64 inputs:referenceTimeNumerator
+                int64 inputs:referenceTimeNumerator.connect = </Render/PostProcess/SDGPipeline/PostProcessDispatcher.outputs:referenceTimeNumerator>
+                token node:type = "omni.replicator.core.OgnRefTime"
+                int node:typeVersion = 1
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:referenceTimeDenominator
+                custom int64 outputs:referenceTimeNumerator
+            }
+
+            def OmniGraphNode "Replicator_HdrColorhostPtr"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:exec>
+                custom uint64 inputs:renderResults
+                uint64 inputs:renderResults.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:renderResults>
+                custom token inputs:renderVar = "HdrColorhost"
+                token node:type = "omni.syntheticdata.SdRenderVarPtr"
+                int node:typeVersion = 2
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint64 outputs:bufferSize
+                custom int outputs:cudaDeviceIndex
+                custom uint64 outputs:dataPtr
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:format
+                custom uint outputs:height
+                custom int2 outputs:strides
+                custom uint outputs:width
+            }
+
+            def OmniGraphNode "Replicator_LdrColorhostPtr"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:exec>
+                custom uint64 inputs:renderResults
+                uint64 inputs:renderResults.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:renderResults>
+                custom token inputs:renderVar = "LdrColorhost"
+                token node:type = "omni.syntheticdata.SdRenderVarPtr"
+                int node:typeVersion = 2
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint64 outputs:bufferSize
+                custom int outputs:cudaDeviceIndex
+                custom uint64 outputs:dataPtr
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:format
+                custom uint outputs:height
+                custom int2 outputs:strides
+                custom uint outputs:width
+            }
+
+            def OmniGraphNode "Replicator_DiffuseAlbedohostPtr"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:exec>
+                custom uint64 inputs:renderResults
+                uint64 inputs:renderResults.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:renderResults>
+                custom token inputs:renderVar = "DiffuseAlbedohost"
+                token node:type = "omni.syntheticdata.SdRenderVarPtr"
+                int node:typeVersion = 2
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint64 outputs:bufferSize
+                custom int outputs:cudaDeviceIndex
+                custom uint64 outputs:dataPtr
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:format
+                custom uint outputs:height
+                custom int2 outputs:strides
+                custom uint outputs:width
+            }
+
+            def OmniGraphNode "Replicator_SpecularAlbedohostPtr"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:exec>
+                custom uint64 inputs:renderResults
+                uint64 inputs:renderResults.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:renderResults>
+                custom token inputs:renderVar = "SpecularAlbedohost"
+                token node:type = "omni.syntheticdata.SdRenderVarPtr"
+                int node:typeVersion = 2
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint64 outputs:bufferSize
+                custom int outputs:cudaDeviceIndex
+                custom uint64 outputs:dataPtr
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:format
+                custom uint outputs:height
+                custom int2 outputs:strides
+                custom uint outputs:width
+            }
+
+            def OmniGraphNode "Replicator_DirectDiffusehostPtr"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:exec>
+                custom uint64 inputs:renderResults
+                uint64 inputs:renderResults.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:renderResults>
+                custom token inputs:renderVar = "DirectDiffusehost"
+                token node:type = "omni.syntheticdata.SdRenderVarPtr"
+                int node:typeVersion = 2
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint64 outputs:bufferSize
+                custom int outputs:cudaDeviceIndex
+                custom uint64 outputs:dataPtr
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:format
+                custom uint outputs:height
+                custom int2 outputs:strides
+                custom uint outputs:width
+            }
+
+            def OmniGraphNode "Replicator_DirectSpecularhostPtr"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:exec>
+                custom uint64 inputs:renderResults
+                uint64 inputs:renderResults.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:renderResults>
+                custom token inputs:renderVar = "DirectSpecularhost"
+                token node:type = "omni.syntheticdata.SdRenderVarPtr"
+                int node:typeVersion = 2
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint64 outputs:bufferSize
+                custom int outputs:cudaDeviceIndex
+                custom uint64 outputs:dataPtr
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:format
+                custom uint outputs:height
+                custom int2 outputs:strides
+                custom uint outputs:width
+            }
+
+            def OmniGraphNode "Replicator_IndirectDiffusehostPtr"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:exec>
+                custom uint64 inputs:renderResults
+                uint64 inputs:renderResults.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:renderResults>
+                custom token inputs:renderVar = "IndirectDiffusehost"
+                token node:type = "omni.syntheticdata.SdRenderVarPtr"
+                int node:typeVersion = 2
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint64 outputs:bufferSize
+                custom int outputs:cudaDeviceIndex
+                custom uint64 outputs:dataPtr
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:format
+                custom uint outputs:height
+                custom int2 outputs:strides
+                custom uint outputs:width
+            }
+
+            def OmniGraphNode "Replicator_ReflectionshostPtr"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:exec>
+                custom uint64 inputs:renderResults
+                uint64 inputs:renderResults.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:renderResults>
+                custom token inputs:renderVar = "Reflectionshost"
+                token node:type = "omni.syntheticdata.SdRenderVarPtr"
+                int node:typeVersion = 2
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint64 outputs:bufferSize
+                custom int outputs:cudaDeviceIndex
+                custom uint64 outputs:dataPtr
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:format
+                custom uint outputs:height
+                custom int2 outputs:strides
+                custom uint outputs:width
+            }
+
+            def OmniGraphNode "Replicator_EmissionAndForegroundMaskhostPtr"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:exec>
+                custom uint64 inputs:renderResults
+                uint64 inputs:renderResults.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:renderResults>
+                custom token inputs:renderVar = "EmissionAndForegroundMaskhost"
+                token node:type = "omni.syntheticdata.SdRenderVarPtr"
+                int node:typeVersion = 2
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint64 outputs:bufferSize
+                custom int outputs:cudaDeviceIndex
+                custom uint64 outputs:dataPtr
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:format
+                custom uint outputs:height
+                custom int2 outputs:strides
+                custom uint outputs:width
+            }
+
+            def OmniGraphNode "Replicator_RoughnesshostPtr"
+            {
+                custom uint inputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                uint inputs:exec.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:exec>
+                custom uint64 inputs:renderResults
+                uint64 inputs:renderResults.connect = </Render/PostProcess/SDGPipeline/Replicator_PostProcessDispatch.outputs:renderResults>
+                custom token inputs:renderVar = "Roughnesshost"
+                token node:type = "omni.syntheticdata.SdRenderVarPtr"
+                int node:typeVersion = 2
+                custom token outputs:__device = "cpu"
+                custom bool outputs:__do_array_copy
+                custom uint64 outputs:bufferSize
+                custom int outputs:cudaDeviceIndex
+                custom uint64 outputs:dataPtr
+                custom uint outputs:exec (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom uint64 outputs:format
+                custom uint outputs:height
+                custom int2 outputs:strides
+                custom uint outputs:width
+            }
+        }
+    }
+}
+
+def Xform "World"
+{
+    def Camera "Camera"
+    {
+        float2 clippingRange = (0.05, 100)
+        float focalLength = 14.196428
+        float horizontalAperture = 36
+        float verticalAperture = 20.25
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 0, 3)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Mesh "Panel0" (
+        apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform bool doubleSided = 1
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </World/Material0>
+        point3f[] points = [(-0.96, -0.3, 0), (-0.64, -0.3, 0), (-0.64, 0.3, 0), (-0.96, 0.3, 0)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Material "Material0"
+    {
+        token outputs:surface.connect = </World/Material0/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.03, 0.03, 0.03)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:roughness = 0.5
+            token outputs:surface
+        }
+    }
+
+    def Mesh "Panel1" (
+        apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform bool doubleSided = 1
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </World/Material1>
+        point3f[] points = [(-0.56, -0.3, 0), (-0.24, -0.3, 0), (-0.24, 0.3, 0), (-0.56, 0.3, 0)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Material "Material1"
+    {
+        token outputs:surface.connect = </World/Material1/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.11, 0.11, 0.11)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:roughness = 0.5
+            token outputs:surface
+        }
+    }
+
+    def Mesh "Panel2" (
+        apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform bool doubleSided = 1
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </World/Material2>
+        point3f[] points = [(-0.16, -0.3, 0), (0.16, -0.3, 0), (0.16, 0.3, 0), (-0.16, 0.3, 0)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Material "Material2"
+    {
+        token outputs:surface.connect = </World/Material2/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.29, 0.29, 0.29)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:roughness = 0.5
+            token outputs:surface
+        }
+    }
+
+    def Mesh "Panel3" (
+        apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform bool doubleSided = 1
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </World/Material3>
+        point3f[] points = [(0.24, -0.3, 0), (0.56, -0.3, 0), (0.56, 0.3, 0), (0.24, 0.3, 0)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Material "Material3"
+    {
+        token outputs:surface.connect = </World/Material3/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.62, 0.62, 0.62)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:roughness = 0.5
+            token outputs:surface
+        }
+    }
+
+    def Mesh "Panel4" (
+        apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform bool doubleSided = 1
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </World/Material4>
+        point3f[] points = [(0.64, -0.3, 0), (0.96, -0.3, 0), (0.96, 0.3, 0), (0.64, 0.3, 0)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Material "Material4"
+    {
+        token outputs:surface.connect = </World/Material4/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.91, 0.91, 0.91)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:roughness = 0.5
+            token outputs:surface
+        }
+    }
+
+    def DistantLight "Key"
+    {
+        float inputs:angle = 2
+        color3f inputs:color = (1, 1, 1)
+        float inputs:intensity = 0
+        bool inputs:normalize = 0
+        float3 xformOp:rotateXYZ = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    def DomeLight "Dome"
+    {
+        color3f inputs:color = (1, 1, 1)
+        float inputs:intensity = 555
+        bool inputs:normalize = 0
+    }
+}
+
+def Camera "OmniverseKit_Persp" (
+    customData = {
+        dictionary omni = {
+            dictionary kit = {
+                bool hide_in_stage_window = 1
+                bool no_delete = 1
+            }
+        }
+    }
+    hide_in_stage_window = true
+    kind = "component"
+    no_delete = true
+)
+{
+    float2 clippingRange = (0.01, 10000000)
+    float focalLength = 18.147562
+    float focusDistance = 400
+    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -8.660254037844386)
+    float3 xformOp:rotateXYZ = (54.73561, -6.3611094e-15, 135)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (5, 5, 5)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+}
+
+def Camera "OmniverseKit_Front" (
+    customData = {
+        dictionary omni = {
+            dictionary kit = {
+                bool hide_in_stage_window = 1
+                bool no_delete = 1
+            }
+        }
+    }
+    hide_in_stage_window = true
+    kind = "component"
+    no_delete = true
+)
+{
+    float2 clippingRange = (1, 10000000)
+    float horizontalAperture = 50
+    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -5)
+    token projection = "orthographic"
+    float verticalAperture = 50
+    float3 xformOp:rotateXYZ = (90, -1.2722219e-14, 90)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (5, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+}
+
+def Camera "OmniverseKit_Top" (
+    customData = {
+        dictionary omni = {
+            dictionary kit = {
+                bool hide_in_stage_window = 1
+                bool no_delete = 1
+            }
+        }
+    }
+    hide_in_stage_window = true
+    kind = "component"
+    no_delete = true
+)
+{
+    float2 clippingRange = (1, 10000000)
+    float horizontalAperture = 50
+    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -5)
+    token projection = "orthographic"
+    float verticalAperture = 50
+    float3 xformOp:rotateXYZ = (-1.2722219e-14, -7.016709e-15, -90)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (0, 0, 5)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+}
+
+def Camera "OmniverseKit_Right" (
+    customData = {
+        dictionary omni = {
+            dictionary kit = {
+                bool hide_in_stage_window = 1
+                bool no_delete = 1
+            }
+        }
+    }
+    hide_in_stage_window = true
+    kind = "component"
+    no_delete = true
+)
+{
+    float2 clippingRange = (1, 10000000)
+    float horizontalAperture = 50
+    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -5)
+    token projection = "orthographic"
+    float verticalAperture = 50
+    float3 xformOp:rotateXYZ = (90, -1.41245e-30, 1.2722219e-14)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (0, -5, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+}
+
+def PhysicsScene "PhysicsScene_16e12ee3daea" (
+    apiSchemas = ["PhysxSceneAPI"]
+    hide_in_stage_window = true
+    no_delete = true
+)
+{
+}
+
+def OmniGraph "Orchestrator" (
+    hide_in_stage_window = true
+)
+{
+    token evaluationMode = "Automatic"
+    token evaluator:type = "push"
+    token fabricCacheBacking = "StageWithoutHistory"
+    int2 fileFormatVersion = (1, 9)
+    token pipelineStage = "pipelineStageSimulation"
+
+    def OmniGraphNode "OgnReadFabricTime"
+    {
+        token node:type = "omni.replicator.core.ReadFabricTime"
+        int node:typeVersion = 1
+        custom uint64 outputs:fabricFrameTimeDenominator
+        custom int64 outputs:fabricFrameTimeNumerator
+    }
+}
+

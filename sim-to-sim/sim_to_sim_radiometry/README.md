@@ -1,0 +1,2 @@
+# Radiometry diagnostic
+Run `bash sim_to_sim_radiometry/run.sh` from sim-to-sim. Reuses prior verified float patch, 17 independent test cases, 120 Isaac updates with checkpoints, high light probes, channel-wise finite fractions, source evidence. High light values are diagnostic only. No final physical equivalence gate; script exit 0 only means basic capture gates passed. Existing source and binary restoration via previous trap. No GPU execution here.

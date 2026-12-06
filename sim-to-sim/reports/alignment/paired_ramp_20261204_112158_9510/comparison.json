@@ -1,0 +1,122 @@
+{
+  "results": [
+    {
+      "hz": 60,
+      "mode": "linear",
+      "arm_rmse_deg": [
+        0.021933372333415375,
+        0.057233540584782285,
+        0.03135383404232894,
+        0.030242544563519005,
+        0.010433041961424486,
+        0.010429387854459843
+      ],
+      "finger_paired_rmse_mm": [
+        0.22378226436325055,
+        0.1079339369873224
+      ],
+      "finger_paired_max_mm": 2.875250659887039,
+      "finger_tracking_mm": 2.875250659887039,
+      "finger_speed": 0.17274387369934296,
+      "finger_limit_mm": 0.01247641310548738,
+      "peak_arm_force_Nm": 2955.368395307567,
+      "warnings": 0,
+      "screen_pass": false
+    },
+    {
+      "hz": 120,
+      "mode": "linear",
+      "arm_rmse_deg": [
+        0.019361786989146895,
+        0.05630194755190732,
+        0.029611247755722263,
+        0.02842793887793835,
+        0.001439974592074491,
+        0.0014313012243902614
+      ],
+      "finger_paired_rmse_mm": [
+        0.04387911350023932,
+        0.04099702518699756
+      ],
+      "finger_paired_max_mm": 0.5587977365858283,
+      "finger_tracking_mm": 0.6912991205283606,
+      "finger_speed": 0.0833336836171088,
+      "finger_limit_mm": 0.007590354693596654,
+      "peak_arm_force_Nm": 1522.975138984155,
+      "warnings": 0,
+      "screen_pass": false
+    },
+    {
+      "hz": 300,
+      "mode": "linear",
+      "arm_rmse_deg": [
+        0.019940163216056985,
+        0.056509479819760525,
+        0.0299945615952907,
+        0.02882224825068196,
+        0.004939462625554835,
+        0.004939768095166736
+      ],
+      "finger_paired_rmse_mm": [
+        0.005745751553269704,
+        0.005612181883346131
+      ],
+      "finger_paired_max_mm": 0.07348422561692818,
+      "finger_tracking_mm": 0.09796961034151488,
+      "finger_speed": 0.03008864589064529,
+      "finger_limit_mm": 0.0075859277966009156,
+      "peak_arm_force_Nm": 663.5389083800837,
+      "warnings": 0,
+      "screen_pass": true
+    },
+    {
+      "hz": 600,
+      "mode": "linear",
+      "arm_rmse_deg": [
+        0.020471473443739664,
+        0.05670164016542747,
+        0.030351298141136043,
+        0.029191413278774836,
+        0.00676185166047023,
+        0.0067627305762181025
+      ],
+      "finger_paired_rmse_mm": [
+        0.0036032447206974364,
+        0.0017722624167155073
+      ],
+      "finger_paired_max_mm": 0.01445801111021851,
+      "finger_tracking_mm": 0.02076713927406982,
+      "finger_speed": 0.012866567533849658,
+      "finger_limit_mm": 0.007579561305985268,
+      "peak_arm_force_Nm": 381.48776971455663,
+      "warnings": 0,
+      "screen_pass": true
+    },
+    {
+      "hz": 600,
+      "mode": "hold_isaac_60hz",
+      "arm_rmse_deg": [
+        0.019348204983817275,
+        0.056311185624787756,
+        0.02961152632991713,
+        0.028420334474520664,
+        0.0012014452509872286,
+        0.001187614538545949
+      ],
+      "finger_paired_rmse_mm": [
+        0.01135864584552581,
+        0.002272973007700301
+      ],
+      "finger_paired_max_mm": 0.18194445434208095,
+      "finger_tracking_mm": 0.25224219399369957,
+      "finger_speed": 0.12866567533681275,
+      "finger_limit_mm": 0.015993992490482636,
+      "peak_arm_force_Nm": 2955.3692833981477,
+      "warnings": 0,
+      "screen_pass": true
+    }
+  ],
+  "isaac_finger_tracking_mm": 0.024187296730815433,
+  "isaac_finger_speed": 0.005861315410584211,
+  "note": "Linear modes sample the same ramp at different internal rates. hold_isaac_60hz repeats exact Isaac commands within each 60Hz interval. Diagnostic only, no contact or VLA validation."
+}

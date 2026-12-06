@@ -1,0 +1,13 @@
+{
+  "version": "3.15.0",
+  "timestep": 0.016666666666666666,
+  "steps_per_frame": 6,
+  "frames": 600,
+  "period": 0.1,
+  "model": "/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/reports/alignment/prephysics_20261206_125819_121626/tint.xml",
+  "renderer": "/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/tools/filament_persistent_v2_20261204_182714_51055/build/bin/render_optics_88126",
+  "initial_key": "home",
+  "control": "home targets; joint_1_position + 2 degree sine, period 4s in moving case",
+  "scheduler": "six physics steps in a batch at each wall-clock sensor slot; not hard real-time individual physics ticks",
+  "marker": false
+}

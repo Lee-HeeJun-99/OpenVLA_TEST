@@ -1,0 +1,24 @@
+
+Usage:  render model [output] [options]
+
+  argument/option       default       semantic
+  ---------------       -------       --------
+  model                               path to model (required, positional)
+  output                <model>.png   path to output PNG image file (positional)
+  --backend=B           filament      rendering backend (filament, classic)
+  --width=N             640           image width in pixels
+  --height=N            480           image height in pixels
+  --camera=C            (free)        camera name or integer index
+  --lookat=X,Y,Z        (center)      free camera lookat position
+  --distance=D          (fit)         free camera distance
+  --azimuth=A           90            free camera azimuth in degrees
+  --elevation=E         -45           free camera elevation in degrees
+  --key=K               (none)        keyframe name or integer index
+  --steps=N             0             simulation steps to advance before rendering
+  --geomgroup=G         111000        6-character string enabling/disabling geom groups 0-5
+  --sitegroup=S         111000        6-character string enabling/disabling site groups 0-5
+  --label=L             (none)        type of label (e.g. --label=geom, --label=body)
+  --frame=F             (none)        type of frame (e.g. --frame=geom, --frame=body)
+  --<visflag>=0|1       (default)     toggle visualization flag (e.g. --joint=1)
+  --<rndflag>=0|1       (default)     toggle rendering flag (e.g. --shadow=0, --wireframe=1)
+  --help (or no arguments)            print this help message

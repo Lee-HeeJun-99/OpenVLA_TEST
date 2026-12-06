@@ -1,0 +1,120 @@
+{
+  "colliders": [
+    {
+      "path": "/World/a0509/base/collisions/A0509_base/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bound_material": "/World/a0509/Looks/defaultplastic_003",
+      "binding_relationship": "/World/a0509/base/collisions/A0509_base/mesh.material:binding",
+      "physics_material_api": false
+    },
+    {
+      "path": "/World/a0509/base/collisions/A0509_0_0/mesh",
+      "schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ],
+      "bound_material": "/World/a0509/Looks/Material_2",
+      "binding_relationship": "/World/a0509/base/collisions/A0509_0_0/mesh.material:binding",
+      "physics_material_api": false
+    },
+    {
+      "path": "/World/GroundPlane/CollisionPlane",
+      "schemas": [
+        "PhysicsCollisionAPI"
+      ],
+      "bound_material": null,
+      "binding_relationship": null,
+      "physics_material_api": false
+    },
+    {
+      "path": "/World/Environment/Table/Top",
+      "schemas": [
+        "MaterialBindingAPI",
+        "PhysicsCollisionAPI"
+      ],
+      "bound_material": "/World/Environment/Looks/TableLightOak",
+      "binding_relationship": "/World/Environment/Table/Top.material:binding",
+      "physics_material_api": false
+    },
+    {
+      "path": "/World/Environment/Table/LegFrontLeft",
+      "schemas": [
+        "PhysicsCollisionAPI"
+      ],
+      "bound_material": null,
+      "binding_relationship": null,
+      "physics_material_api": false
+    },
+    {
+      "path": "/World/Environment/Table/LegFrontRight",
+      "schemas": [
+        "PhysicsCollisionAPI"
+      ],
+      "bound_material": null,
+      "binding_relationship": null,
+      "physics_material_api": false
+    },
+    {
+      "path": "/World/Environment/Table/LegBackLeft",
+      "schemas": [
+        "PhysicsCollisionAPI"
+      ],
+      "bound_material": null,
+      "binding_relationship": null,
+      "physics_material_api": false
+    },
+    {
+      "path": "/World/Environment/Table/LegBackRight",
+      "schemas": [
+        "PhysicsCollisionAPI"
+      ],
+      "bound_material": null,
+      "binding_relationship": null,
+      "physics_material_api": false
+    },
+    {
+      "path": "/World/Environment/Objects/BlueCube",
+      "schemas": [
+        "PhysxRigidBodyAPI",
+        "PhysicsCollisionAPI",
+        "PhysicsRigidBodyAPI",
+        "PhysicsMassAPI"
+      ],
+      "bound_material": null,
+      "binding_relationship": null,
+      "physics_material_api": false
+    },
+    {
+      "path": "/World/Environment/Objects/YellowCube",
+      "schemas": [
+        "PhysxRigidBodyAPI",
+        "PhysicsCollisionAPI",
+        "PhysicsRigidBodyAPI",
+        "PhysicsMassAPI"
+      ],
+      "bound_material": null,
+      "binding_relationship": null,
+      "physics_material_api": false
+    },
+    {
+      "path": "/World/Cube_7cm",
+      "schemas": [
+        "PhysxRigidBodyAPI",
+        "PhysicsCollisionAPI",
+        "PhysicsRigidBodyAPI",
+        "PhysicsMassAPI"
+      ],
+      "bound_material": null,
+      "binding_relationship": null,
+      "physics_material_api": false
+    }
+  ],
+  "notes": "Read-only USD physics binding inspection; unbound does not prove runtime friction.",
+  "get_physx_interface_material_methods": [],
+  "get_physx_simulation_interface_material_methods": []
+}

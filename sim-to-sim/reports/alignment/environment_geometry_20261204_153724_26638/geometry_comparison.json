@@ -1,0 +1,1052 @@
+{
+  "model_sha256": "df872de23f7850a2e2b2d2c095025012188f14f8ebe2a1a506948f5edc633ab8",
+  "physics_steps": 0,
+  "controller_changed": false,
+  "geometry_changed": false,
+  "surface": {
+    "Top": {
+      "source_path": "/World/Environment/Table/TopWoodSurface",
+      "source_bounds_m": [
+        [
+          0.32048811349658374,
+          -0.5995118618011475,
+          0.8430789709091187
+        ],
+        [
+          0.9204880777337968,
+          0.6004881858825684,
+          0.8430789709091187
+        ]
+      ],
+      "source_vertices": 4,
+      "source_faces": 1,
+      "source_uv": {
+        "values": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "indices": [],
+        "flattened": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "interpolation": "vertex"
+      },
+      "mujoco_geom_type": 6,
+      "mujoco_geom_size": [
+        0.3,
+        0.6,
+        0.025
+      ],
+      "mujoco_material_id": 1,
+      "status": "UV_MAPPING_NOT_YET_EQUIVALENT"
+    },
+    "floor": {
+      "source_path": "/World/GroundPlane/CollisionMesh",
+      "source_bounds_m": [
+        [
+          -25.0,
+          -25.0,
+          0.0
+        ],
+        [
+          25.0,
+          25.0,
+          0.0
+        ]
+      ],
+      "source_vertices": 4,
+      "source_faces": 1,
+      "source_uv": {
+        "values": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "indices": [],
+        "flattened": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "interpolation": "varying"
+      },
+      "mujoco_geom_type": 0,
+      "mujoco_geom_size": [
+        25.0,
+        25.0,
+        0.1
+      ],
+      "mujoco_material_id": 0,
+      "status": "UV_MAPPING_NOT_YET_EQUIVALENT"
+    }
+  },
+  "static_collision": {
+    "/World/GroundPlane/CollisionPlane": {
+      "attributes": {
+        "physics:collisionEnabled": true
+      },
+      "material": null
+    },
+    "/World/Environment/Table/Top": {
+      "attributes": {
+        "physics:collisionEnabled": true
+      },
+      "material": "/World/Environment/Looks/TableLightOak",
+      "material_attributes": {
+        "outputs:displacement": null,
+        "outputs:surface": null,
+        "outputs:volume": null
+      }
+    },
+    "/World/Environment/Table/LegFrontLeft": {
+      "attributes": {
+        "physics:collisionEnabled": true
+      },
+      "material": null
+    },
+    "/World/Environment/Table/LegFrontRight": {
+      "attributes": {
+        "physics:collisionEnabled": true
+      },
+      "material": null
+    },
+    "/World/Environment/Table/LegBackLeft": {
+      "attributes": {
+        "physics:collisionEnabled": true
+      },
+      "material": null
+    },
+    "/World/Environment/Table/LegBackRight": {
+      "attributes": {
+        "physics:collisionEnabled": true
+      },
+      "material": null
+    }
+  },
+  "table": {
+    "Top": {
+      "source_world_center_m": [
+        0.6204881198430874,
+        0.000488163954463,
+        0.818029
+      ],
+      "mujoco_world_center_m": [
+        0.620488119843,
+        0.000488163954463,
+        0.818029
+      ],
+      "center_error_mm": 8.737455203799982e-11,
+      "source_halfsize_m": [
+        0.3,
+        0.6,
+        0.025
+      ],
+      "mujoco_halfsize_m": [
+        0.3,
+        0.6,
+        0.025
+      ],
+      "halfsize_error_mm": 0.0,
+      "mujoco_friction": [
+        1.0,
+        0.005,
+        0.0001
+      ]
+    },
+    "LegFrontLeft": {
+      "source_world_center_m": [
+        0.39048811984308734,
+        0.530488163954,
+        0.3965145
+      ],
+      "mujoco_world_center_m": [
+        0.390488119843,
+        0.530488163954,
+        0.3965145
+      ],
+      "center_error_mm": 8.731904088676856e-11,
+      "source_halfsize_m": [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      "mujoco_halfsize_m": [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      "halfsize_error_mm": 0.0,
+      "mujoco_friction": [
+        1.0,
+        0.005,
+        0.0001
+      ]
+    },
+    "LegFrontRight": {
+      "source_world_center_m": [
+        0.39048811984308734,
+        -0.529511836045,
+        0.3965145
+      ],
+      "mujoco_world_center_m": [
+        0.390488119843,
+        -0.529511836045,
+        0.3965145
+      ],
+      "center_error_mm": 8.731904088676856e-11,
+      "source_halfsize_m": [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      "mujoco_halfsize_m": [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      "halfsize_error_mm": 0.0,
+      "mujoco_friction": [
+        1.0,
+        0.005,
+        0.0001
+      ]
+    },
+    "LegBackLeft": {
+      "source_world_center_m": [
+        0.8504881198430874,
+        0.530488163954,
+        0.3965145
+      ],
+      "mujoco_world_center_m": [
+        0.850488119843,
+        0.530488163954,
+        0.3965145
+      ],
+      "center_error_mm": 8.737455203799982e-11,
+      "source_halfsize_m": [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      "mujoco_halfsize_m": [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      "halfsize_error_mm": 0.0,
+      "mujoco_friction": [
+        1.0,
+        0.005,
+        0.0001
+      ]
+    },
+    "LegBackRight": {
+      "source_world_center_m": [
+        0.8504881198430874,
+        -0.529511836045,
+        0.3965145
+      ],
+      "mujoco_world_center_m": [
+        0.850488119843,
+        -0.529511836045,
+        0.3965145
+      ],
+      "center_error_mm": 8.737455203799982e-11,
+      "source_halfsize_m": [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      "mujoco_halfsize_m": [
+        0.0325,
+        0.0325,
+        0.3965145
+      ],
+      "halfsize_error_mm": 0.0,
+      "mujoco_friction": [
+        1.0,
+        0.005,
+        0.0001
+      ]
+    }
+  },
+  "base": {
+    "source_fixed_joint_world_anchor_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_fixed_joint_local_anchor_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_fixed_joint_rot0": "(1, 0, 0, 0)",
+    "source_fixed_joint_rot1": "(1, 0, 0, 0)",
+    "mujoco_base_position_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mujoco_base_quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "runtime_source_base_matrix": [
+      [
+        0.9999999814683376,
+        7.199714873416859e-05,
+        -0.00017854897110263502,
+        0.0
+      ],
+      [
+        -7.194273085036335e-05,
+        0.9999999509709097,
+        0.00030476617553642534,
+        0.0
+      ],
+      [
+        0.0001785709046442106,
+        -0.00030475332458802985,
+        0.9999999376189196,
+        0.0
+      ],
+      [
+        0.0012311286991462111,
+        -0.0001806362997740507,
+        -9.5367431640625e-07,
+        1.0
+      ]
+    ],
+    "nominal_anchor_error_mm": 0.0,
+    "note": "Anchor comparison only; runtime fixed-joint deflection is not a coordinate calibration."
+  },
+  "mujoco_collision_meshes": [
+    {
+      "geom_id": 0,
+      "name": "Top",
+      "body": "world",
+      "type": 6,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 1,
+      "conaffinity": 3
+    },
+    {
+      "geom_id": 1,
+      "name": "LegFrontLeft",
+      "body": "world",
+      "type": 6,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 1,
+      "conaffinity": 3
+    },
+    {
+      "geom_id": 2,
+      "name": "LegFrontRight",
+      "body": "world",
+      "type": 6,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 1,
+      "conaffinity": 3
+    },
+    {
+      "geom_id": 3,
+      "name": "LegBackLeft",
+      "body": "world",
+      "type": 6,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 1,
+      "conaffinity": 3
+    },
+    {
+      "geom_id": 4,
+      "name": "LegBackRight",
+      "body": "world",
+      "type": 6,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 1,
+      "conaffinity": 3
+    },
+    {
+      "geom_id": 5,
+      "name": "floor",
+      "body": "world",
+      "type": 0,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 1,
+      "conaffinity": 3
+    },
+    {
+      "geom_id": 7,
+      "name": "mesh_002",
+      "body": "base",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_002",
+      "vertices": 1671930,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.29947715997695923,
+          -0.441069632768631,
+          -0.4897976219654083
+        ],
+        [
+          0.29831841588020325,
+          0.4397450387477875,
+          0.40143415331840515
+        ]
+      ]
+    },
+    {
+      "geom_id": 8,
+      "name": "mesh_003",
+      "body": "base",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_003",
+      "vertices": 23256,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.04116940498352051,
+          -0.08244439959526062,
+          -0.08821247518062592
+        ],
+        [
+          0.054027024656534195,
+          0.0807323306798935,
+          0.08820535987615585
+        ]
+      ]
+    },
+    {
+      "geom_id": 14,
+      "name": "mesh_007",
+      "body": "link_1",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_007",
+      "vertices": 3576,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.008242207579314709,
+          -0.05870684236288071,
+          -0.05870687589049339
+        ],
+        [
+          0.008249038830399513,
+          0.05870763212442398,
+          0.058708783239126205
+        ]
+      ]
+    },
+    {
+      "geom_id": 15,
+      "name": "mesh_008",
+      "body": "link_1",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_008",
+      "vertices": 27033,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.06107405945658684,
+          -0.06645483523607254,
+          -0.07550079375505447
+        ],
+        [
+          0.06106934696435928,
+          0.059370700269937515,
+          0.09557468444108963
+        ]
+      ]
+    },
+    {
+      "geom_id": 16,
+      "name": "mesh_009",
+      "body": "link_1",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_009",
+      "vertices": 8058,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.004694734234362841,
+          -0.045992203056812286,
+          -0.049488309770822525
+        ],
+        [
+          0.005344313103705645,
+          0.04967798665165901,
+          0.04950803145766258
+        ]
+      ]
+    },
+    {
+      "geom_id": 19,
+      "name": "mesh_013",
+      "body": "link_2",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_013",
+      "vertices": 25113,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.06107483059167862,
+          -0.05943724513053894,
+          -0.07557879388332367
+        ],
+        [
+          0.061068568378686905,
+          0.06648211181163788,
+          0.09553816169500351
+        ]
+      ]
+    },
+    {
+      "geom_id": 20,
+      "name": "mesh_014",
+      "body": "link_2",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_014",
+      "vertices": 53538,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.05876292660832405,
+          -0.059573326259851456,
+          -0.14077220857143402
+        ],
+        [
+          0.05876576155424118,
+          0.05823374167084694,
+          0.1403469741344452
+        ]
+      ]
+    },
+    {
+      "geom_id": 21,
+      "name": "mesh_015",
+      "body": "link_2",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_015",
+      "vertices": 23238,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.0610688179731369,
+          -0.06648781895637512,
+          -0.07559811323881149
+        ],
+        [
+          0.061074577271938324,
+          0.05944248288869858,
+          0.09552362561225891
+        ]
+      ]
+    },
+    {
+      "geom_id": 26,
+      "name": "mesh_018",
+      "body": "link_3",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_018",
+      "vertices": 2832,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.008294333703815937,
+          -0.058731887489557266,
+          -0.05873237922787666
+        ],
+        [
+          0.008204790763556957,
+          0.05873233079910278,
+          0.05873240530490875
+        ]
+      ]
+    },
+    {
+      "geom_id": 27,
+      "name": "mesh_019",
+      "body": "link_3",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_019",
+      "vertices": 20058,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.05778639018535614,
+          -0.06398889422416687,
+          -0.08686486631631851
+        ],
+        [
+          0.057767610996961594,
+          0.05991554632782936,
+          0.07468957453966141
+        ]
+      ]
+    },
+    {
+      "geom_id": 30,
+      "name": "mesh_022",
+      "body": "link_4",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_022",
+      "vertices": 17526,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.05075943097472191,
+          -0.04529621824622154,
+          -0.15472547709941864
+        ],
+        [
+          0.05069919675588608,
+          0.045275863260030746,
+          0.17455273866653442
+        ]
+      ]
+    },
+    {
+      "geom_id": 31,
+      "name": "mesh_023",
+      "body": "link_4",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_023",
+      "vertices": 19020,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.05035357549786568,
+          -0.0491638146340847,
+          -0.08520852029323578
+        ],
+        [
+          0.050353821367025375,
+          0.05339740216732025,
+          0.07068736851215363
+        ]
+      ]
+    },
+    {
+      "geom_id": 34,
+      "name": "mesh_026",
+      "body": "link_5",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_026",
+      "vertices": 3696,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.00640961853787303,
+          -0.04506517946720123,
+          -0.04506732523441315
+        ],
+        [
+          0.006593126803636551,
+          0.04506435990333557,
+          0.04506215080618858
+        ]
+      ]
+    },
+    {
+      "geom_id": 35,
+      "name": "mesh_027",
+      "body": "link_5",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_027",
+      "vertices": 27186,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.05035382881760597,
+          -0.05331544205546379,
+          -0.08491664379835129
+        ],
+        [
+          0.05035354942083359,
+          0.050083089619874954,
+          0.07256857305765152
+        ]
+      ]
+    },
+    {
+      "geom_id": 37,
+      "name": "mesh_030",
+      "body": "link_6",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_030",
+      "vertices": 15756,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.033219385892152786,
+          -0.043718356639146805,
+          -0.043444857001304626
+        ],
+        [
+          0.033514782786369324,
+          0.04313257336616516,
+          0.04341033846139908
+        ]
+      ]
+    },
+    {
+      "geom_id": 38,
+      "name": "mesh_031",
+      "body": "link_6",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_031",
+      "vertices": 108129,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.08774428814649582,
+          -0.09244313836097717,
+          -0.1257285326719284
+        ],
+        [
+          0.08752670139074326,
+          0.07895874977111816,
+          0.12208150327205658
+        ]
+      ]
+    },
+    {
+      "geom_id": 50,
+      "name": "mesh_033",
+      "body": "tool1_1",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_033",
+      "vertices": 13893,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.014999999664723873,
+          -0.02537132240831852,
+          -0.045653086155653
+        ],
+        [
+          0.014999998733401299,
+          0.025095805525779724,
+          0.07529640942811966
+        ]
+      ]
+    },
+    {
+      "geom_id": 55,
+      "name": "mesh_035",
+      "body": "tool1_2",
+      "type": 7,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 2,
+      "conaffinity": 1,
+      "mesh": "mesh_035",
+      "vertices": 13893,
+      "compiled_mesh_bounds_m": [
+        [
+          -0.014999997802078724,
+          -0.02507239580154419,
+          -0.04566383734345436
+        ],
+        [
+          0.015000000596046448,
+          0.025355583056807518,
+          0.07529468834400177
+        ]
+      ]
+    },
+    {
+      "geom_id": 60,
+      "name": null,
+      "body": "BlueCube",
+      "type": 6,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 1,
+      "conaffinity": 3
+    },
+    {
+      "geom_id": 61,
+      "name": null,
+      "body": "YellowCube",
+      "type": 6,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 1,
+      "conaffinity": 3
+    },
+    {
+      "geom_id": 62,
+      "name": null,
+      "body": "Cube_7cm",
+      "type": 6,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "contype": 1,
+      "conaffinity": 3
+    }
+  ],
+  "source_collision_meshes": [
+    {
+      "path": "/World/a0509/base/collisions/A0509_base/mesh",
+      "vertices": 1671930,
+      "faces": 557310
+    },
+    {
+      "path": "/World/a0509/base/collisions/A0509_0_0/mesh",
+      "vertices": 23256,
+      "faces": 7752
+    }
+  ]
+}

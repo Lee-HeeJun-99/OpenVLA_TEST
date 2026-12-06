@@ -1,0 +1,7 @@
+# Live physics + Case D sensor validation
+
+Run `bash sim_to_sim_live_sensor/run.sh` from the existing sim-to-sim workspace. No rebuild or packages required. The script checks previously verified SHA256 hashes for the candidate XML, Case D executable and MuJoCo shared library. It uses the non-diagnostic environment XML without the marker. Existing files are not edited.
+
+Two 10-second runs (hold and a joint-1 sinusoidal position command of ±2 degrees, period 4 seconds) each execute 600 real `mj_step` calls at the authored 60 Hz timestep, grouped into six steps at each 100 ms wall-clock sensor slot. Controller gains and model parameters remain unchanged. Five initial render-only warm-up frames are excluded. The physical-only reference runs independently with identical initial keyframe and controls. Four live states per case are rendered again in independent processes and compared bitwise. PNG files are saved after the measured loop. Output includes full state and camera transforms, timings, per-frame RGB hashes, renderer logs and summary. Nonzero exit indicates an exception or failed gate; archive is still produced.
+
+This tests sensor throughput with live physics and state transport, not hard real-time scheduling of individual physics steps, task success, VLA inference, or cross-simulator optical equivalence. No claim of independent optical pose accuracy is made. The 600 Hz configuration previously used for replay is not substituted for the authored timestep in this experiment.

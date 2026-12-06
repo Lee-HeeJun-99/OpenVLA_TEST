@@ -1,0 +1,1330 @@
+{
+  "G02": {
+    "status": "CONFIG_PASS",
+    "joints": {
+      "joint_1": {
+        "parent_equal": true,
+        "child_equal": true,
+        "type_equal": true,
+        "axis_error": 0.0,
+        "parent_anchor_error_m": 4.899414207670816e-13,
+        "parent_rotation_error_deg": 0.0,
+        "child_anchor_error_m": 0.0,
+        "child_frame_rotation_deg": 0.0,
+        "limit_max_error": 5.266898028821743e-13,
+        "limited": true,
+        "limit_units": "rad",
+        "pass": true
+      },
+      "joint_2": {
+        "parent_equal": true,
+        "child_equal": true,
+        "type_equal": true,
+        "axis_error": 0.0,
+        "parent_anchor_error_m": 0.0,
+        "parent_rotation_error_deg": 1.2074182697257333e-06,
+        "child_anchor_error_m": 0.0,
+        "child_frame_rotation_deg": 0.0,
+        "limit_max_error": 5.266898028821743e-13,
+        "limited": true,
+        "limit_units": "rad",
+        "pass": true
+      },
+      "joint_3": {
+        "parent_equal": true,
+        "child_equal": true,
+        "type_equal": true,
+        "axis_error": 0.0,
+        "parent_anchor_error_m": 3.245737012491645e-13,
+        "parent_rotation_error_deg": 1.7075472925031877e-06,
+        "child_anchor_error_m": 0.0,
+        "child_frame_rotation_deg": 0.0,
+        "limit_max_error": 3.917310920087402e-12,
+        "limited": true,
+        "limit_units": "rad",
+        "pass": true
+      },
+      "joint_4": {
+        "parent_equal": true,
+        "child_equal": true,
+        "type_equal": true,
+        "axis_error": 0.0,
+        "parent_anchor_error_m": 1.4099832412739488e-13,
+        "parent_rotation_error_deg": 1.7075472925031877e-06,
+        "child_anchor_error_m": 0.0,
+        "child_frame_rotation_deg": 0.0,
+        "limit_max_error": 5.266898028821743e-13,
+        "limited": true,
+        "limit_units": "rad",
+        "pass": true
+      },
+      "joint_5": {
+        "parent_equal": true,
+        "child_equal": true,
+        "type_equal": true,
+        "axis_error": 0.0,
+        "parent_anchor_error_m": 0.0,
+        "parent_rotation_error_deg": 1.7075472925031877e-06,
+        "child_anchor_error_m": 0.0,
+        "child_frame_rotation_deg": 0.0,
+        "limit_max_error": 5.266898028821743e-13,
+        "limited": true,
+        "limit_units": "rad",
+        "pass": true
+      },
+      "joint_6": {
+        "parent_equal": true,
+        "child_equal": true,
+        "type_equal": true,
+        "axis_error": 0.0,
+        "parent_anchor_error_m": 4.420769306179295e-13,
+        "parent_rotation_error_deg": 1.7075472925031877e-06,
+        "child_anchor_error_m": 0.0,
+        "child_frame_rotation_deg": 0.0,
+        "limit_max_error": 5.266898028821743e-13,
+        "limited": true,
+        "limit_units": "rad",
+        "pass": true
+      },
+      "gripper_joint_1": {
+        "parent_equal": true,
+        "child_equal": true,
+        "type_equal": true,
+        "axis_error": 0.0,
+        "parent_anchor_error_m": 2.581268532253489e-15,
+        "parent_rotation_error_deg": 3.1945284701301985e-06,
+        "child_anchor_error_m": 0.0,
+        "child_frame_rotation_deg": 0.0,
+        "limit_max_error": 3.497202527569243e-14,
+        "limited": true,
+        "limit_units": "m",
+        "pass": true
+      },
+      "gripper_joint_2": {
+        "parent_equal": true,
+        "child_equal": true,
+        "type_equal": true,
+        "axis_error": 0.0,
+        "parent_anchor_error_m": 2.581268532253489e-15,
+        "parent_rotation_error_deg": 3.1945284701301985e-06,
+        "child_anchor_error_m": 0.0,
+        "child_frame_rotation_deg": 0.0,
+        "limit_max_error": 3.497202527569243e-14,
+        "limited": true,
+        "limit_units": "m",
+        "pass": true
+      }
+    },
+    "base": {
+      "fixed_root": true,
+      "position_error_m": 0.0,
+      "rotation_error_deg": 0.0
+    },
+    "source_joint_count": 8,
+    "scope": "Authored parent/child, joint anchors, axes, limits and fixed-base nominal pose; not proof of dynamic constraint equivalence"
+  },
+  "G03": {
+    "status": "PARTIAL",
+    "raw_geometry_pass": true,
+    "verified_count": 18,
+    "expected_count": 18,
+    "detail_file": "collision_mesh_checks.json",
+    "cooked_physx_hull_verified": false,
+    "actual_contact_surface_verified": false,
+    "note": "Raw authored points/triangles, compiled mesh, and mathematical hull only. PhysX cooked collision shape/contact behavior must be independently measured."
+  },
+  "G04": {
+    "status": "CONFIG_PASS",
+    "movable_bodies": {
+      "link_1": {
+        "source_mass": 3.7149999141693115,
+        "mujoco_mass": 3.7149999141693115,
+        "mass_rel_error": 0.0,
+        "source_com": [
+          -6.900000153109431e-05,
+          0.02442299947142601,
+          -0.007375000044703484
+        ],
+        "mujoco_com": [
+          -6.90000015311e-05,
+          0.0244229994714,
+          -0.0073750000447
+        ],
+        "com_error_m": 2.6242651738201595e-14,
+        "source_runtime_inertia": [
+          [
+            0.01899000070989132,
+            7.857488526497036e-07,
+            1.864998193923384e-05
+          ],
+          [
+            7.857452146708965e-07,
+            0.013730998151004314,
+            -0.0007282798178493977
+          ],
+          [
+            1.864998193923384e-05,
+            -0.0007282800506800413,
+            0.016860000789165497
+          ]
+        ],
+        "mujoco_inertia": [
+          [
+            0.018990000689222252,
+            7.857466381047672e-07,
+            1.8649966210213875e-05
+          ],
+          [
+            7.857466381047597e-07,
+            0.013730997428788002,
+            -0.0007282802314588731
+          ],
+          [
+            1.8649966210213895e-05,
+            -0.0007282802314588733,
+            0.016860001531989743
+          ]
+        ],
+        "runtime_inertia_relative_frobenius": 3.913527964992094e-08,
+        "authored_inertia_relative_frobenius": 1.4341428682254587e-09,
+        "source_runtime_vs_authored_inertia_relative_frobenius": 3.9090460683584363e-08,
+        "authored_com_error_m": 2.6242651738201595e-14,
+        "authored_mass_relative_error": 0.0,
+        "pass": true
+      },
+      "link_2": {
+        "source_mass": 6.836999416351318,
+        "mujoco_mass": 6.836999893188477,
+        "mass_rel_error": 6.97436300875973e-08,
+        "source_com": [
+          0.20449000597000122,
+          -1.2520999844990678e-17,
+          0.13270999491214752
+        ],
+        "mujoco_com": [
+          0.20449000597,
+          -1.2520999845e-17,
+          0.132709994912
+        ],
+        "com_error_m": 1.4752593932404544e-13,
+        "source_runtime_inertia": [
+          [
+            0.019399000331759453,
+            0.00010315819235984236,
+            4.298468411434442e-06
+          ],
+          [
+            0.00010315819235984236,
+            0.25627005100250244,
+            5.167268682271242e-06
+          ],
+          [
+            4.298468411434442e-06,
+            5.167326889932156e-06,
+            0.25442007184028625
+          ]
+        ],
+        "mujoco_inertia": [
+          [
+            0.01939900063258198,
+            0.0001031581769283496,
+            4.298467582842487e-06
+          ],
+          [
+            0.00010315817692834962,
+            0.256270021435698,
+            5.1673575424115845e-06
+          ],
+          [
+            4.298467582842488e-06,
+            5.167357542411408e-06,
+            0.2544200564030201
+          ]
+        ],
+        "runtime_inertia_relative_frobenius": 9.223577442693771e-08,
+        "authored_inertia_relative_frobenius": 1.4971403903426624e-12,
+        "source_runtime_vs_authored_inertia_relative_frobenius": 9.223625812760018e-08,
+        "authored_com_error_m": 1.4752593932404544e-13,
+        "authored_mass_relative_error": 0.0,
+        "pass": true
+      },
+      "link_3": {
+        "source_mass": 2.7690000534057617,
+        "mujoco_mass": 2.7690000534057617,
+        "mass_rel_error": 0.0,
+        "source_com": [
+          7.100000220816582e-05,
+          -0.005123000126332045,
+          0.03300900012254715
+        ],
+        "mujoco_com": [
+          7.10000022082e-05,
+          -0.00512300012633,
+          0.0330090001225
+        ],
+        "com_error_m": 4.719409668650211e-14,
+        "source_runtime_inertia": [
+          [
+            0.012525999918580055,
+            -7.186882612586487e-06,
+            1.3345001207198948e-05
+          ],
+          [
+            -7.186889888544101e-06,
+            0.01386799942702055,
+            -0.00047287007328122854
+          ],
+          [
+            1.3345003026188351e-05,
+            -0.00047287001507356763,
+            0.008818600326776505
+          ]
+        ],
+        "mujoco_inertia": [
+          [
+            0.012526000777375841,
+            -7.186886716925664e-06,
+            1.334499871781721e-05
+          ],
+          [
+            -7.186886716925669e-06,
+            0.013867999508489265,
+            -0.0004728699020201904
+          ],
+          [
+            1.3344998717817212e-05,
+            -0.00047286990202019026,
+            0.008818600317824905
+          ]
+        ],
+        "runtime_inertia_relative_frobenius": 4.2893192825612113e-08,
+        "authored_inertia_relative_frobenius": 2.4169671113332804e-10,
+        "source_runtime_vs_authored_inertia_relative_frobenius": 4.295096788563203e-08,
+        "authored_com_error_m": 4.719409668650211e-14,
+        "authored_mass_relative_error": 0.0,
+        "pass": true
+      },
+      "link_4": {
+        "source_mass": 2.678999900817871,
+        "mujoco_mass": 2.678999900817871,
+        "mass_rel_error": 0.0,
+        "source_com": [
+          -8.600000001024455e-05,
+          0.08634799718856812,
+          -0.0860309973359108
+        ],
+        "mujoco_com": [
+          -8.60000000102e-05,
+          0.0863479971886,
+          -0.0860309973359
+        ],
+        "com_error_m": 3.3669293100672805e-14,
+        "source_runtime_inertia": [
+          [
+            0.056067999452352524,
+            2.210898310295306e-05,
+            1.4522020137519576e-05
+          ],
+          [
+            2.210898310295306e-05,
+            0.047122009098529816,
+            -0.014996995218098164
+          ],
+          [
+            1.4522012861561961e-05,
+            -0.014996993355453014,
+            0.013328993692994118
+          ]
+        ],
+        "mujoco_inertia": [
+          [
+            0.05606799789777457,
+            2.2108983905715354e-05,
+            1.4522013194863092e-05
+          ],
+          [
+            2.210898390571537e-05,
+            0.04712200959608849,
+            -0.014996993168475258
+          ],
+          [
+            1.4522013194863075e-05,
+            -0.014996993168475262,
+            0.013328993818626941
+          ]
+        ],
+        "runtime_inertia_relative_frobenius": 3.397483308990403e-08,
+        "authored_inertia_relative_frobenius": 2.968742966116903e-09,
+        "source_runtime_vs_authored_inertia_relative_frobenius": 3.559778353603245e-08,
+        "authored_com_error_m": 3.3669293100672805e-14,
+        "authored_mass_relative_error": 0.0,
+        "pass": true
+      },
+      "link_5": {
+        "source_mass": 2.0510001182556152,
+        "mujoco_mass": 2.0510001182556152,
+        "mass_rel_error": 0.0,
+        "source_com": [
+          9.100000170292333e-05,
+          -0.0064570000395178795,
+          0.015433999709784985
+        ],
+        "mujoco_com": [
+          9.10000017029e-05,
+          -0.00645700003952,
+          0.0154339997098
+        ],
+        "com_error_m": 1.5164799734258392e-14,
+        "source_runtime_inertia": [
+          [
+            0.009078798815608025,
+            -5.399714609666262e-06,
+            8.395501936320215e-06
+          ],
+          [
+            -5.399714154918911e-06,
+            0.008472098968923092,
+            -0.00018160016043111682
+          ],
+          [
+            8.395494660362601e-06,
+            -0.00018160016043111682,
+            0.01045299880206585
+          ]
+        ],
+        "mujoco_inertia": [
+          [
+            0.009078799500468042,
+            -5.3997180728215e-06,
+            8.395503105491233e-06
+          ],
+          [
+            -5.39971807282149e-06,
+            0.00847209796221989,
+            -0.00018160007462068886
+          ],
+          [
+            8.395503105491233e-06,
+            -0.00018160007462068886,
+            0.010452999123862078
+          ]
+        ],
+        "runtime_inertia_relative_frobenius": 7.793997419927033e-08,
+        "authored_inertia_relative_frobenius": 7.917967082001117e-11,
+        "source_runtime_vs_authored_inertia_relative_frobenius": 7.795851345351393e-08,
+        "authored_com_error_m": 1.5164799734258392e-14,
+        "authored_mass_relative_error": 0.0,
+        "pass": true
+      },
+      "link_6": {
+        "source_mass": 2.7730000019073486,
+        "mujoco_mass": 2.7730000019073486,
+        "mass_rel_error": 0.0,
+        "source_com": [
+          1.9832037651212886e-05,
+          2.1849531549378298e-05,
+          -0.042872581630945206
+        ],
+        "mujoco_com": [
+          1.98320376512e-05,
+          2.18495315494e-05,
+          -0.0428725816309
+        ],
+        "com_error_m": 4.5206900828871905e-14,
+        "source_runtime_inertia": [
+          [
+            0.01565108634531498,
+            1.2828697038003156e-07,
+            6.917067366885021e-06
+          ],
+          [
+            1.2828697038003156e-07,
+            0.01659918762743473,
+            7.161816029110923e-06
+          ],
+          [
+            6.917063728906214e-06,
+            7.16181421012152e-06,
+            0.012518102303147316
+          ]
+        ],
+        "mujoco_inertia": [
+          [
+            0.01565108785945593,
+            1.282866101005517e-07,
+            6.917062266094519e-06
+          ],
+          [
+            1.282866101005516e-07,
+            0.01659918807711529,
+            7.1618143617111524e-06
+          ],
+          [
+            6.917062266094517e-06,
+            7.161814361711151e-06,
+            0.012518103133328785
+          ]
+        ],
+        "runtime_inertia_relative_frobenius": 6.857014283477079e-08,
+        "authored_inertia_relative_frobenius": 1.938436819235224e-11,
+        "source_runtime_vs_authored_inertia_relative_frobenius": 6.857029934864744e-08,
+        "authored_com_error_m": 4.5206900828871905e-14,
+        "authored_mass_relative_error": 0.0,
+        "pass": true
+      },
+      "tool1_1": {
+        "source_mass": 0.5,
+        "mujoco_mass": 0.5,
+        "mass_rel_error": 0.0,
+        "source_com": [
+          -3.300000025774352e-05,
+          3.600000127335079e-05,
+          -0.04944299906492233
+        ],
+        "mujoco_com": [
+          -3.30000002577e-05,
+          3.60000012734e-05,
+          -0.0494429990649
+        ],
+        "com_error_m": 2.2329457223965113e-14,
+        "source_runtime_inertia": [
+          [
+            0.008658197708427906,
+            7.819794518582057e-06,
+            2.2494932636618614e-06
+          ],
+          [
+            7.81979633757146e-06,
+            0.006818400230258703,
+            5.611498636426404e-06
+          ],
+          [
+            2.2494932636618614e-06,
+            5.611498636426404e-06,
+            0.008072898723185062
+          ]
+        ],
+        "mujoco_inertia": [
+          [
+            0.008658198483682975,
+            7.819793298020941e-06,
+            2.249494220265463e-06
+          ],
+          [
+            7.819793298020941e-06,
+            0.006818400272658039,
+            5.611498527957272e-06
+          ],
+          [
+            2.2494942202654644e-06,
+            5.611498527957271e-06,
+            0.008072899302518994
+          ]
+        ],
+        "runtime_inertia_relative_frobenius": 7.091211946308169e-08,
+        "authored_inertia_relative_frobenius": 3.5220803678789827e-11,
+        "source_runtime_vs_authored_inertia_relative_frobenius": 7.09116676563864e-08,
+        "authored_com_error_m": 2.2329457223965113e-14,
+        "authored_mass_relative_error": 0.0,
+        "pass": true
+      },
+      "tool1_2": {
+        "source_mass": 0.5,
+        "mujoco_mass": 0.5,
+        "mass_rel_error": 0.0,
+        "source_com": [
+          -3.300000025774352e-05,
+          3.600000127335079e-05,
+          -0.04944299906492233
+        ],
+        "mujoco_com": [
+          -3.30000002577e-05,
+          3.60000012734e-05,
+          -0.0494429990649
+        ],
+        "com_error_m": 2.2329457223965113e-14,
+        "source_runtime_inertia": [
+          [
+            0.008658197708427906,
+            7.819794518582057e-06,
+            2.2494932636618614e-06
+          ],
+          [
+            7.81979633757146e-06,
+            0.006818400230258703,
+            5.611498636426404e-06
+          ],
+          [
+            2.2494932636618614e-06,
+            5.611498636426404e-06,
+            0.008072898723185062
+          ]
+        ],
+        "mujoco_inertia": [
+          [
+            0.008658198483682975,
+            7.819793298020941e-06,
+            2.249494220265463e-06
+          ],
+          [
+            7.819793298020941e-06,
+            0.006818400272658039,
+            5.611498527957272e-06
+          ],
+          [
+            2.2494942202654644e-06,
+            5.611498527957271e-06,
+            0.008072899302518994
+          ]
+        ],
+        "runtime_inertia_relative_frobenius": 7.091211946308169e-08,
+        "authored_inertia_relative_frobenius": 3.5220803678789827e-11,
+        "source_runtime_vs_authored_inertia_relative_frobenius": 7.09116676563864e-08,
+        "authored_com_error_m": 2.2329457223965113e-14,
+        "authored_mass_relative_error": 0.0,
+        "pass": true
+      },
+      "BlueCube": {
+        "source_mass": 0.15000000596046448,
+        "mujoco_mass": 0.15000000596046448,
+        "mass_rel_error": 0.0,
+        "source_com": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mujoco_com": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "com_error_m": 0.0,
+        "source_runtime_inertia": [
+          [
+            3.0625000363215804e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.0625000363215804e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.0625000363215804e-05
+          ]
+        ],
+        "mujoco_inertia": [
+          [
+            3.062500121692817e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.062500121692817e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.062500121692817e-05
+          ]
+        ],
+        "runtime_inertia_relative_frobenius": 2.7876321774633694e-08,
+        "pass": true
+      },
+      "YellowCube": {
+        "source_mass": 0.15000000596046448,
+        "mujoco_mass": 0.15000000596046448,
+        "mass_rel_error": 0.0,
+        "source_com": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mujoco_com": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "com_error_m": 0.0,
+        "source_runtime_inertia": [
+          [
+            3.0625000363215804e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.0625000363215804e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.0625000363215804e-05
+          ]
+        ],
+        "mujoco_inertia": [
+          [
+            3.062500121692817e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.062500121692817e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.062500121692817e-05
+          ]
+        ],
+        "runtime_inertia_relative_frobenius": 2.7876321774633694e-08,
+        "pass": true
+      },
+      "Cube_7cm": {
+        "source_mass": 0.15000000596046448,
+        "mujoco_mass": 0.15000000596046448,
+        "mass_rel_error": 0.0,
+        "source_com": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mujoco_com": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "com_error_m": 0.0,
+        "source_runtime_inertia": [
+          [
+            3.0625000363215804e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.0625000363215804e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.0625000363215804e-05
+          ]
+        ],
+        "mujoco_inertia": [
+          [
+            3.062500121692817e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.062500121692817e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.062500121692817e-05
+          ]
+        ],
+        "runtime_inertia_relative_frobenius": 2.7876321774633694e-08,
+        "pass": true
+      }
+    },
+    "gravity_error": 4.196166987213701e-07,
+    "source_hz": 60.0,
+    "mj_hz": 60.0,
+    "fixed_base_difference": {
+      "source_mass": [
+        [
+          9999.0
+        ]
+      ],
+      "mujoco_mass": 0.0,
+      "note": "Fixed PhysX constraint versus static MuJoCo body. Not a moving-body inertia match."
+    },
+    "source_material_properties": {
+      "/World/a0509/base": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "/World/a0509/link_1": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "/World/a0509/link_2": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "/World/a0509/link_3": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "/World/a0509/link_4": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "/World/a0509/link_5": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "/World/a0509/link_6": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "/World/a0509/tool1_1": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "/World/a0509/tool1_2": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "/World/Environment/Objects/BlueCube": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "/World/Environment/Objects/YellowCube": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "/World/Cube_7cm": [
+        [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      ]
+    },
+    "friction_note": "MuJoCo geom friction parameters are dumped separately; cross-engine effective pair friction is not established by this check. Earlier table/floor tests not re-labelled as new measurements."
+  },
+  "G05": {
+    "status": "CONFIG_PASS",
+    "table_cube": {
+      "Top": {
+        "position_error_m": 8.737455203799982e-14,
+        "rotation_error_deg": 0.0,
+        "halfsize_error_m": 0.0,
+        "source_center_m": [
+          0.6204881198430874,
+          0.000488163954463,
+          0.818029
+        ],
+        "mj_center_m": [
+          0.620488119843,
+          0.000488163954463,
+          0.818029
+        ],
+        "source_halfsize_m": [
+          0.3,
+          0.6,
+          0.025
+        ],
+        "mj_halfsize_m": [
+          0.3,
+          0.6,
+          0.025
+        ],
+        "box_type": true,
+        "collidable": true,
+        "pass": true
+      },
+      "LegFrontLeft": {
+        "position_error_m": 8.731904088676856e-14,
+        "rotation_error_deg": 0.0,
+        "halfsize_error_m": 0.0,
+        "source_center_m": [
+          0.39048811984308734,
+          0.530488163954,
+          0.3965145
+        ],
+        "mj_center_m": [
+          0.390488119843,
+          0.530488163954,
+          0.3965145
+        ],
+        "source_halfsize_m": [
+          0.0325,
+          0.0325,
+          0.3965145
+        ],
+        "mj_halfsize_m": [
+          0.0325,
+          0.0325,
+          0.3965145
+        ],
+        "box_type": true,
+        "collidable": true,
+        "pass": true
+      },
+      "LegFrontRight": {
+        "position_error_m": 8.731904088676856e-14,
+        "rotation_error_deg": 0.0,
+        "halfsize_error_m": 0.0,
+        "source_center_m": [
+          0.39048811984308734,
+          -0.529511836045,
+          0.3965145
+        ],
+        "mj_center_m": [
+          0.390488119843,
+          -0.529511836045,
+          0.3965145
+        ],
+        "source_halfsize_m": [
+          0.0325,
+          0.0325,
+          0.3965145
+        ],
+        "mj_halfsize_m": [
+          0.0325,
+          0.0325,
+          0.3965145
+        ],
+        "box_type": true,
+        "collidable": true,
+        "pass": true
+      },
+      "LegBackLeft": {
+        "position_error_m": 8.737455203799982e-14,
+        "rotation_error_deg": 0.0,
+        "halfsize_error_m": 0.0,
+        "source_center_m": [
+          0.8504881198430874,
+          0.530488163954,
+          0.3965145
+        ],
+        "mj_center_m": [
+          0.850488119843,
+          0.530488163954,
+          0.3965145
+        ],
+        "source_halfsize_m": [
+          0.0325,
+          0.0325,
+          0.3965145
+        ],
+        "mj_halfsize_m": [
+          0.0325,
+          0.0325,
+          0.3965145
+        ],
+        "box_type": true,
+        "collidable": true,
+        "pass": true
+      },
+      "LegBackRight": {
+        "position_error_m": 8.737455203799982e-14,
+        "rotation_error_deg": 0.0,
+        "halfsize_error_m": 0.0,
+        "source_center_m": [
+          0.8504881198430874,
+          -0.529511836045,
+          0.3965145
+        ],
+        "mj_center_m": [
+          0.850488119843,
+          -0.529511836045,
+          0.3965145
+        ],
+        "source_halfsize_m": [
+          0.0325,
+          0.0325,
+          0.3965145
+        ],
+        "mj_halfsize_m": [
+          0.0325,
+          0.0325,
+          0.3965145
+        ],
+        "box_type": true,
+        "collidable": true,
+        "pass": true
+      },
+      "BlueCube": {
+        "position_error_m": 0.0,
+        "rotation_error_deg": 0.0,
+        "halfsize_error_m": 0.0,
+        "source_center_m": [
+          0.62,
+          0.000488163954463,
+          0.861529
+        ],
+        "mj_center_m": [
+          0.62,
+          0.000488163954463,
+          0.861529
+        ],
+        "source_halfsize_m": [
+          0.0175,
+          0.0175,
+          0.0175
+        ],
+        "mj_halfsize_m": [
+          0.0175,
+          0.0175,
+          0.0175
+        ],
+        "box_type": true,
+        "collidable": true,
+        "pass": true
+      },
+      "YellowCube": {
+        "position_error_m": 0.0,
+        "rotation_error_deg": 0.0,
+        "halfsize_error_m": 0.0,
+        "source_center_m": [
+          0.5,
+          -0.179511836046,
+          0.861529
+        ],
+        "mj_center_m": [
+          0.5,
+          -0.179511836046,
+          0.861529
+        ],
+        "source_halfsize_m": [
+          0.0175,
+          0.0175,
+          0.0175
+        ],
+        "mj_halfsize_m": [
+          0.0175,
+          0.0175,
+          0.0175
+        ],
+        "box_type": true,
+        "collidable": true,
+        "pass": true
+      },
+      "Cube_7cm": {
+        "position_error_m": 0.0,
+        "rotation_error_deg": 0.0,
+        "halfsize_error_m": 0.0,
+        "source_center_m": [
+          0.5,
+          0.180488163954,
+          0.861529
+        ],
+        "mj_center_m": [
+          0.5,
+          0.180488163954,
+          0.861529
+        ],
+        "source_halfsize_m": [
+          0.0175,
+          0.0175,
+          0.0175
+        ],
+        "mj_halfsize_m": [
+          0.0175,
+          0.0175,
+          0.0175
+        ],
+        "box_type": true,
+        "collidable": true,
+        "pass": true
+      }
+    },
+    "textures": {
+      "Top": {
+        "texture_sha_match": true,
+        "source_texture_sha256": "458cbaacdcbdd3736ccc25aba20857df59f88bcf5408df4de8eecea465f82246",
+        "mujoco_texture_sha256": "458cbaacdcbdd3736ccc25aba20857df59f88bcf5408df4de8eecea465f82246",
+        "source_color_space": "sRGB",
+        "uv_repeat": [
+          1.0,
+          1.0
+        ],
+        "uv_max_error": 0.0,
+        "visual_top_vertex_max_error_m": 5.837552663479073e-13,
+        "tint_encoded_max_error": 0.0,
+        "compiled_uv_count": 8,
+        "noncolliding": true,
+        "pass": true
+      },
+      "floor": {
+        "texture_sha_match": true,
+        "source_texture_sha256": "ff711781b0ba0d7007fb9dac9c5277900708a673ddbbd9392c02c4b8989bde52",
+        "mujoco_texture_sha256": "ff711781b0ba0d7007fb9dac9c5277900708a673ddbbd9392c02c4b8989bde52",
+        "source_color_space": "sRGB",
+        "uv_repeat": [
+          100.0,
+          100.0
+        ],
+        "uv_max_error": 0.0,
+        "visual_top_vertex_max_error_m": 0.0,
+        "tint_encoded_max_error": 0.0,
+        "compiled_uv_count": 8,
+        "noncolliding": true,
+        "pass": true
+      }
+    },
+    "ground": {
+      "plane": true,
+      "z_m": 0.0,
+      "friction": [
+        0.5,
+        0.005,
+        0.0001
+      ],
+      "note": "Infinite collision plane; finite 50m visual mesh. Only task area geometry is intended to match."
+    },
+    "limitations": [
+      "Texture byte hashes, UV coordinates, nominal tints and collision extents; not proof of sampler/color-space/BRDF response in every pose."
+    ]
+  },
+  "G07_CONFIG": {
+    "status": "CONFIG_PASS",
+    "cameras": {
+      "left_Camera": {
+        "source_K": [
+          [
+            504.76187,
+            0.0,
+            640.0
+          ],
+          [
+            0.0,
+            504.7619,
+            360.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mj_pinhole_K": [
+          [
+            504.7618892938306,
+            0.0,
+            640.0
+          ],
+          [
+            0.0,
+            504.7618892938306,
+            360.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "K_max_error_px": 1.9293830632705067e-05,
+        "source_resolution": [
+          1280,
+          720
+        ],
+        "source_frequency": 10.0,
+        "camera_local_pos_error_m": 2.841360410906386e-13,
+        "camera_local_rotation_error_deg": 0.0,
+        "source_clipping_m": [
+          0.05000000074505806,
+          100.0
+        ],
+        "mj_scene_clipping_m": [
+          0.05000000074505806,
+          100.0
+        ],
+        "clipping_config_error": 0.0,
+        "source_projection": "perspective",
+        "source_lens_distortion_model": "pinhole",
+        "lens_attrs": {
+          "horizontalApertureOffset": 0.0,
+          "projection": "perspective",
+          "verticalApertureOffset": 0.0
+        },
+        "actual_renderer_clipping_unverified": true,
+        "config_pass": true
+      },
+      "right_Camera": {
+        "source_K": [
+          [
+            504.76187,
+            0.0,
+            640.0
+          ],
+          [
+            0.0,
+            504.7619,
+            360.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mj_pinhole_K": [
+          [
+            504.7618892938306,
+            0.0,
+            640.0
+          ],
+          [
+            0.0,
+            504.7618892938306,
+            360.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "K_max_error_px": 1.9293830632705067e-05,
+        "source_resolution": [
+          1280,
+          720
+        ],
+        "source_frequency": 10.0,
+        "camera_local_pos_error_m": 4.472735935000944e-13,
+        "camera_local_rotation_error_deg": 0.0,
+        "source_clipping_m": [
+          0.05000000074505806,
+          100.0
+        ],
+        "mj_scene_clipping_m": [
+          0.05000000074505806,
+          100.0
+        ],
+        "clipping_config_error": 0.0,
+        "source_projection": "perspective",
+        "source_lens_distortion_model": "pinhole",
+        "lens_attrs": {
+          "horizontalApertureOffset": 0.0,
+          "projection": "perspective",
+          "verticalApertureOffset": 0.0
+        },
+        "actual_renderer_clipping_unverified": true,
+        "config_pass": true
+      }
+    },
+    "rtx": {
+      "/rtx/post/tonemap/op": 6,
+      "/rtx/post/tonemap/filmIso": 100.0,
+      "/rtx/post/tonemap/cameraShutter": 50.0,
+      "/rtx/post/tonemap/fNumber": 5.0,
+      "/rtx/post/tonemap/enableSrgbToGamma": true,
+      "/rtx/post/histogram/enabled": false,
+      "/rtx/rendermode": "RaytracedLighting",
+      "/app/hydraEngine/waitIdle": true,
+      "/app/updateOrder/checkForHydraRenderComplete": 1000
+    },
+    "note": "Camera intrinsics/attachment and scene clip configuration; actual lens distortion and projection clipping require renderer-level test."
+  }
+}

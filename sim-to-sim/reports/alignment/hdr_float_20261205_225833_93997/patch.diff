@@ -1,0 +1,95 @@
+--- src/render/filament/core/scene_view.cc
++++ src/render/filament/core/scene_view.cc
+@@ -15,6 +15,9 @@
+ #include "render/filament/core/scene_view.h"
+ 
+ #include <cstdint>
++#include <cstdlib>
++#include <cstdio>
++#include <cstring>
+ #include <memory>
+ #include <span>
+ #include <string_view>
+@@ -131,6 +134,13 @@
+   main_view_->setScene(scene_);
+   main_view_->setCamera(camera_);
+   main_view_->setVisibleLayers(0xff, kLayerMask_All);
++  const char* s2s_dither = std::getenv("S2S_DITHER_OFF");
++  if (s2s_dither && std::strcmp(s2s_dither, "1") == 0) {
++    main_view_->setDithering(filament::Dithering::NONE);
++  }
++  std::fprintf(stderr, "S2S_DITHER_EFFECTIVE=%d TAA=%d\n",
++      static_cast<int>(main_view_->getDithering()),
++      static_cast<int>(main_view_->getTemporalAntiAliasingOptions().enabled));
+ 
+   depth_segment_view_ = engine->createView();
+   depth_segment_view_->setScene(scene_);
+--- src/render/filament/support/model_objects.cc
++++ src/render/filament/support/model_objects.cc
+@@ -17,6 +17,9 @@
+ #include <algorithm>
+ #include <cfloat>
+ #include <cstdint>
++#include <cstdlib>
++#include <cstring>
++#include <cstdio>
+ #include <limits>
+ #include <memory>
+ #include <utility>
+@@ -363,7 +366,55 @@
+   }
+ 
+   const int num_vertices = GetNumVertices(model, id, mesh_type);
+-  const bool has_uvs = HasUvs(model, id, mesh_type);
++  bool has_uvs = HasUvs(model, id, mesh_type);
++  const char* s2s_uv = std::getenv("S2S_UV_FALLBACK");
++  if (!has_uvs && mesh_type == MeshType::kNormal && s2s_uv &&
++      std::strcmp(s2s_uv, "1") == 0) {
++    const char* name = mj_id2name(model, mjOBJ_MESH, id);
++    const char* targets[] = {"mesh_000_mat0",
++      "mesh_000_mat1",
++      "mesh_001",
++      "mesh_004",
++      "mesh_005",
++      "mesh_006",
++      "mesh_010",
++      "mesh_011_mat0",
++      "mesh_011_mat1",
++      "mesh_012",
++      "mesh_016",
++      "mesh_017",
++      "mesh_020",
++      "mesh_021",
++      "mesh_024",
++      "mesh_025",
++      "mesh_028",
++      "mesh_029_mat0",
++      "mesh_029_mat1",
++      "mesh_029_mat10",
++      "mesh_029_mat2",
++      "mesh_029_mat3",
++      "mesh_029_mat4",
++      "mesh_029_mat5",
++      "mesh_029_mat6",
++      "mesh_029_mat7",
++      "mesh_029_mat8",
++      "mesh_029_mat9",
++      "mesh_032_mat0",
++      "mesh_032_mat1",
++      "mesh_032_mat2",
++      "mesh_032_mat3",
++      "mesh_034_mat0",
++      "mesh_034_mat1",
++      "mesh_034_mat2",
++      "mesh_034_mat3"};
++    if (name) for (const char* target : targets) {
++      if (std::strcmp(name, target) == 0) {
++        has_uvs = true;  // FillMeshBuffer already supplies (0,0) without UVs.
++        std::fprintf(stderr, "S2S_UV_FALLBACK=%s\n", name);
++        break;
++      }
++    }
++  }
+ 
+   MeshBuilder* builder = new MeshBuilder(num_vertices);
+   data->user_data = builder;

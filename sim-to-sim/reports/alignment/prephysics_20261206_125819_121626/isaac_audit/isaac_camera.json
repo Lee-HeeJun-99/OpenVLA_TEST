@@ -1,0 +1,93 @@
+{
+  "cameras": {
+    "/World/a0509/link_6/tool0/left_Camera": {
+      "get_intrinsics_matrix": [
+        [
+          "504.76187",
+          "0.0",
+          "640.0"
+        ],
+        [
+          "0.0",
+          "504.7619",
+          "360.0"
+        ],
+        [
+          "0.0",
+          "0.0",
+          "1.0"
+        ]
+      ],
+      "get_clipping_range": [
+        0.05000000074505806,
+        100.0
+      ],
+      "get_resolution": [
+        1280,
+        720
+      ],
+      "get_frequency": 10.0,
+      "get_focal_length": 0.2119999885559082,
+      "get_horizontal_aperture": 0.5375999927520752,
+      "get_vertical_aperture": 0.30239999294281006,
+      "get_projection_type": "pinhole",
+      "get_projection_mode": "perspective",
+      "get_lens_distortion_model": "pinhole",
+      "get_shutter_properties": [
+        0.0,
+        0.0
+      ],
+      "render_product": "/Render/OmniverseKit/HydraTextures/Replicator_04"
+    },
+    "/World/a0509/link_6/tool0/right_Camera": {
+      "get_intrinsics_matrix": [
+        [
+          "504.76187",
+          "0.0",
+          "640.0"
+        ],
+        [
+          "0.0",
+          "504.7619",
+          "360.0"
+        ],
+        [
+          "0.0",
+          "0.0",
+          "1.0"
+        ]
+      ],
+      "get_clipping_range": [
+        0.05000000074505806,
+        100.0
+      ],
+      "get_resolution": [
+        1280,
+        720
+      ],
+      "get_frequency": 10.0,
+      "get_focal_length": 0.2119999885559082,
+      "get_horizontal_aperture": 0.5375999927520752,
+      "get_vertical_aperture": 0.30239999294281006,
+      "get_projection_type": "pinhole",
+      "get_projection_mode": "perspective",
+      "get_lens_distortion_model": "pinhole",
+      "get_shutter_properties": [
+        0.0,
+        0.0
+      ],
+      "render_product": "/Render/OmniverseKit/HydraTextures/Replicator_05"
+    }
+  },
+  "settings": {
+    "/rtx/post/tonemap/op": 6,
+    "/rtx/post/tonemap/filmIso": 100.0,
+    "/rtx/post/tonemap/cameraShutter": 50.0,
+    "/rtx/post/tonemap/fNumber": 5.0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/histogram/enabled": false,
+    "/rtx/rendermode": "RaytracedLighting",
+    "/app/hydraEngine/waitIdle": true,
+    "/app/updateOrder/checkForHydraRenderComplete": 1000
+  }
+}

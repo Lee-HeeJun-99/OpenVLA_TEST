@@ -1,0 +1,19 @@
+import os,json,hashlib,xml.etree.ElementTree as E
+from pathlib import Path
+import numpy as np
+import mujoco as mj
+out=Path(os.environ['OUT']); source=Path(os.environ['SOURCE']); audit=Path(os.environ['AUDIT']); x=json.loads((audit/'isaac_render_inputs.json').read_text()); y=json.loads((audit/'mujoco_render_inputs.json').read_text()); sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+assert sha(source)==y['xml_sha256'],'source XML changed since audit'
+p={v['path']:v for v in x['prims']}; val=lambda path,key:p[path]['attributes'][key]['value']; fmt=lambda a:' '.join(str(float(v)) for v in a)
+root=E.parse(source).getroot(); changes=[]
+for name,look,geom in [('oak','TableLightOak','Top'),('turf','ArtificialTurf','floor')]:
+ prefix='/World/Environment/Looks/'+look; a=val(prefix+'/Albedo','inputs:file'); tex=root.find(f"asset/texture[@name='{name}']"); assert sha(tex.get('file'))==a['sha256']; mat=root.find(f"asset/material[@name='{name}']"); mat.set('rgba',fmt(val(prefix+'/Albedo','inputs:scale'))); g=root.find(f".//geom[@name='{geom}']"); g.attrib.pop('rgba',None); changes.append({'material':name,'texture_sha256':a['sha256'],'scale':mat.get('rgba'),'note':'remove explicit geom override; UV and color space equivalence not established'})
+for name,path in [('BlueCube','/World/Environment/Objects/BlueCube'),('YellowCube','/World/Environment/Objects/YellowCube'),('Cube_7cm','/World/Cube_7cm')]:
+ g=root.find(f".//body[@name='{name}']/geom"); rgb=val(path,'primvars:displayColor')[0]; assert np.allclose([float(v) for v in g.get('rgba').split()][:3],rgb); g.set('rgba',fmt(rgb+[1]))
+key='/World/Environment/Lighting/KeyLight'; fill='/World/Environment/Lighting/FillLight'; light=root.find('worldbody/light'); k=np.array(val(key,'inputs:color')); f=np.array(val(fill,'inputs:color')); ki=val(key,'inputs:intensity')*2**val(key,'inputs:exposure'); fi=val(fill,'inputs:intensity')*2**val(fill,'inputs:exposure'); direction=-np.array(p[key]['world_matrix_row_vector'])[2,:3]; direction/=np.linalg.norm(direction); assert np.allclose(direction,[float(v) for v in light.get('dir').split()]); light.set('diffuse',fmt(k)); light.set('ambient',fmt(f*fi/ki)); light.set('dir',fmt(direction)); vis=root.find('visual'); h=vis.find('headlight'); h=E.SubElement(vis,'headlight') if h is None else h; h.set('active','0');
+# Classic renderer has no photometric equivalent; ratio is a declared proxy, not fitted.
+model=out/'source_aligned.xml'; E.ElementTree(root).write(model,encoding='utf-8'); m=mj.MjModel.from_xml_path(str(model)); old=mj.MjModel.from_xml_path(str(source));
+for attr in ['body_pos','body_quat','body_mass','body_inertia','jnt_axis','jnt_range','geom_pos','geom_quat','geom_size','geom_friction','actuator_gainprm','actuator_biasprm','cam_pos','cam_quat','cam_fovy']:
+ assert np.array_equal(getattr(m,attr),getattr(old,attr)),attr
+report=dict(source_sha256=sha(source),candidate_sha256=sha(model),texture=changes,light=dict(key_intensity=ki,fill_intensity=fi,key_color=k.tolist(),fill_color=f.tolist(),direction=direction.tolist(),ambient_proxy=(f*fi/ki).tolist(),headlight_active=int(m.vis.headlight.active)),compiled_material_rgba=m.mat_rgba.tolist(),compiled_geom_rgba={n:m.geom_rgba[mj.mj_name2id(m,mj.mjtObj.mjOBJ_GEOM,n)].tolist() for n in ['Top','floor']},limitations=['Classic OpenGL: no exact photometric intensity or dome mapping; normalized key and fill/key ambient ratio are declared proxies, not output fitted.','PBR roughness, metallic, specular, angular extent, tone mapping, UV and color space not equivalent; legacy specular/shininess and skybox retained as explicit residuals.','Robot material subset binding not fully verified; original RGB retained.'],physics_geometry_unchanged=True)
+(out/'mapping.json').write_text(json.dumps(report,indent=2));print(model)

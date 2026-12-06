@@ -1,0 +1,2 @@
+# Material alignment audit
+Run `bash sim_to_sim_material/run_material.sh` from the existing project. Upload material_*.tar.gz. Reuses source_tint.xml and Isaac source extraction. No physics or controller changes. Candidate re-applies only proven source roughness, metallic and texture scale. Specular 0/1 are diagnostic only. USD default metallic workflow and unresolved MDL defaults are reported; no guessed robot/cube material properties, no output RGB fitting. Candidate is not promoted automatically. Filament runtime untested here.

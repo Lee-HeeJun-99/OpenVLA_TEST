@@ -1,0 +1,72 @@
+{
+  "source": "/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/reports/alignment/robot_material_v2_20261204_174012_36857/candidate.xml",
+  "source_sha256": "d3be02c4e7b37a5635a246fa56d14c32e171d06119badd433682fb8448a886ab",
+  "candidate_sha256": "694bf6b425bf23b56d05820d85887a0108197851d813a75f7a6e536d18a7c0d8",
+  "friction_changes": [
+    {
+      "name": "Top",
+      "before": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "after": [
+        0.5,
+        0.005,
+        0.0001
+      ]
+    },
+    {
+      "name": "floor",
+      "before": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "after": [
+        0.5,
+        0.005,
+        0.0001
+      ]
+    }
+  ],
+  "unchanged_fields": [
+    "body_mass",
+    "body_inertia",
+    "body_ipos",
+    "body_iquat",
+    "body_pos",
+    "body_quat",
+    "geom_pos",
+    "geom_quat",
+    "geom_size",
+    "geom_contype",
+    "geom_conaffinity",
+    "geom_solref",
+    "geom_solimp",
+    "jnt_axis",
+    "jnt_range",
+    "actuator_gainprm",
+    "actuator_biasprm",
+    "actuator_ctrlrange",
+    "actuator_forcerange",
+    "actuator_trnid",
+    "dof_damping",
+    "cam_pos",
+    "cam_quat",
+    "cam_intrinsic",
+    "mat_rgba",
+    "mat_roughness",
+    "mat_metallic",
+    "light_pos",
+    "light_dir",
+    "light_intensity"
+  ],
+  "physics_steps": 0,
+  "notes": [
+    "Only sliding friction for Top and floor changed; torsion and rolling preserved.",
+    "No friction change to table legs.",
+    "Candidate retains original XML timestep; benchmark replays previously collected 600Hz states.",
+    "No approval of cross-engine renderer equivalence."
+  ]
+}

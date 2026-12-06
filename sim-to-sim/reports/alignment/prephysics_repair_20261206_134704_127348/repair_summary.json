@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "reference_ok": true,
+  "integrity_ok": true,
+  "phase_exit_codes": {
+    "reference_check": 0,
+    "optical_ablation": 0,
+    "sync_isaac": 0,
+    "sync_isaac_eval": 2,
+    "profile_patch": 0,
+    "optics_patch": 0,
+    "build_profile": 0,
+    "profile_replay": 0
+  },
+  "optical_diagnostic_complete": true,
+  "sync_diagnostic_complete": true,
+  "profile_diagnostic_complete": true,
+  "profile_all_deadlines_and_rgb_pass": true,
+  "isaac_marker_gate_pass": false,
+  "approved_for_physics_alignment": false,
+  "approved_for_production": false,
+  "physical_unit_equivalence": false,
+  "physics_or_controller_tuning_performed": false,
+  "notes": [
+    "Prior G03/G06/G07/G08/G09/G10/G11 remain open until evidence is reviewed.",
+    "Optical single-factor ablation uses archived stable states; it neither selects a production candidate nor validates new HDR.",
+    "Marker pass is indirect frame-state evidence, not an exact GPU exposure timestamp.",
+    "Instrumented state replay does not repeat live physics and cannot certify G10 integration. Absence of a stall does not prove root cause fixed.",
+    "Telemetry is optional and sampling may perturb timing. No GPU event attribution without supporting evidence."
+  ],
+  "all_diagnostics_complete": true
+}

@@ -1,0 +1,2 @@
+# Render closeout diagnostic
+Run bash sim_to_sim_render_closeout/run.sh from sim-to-sim. Reuses existing renderer and original benchmark. Five warmups before each of three 100-frame 10Hz runs; PNG saving after loop. Captures actual source files and extended same-state history. No source patch, no UV fabrication, no simulation steps. Deadline measures dispatch to RGB availability relative to scheduled time, excludes VLA and physics. A pass is not full environment approval.

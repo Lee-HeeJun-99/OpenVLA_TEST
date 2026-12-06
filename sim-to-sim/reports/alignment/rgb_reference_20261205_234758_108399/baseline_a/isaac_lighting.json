@@ -1,0 +1,996 @@
+{
+  "lights": [
+    {
+      "path": "/World/Environment/Lighting/FillLight",
+      "type": "DomeLight",
+      "schemas": [
+        "LightAPI",
+        "CollectionAPI:lightLink",
+        "CollectionAPI:shadowLink"
+      ],
+      "attrs": {
+        "collection:lightLink": {
+          "value": null,
+          "authored": false
+        },
+        "collection:lightLink:expansionRule": {
+          "value": "expandPrims",
+          "authored": false
+        },
+        "collection:lightLink:includeRoot": {
+          "value": true,
+          "authored": false
+        },
+        "collection:lightLink:membershipExpression": {
+          "value": null,
+          "authored": false
+        },
+        "collection:shadowLink": {
+          "value": null,
+          "authored": false
+        },
+        "collection:shadowLink:expansionRule": {
+          "value": "expandPrims",
+          "authored": false
+        },
+        "collection:shadowLink:includeRoot": {
+          "value": true,
+          "authored": false
+        },
+        "collection:shadowLink:membershipExpression": {
+          "value": null,
+          "authored": false
+        },
+        "guideRadius": {
+          "value": 100000.0,
+          "authored": false
+        },
+        "inputs:color": {
+          "value": [
+            0.8199999928474426,
+            0.8799999952316284,
+            1.0
+          ],
+          "authored": true
+        },
+        "inputs:colorTemperature": {
+          "value": 6500.0,
+          "authored": false
+        },
+        "inputs:diffuse": {
+          "value": 1.0,
+          "authored": false
+        },
+        "inputs:enableColorTemperature": {
+          "value": false,
+          "authored": false
+        },
+        "inputs:exposure": {
+          "value": 0.0,
+          "authored": true
+        },
+        "inputs:intensity": {
+          "value": 555.0,
+          "authored": true
+        },
+        "inputs:normalize": {
+          "value": false,
+          "authored": false
+        },
+        "inputs:specular": {
+          "value": 1.0,
+          "authored": false
+        },
+        "inputs:texture:file": {
+          "value": null,
+          "authored": false
+        },
+        "inputs:texture:format": {
+          "value": "automatic",
+          "authored": false
+        },
+        "light:materialSyncMode": {
+          "value": "noMaterialResponse",
+          "authored": false
+        },
+        "light:shaderId": {
+          "value": "DomeLight",
+          "authored": false
+        },
+        "purpose": {
+          "value": "default",
+          "authored": false
+        },
+        "visibility": {
+          "value": "inherited",
+          "authored": false
+        },
+        "xformOpOrder": {
+          "value": null,
+          "authored": false
+        }
+      }
+    },
+    {
+      "path": "/World/Environment/Lighting/KeyLight",
+      "type": "DistantLight",
+      "schemas": [
+        "LightAPI",
+        "CollectionAPI:lightLink",
+        "CollectionAPI:shadowLink"
+      ],
+      "attrs": {
+        "collection:lightLink": {
+          "value": null,
+          "authored": false
+        },
+        "collection:lightLink:expansionRule": {
+          "value": "expandPrims",
+          "authored": false
+        },
+        "collection:lightLink:includeRoot": {
+          "value": true,
+          "authored": false
+        },
+        "collection:lightLink:membershipExpression": {
+          "value": null,
+          "authored": false
+        },
+        "collection:shadowLink": {
+          "value": null,
+          "authored": false
+        },
+        "collection:shadowLink:expansionRule": {
+          "value": "expandPrims",
+          "authored": false
+        },
+        "collection:shadowLink:includeRoot": {
+          "value": true,
+          "authored": false
+        },
+        "collection:shadowLink:membershipExpression": {
+          "value": null,
+          "authored": false
+        },
+        "inputs:angle": {
+          "value": 2.0,
+          "authored": true
+        },
+        "inputs:color": {
+          "value": [
+            1.0,
+            0.9399999976158142,
+            0.8399999737739563
+          ],
+          "authored": true
+        },
+        "inputs:colorTemperature": {
+          "value": 6500.0,
+          "authored": false
+        },
+        "inputs:diffuse": {
+          "value": 1.0,
+          "authored": false
+        },
+        "inputs:enableColorTemperature": {
+          "value": false,
+          "authored": false
+        },
+        "inputs:exposure": {
+          "value": 0.0,
+          "authored": true
+        },
+        "inputs:intensity": {
+          "value": 1985.0,
+          "authored": true
+        },
+        "inputs:normalize": {
+          "value": false,
+          "authored": false
+        },
+        "inputs:specular": {
+          "value": 1.0,
+          "authored": false
+        },
+        "light:materialSyncMode": {
+          "value": "noMaterialResponse",
+          "authored": false
+        },
+        "light:shaderId": {
+          "value": "DistantLight",
+          "authored": false
+        },
+        "purpose": {
+          "value": "default",
+          "authored": false
+        },
+        "visibility": {
+          "value": "inherited",
+          "authored": false
+        },
+        "xformOp:rotateXYZ": {
+          "value": [
+            35.0,
+            -25.0,
+            -35.0
+          ],
+          "authored": true
+        },
+        "xformOpOrder": {
+          "value": [
+            "xformOp:rotateXYZ"
+          ],
+          "authored": true
+        }
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "path": "/World/a0509/link_6/tool0/left_Camera",
+      "type": "Camera",
+      "schemas": [],
+      "attrs": {
+        "clippingPlanes": {
+          "value": [],
+          "authored": false
+        },
+        "clippingRange": {
+          "value": [
+            0.05000000074505806,
+            100.0
+          ],
+          "authored": true
+        },
+        "exposure": {
+          "value": 0.0,
+          "authored": false
+        },
+        "focalLength": {
+          "value": 2.119999885559082,
+          "authored": true
+        },
+        "focusDistance": {
+          "value": 1.0,
+          "authored": true
+        },
+        "fStop": {
+          "value": 0.0,
+          "authored": true
+        },
+        "horizontalAperture": {
+          "value": 5.375999927520752,
+          "authored": true
+        },
+        "horizontalApertureOffset": {
+          "value": 0.0,
+          "authored": true
+        },
+        "omni:kit:cameraLock": {
+          "value": true,
+          "authored": true
+        },
+        "projection": {
+          "value": "perspective",
+          "authored": true
+        },
+        "purpose": {
+          "value": "default",
+          "authored": false
+        },
+        "shutter:close": {
+          "value": 0.0,
+          "authored": false
+        },
+        "shutter:open": {
+          "value": 0.0,
+          "authored": false
+        },
+        "stereoRole": {
+          "value": "left",
+          "authored": true
+        },
+        "verticalAperture": {
+          "value": 3.0239999294281006,
+          "authored": true
+        },
+        "verticalApertureOffset": {
+          "value": 0.0,
+          "authored": true
+        },
+        "visibility": {
+          "value": "inherited",
+          "authored": true
+        },
+        "xformOp:orient": {
+          "value": "(0.21643945574760437, 0.976296067237854, 1.2060177301265185e-9, 7.580750249758239e-9)",
+          "authored": true
+        },
+        "xformOp:rotateXYZ": {
+          "value": [
+            155.0000187483,
+            0.0,
+            0.0
+          ],
+          "authored": true
+        },
+        "xformOp:scale": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "authored": true
+        },
+        "xformOp:translate": {
+          "value": [
+            -0.06022278964519501,
+            -0.10842505097389221,
+            0.06483781337738037
+          ],
+          "authored": true
+        },
+        "xformOpOrder": {
+          "value": [
+            "xformOp:translate",
+            "xformOp:orient",
+            "xformOp:scale"
+          ],
+          "authored": true
+        },
+        "zed2i:cadLensCenterMm": {
+          "value": [
+            51.02779,
+            -51.75593,
+            -2.617175
+          ],
+          "authored": true
+        },
+        "zed2i:eye": {
+          "value": "left",
+          "authored": true
+        },
+        "zed2i:lens": {
+          "value": "2.1mm",
+          "authored": true
+        },
+        "zed2i:model": {
+          "value": "ZED 2i",
+          "authored": true
+        },
+        "zed2i:mountReference": {
+          "value": "gripper_body_with_camera.dae/ZED2i_002",
+          "authored": true
+        },
+        "zed2i:nominalBaselineM": {
+          "value": 0.12,
+          "authored": true
+        }
+      }
+    },
+    {
+      "path": "/World/a0509/link_6/tool0/right_Camera",
+      "type": "Camera",
+      "schemas": [],
+      "attrs": {
+        "clippingPlanes": {
+          "value": [],
+          "authored": false
+        },
+        "clippingRange": {
+          "value": [
+            0.05000000074505806,
+            100.0
+          ],
+          "authored": true
+        },
+        "exposure": {
+          "value": 0.0,
+          "authored": false
+        },
+        "focalLength": {
+          "value": 2.119999885559082,
+          "authored": true
+        },
+        "focusDistance": {
+          "value": 1.0,
+          "authored": true
+        },
+        "fStop": {
+          "value": 0.0,
+          "authored": true
+        },
+        "horizontalAperture": {
+          "value": 5.375999927520752,
+          "authored": true
+        },
+        "horizontalApertureOffset": {
+          "value": 0.0,
+          "authored": true
+        },
+        "projection": {
+          "value": "perspective",
+          "authored": true
+        },
+        "purpose": {
+          "value": "default",
+          "authored": false
+        },
+        "shutter:close": {
+          "value": 0.0,
+          "authored": false
+        },
+        "shutter:open": {
+          "value": 0.0,
+          "authored": false
+        },
+        "stereoRole": {
+          "value": "right",
+          "authored": true
+        },
+        "verticalAperture": {
+          "value": 3.0239999294281006,
+          "authored": true
+        },
+        "verticalApertureOffset": {
+          "value": 0.0,
+          "authored": true
+        },
+        "visibility": {
+          "value": "inherited",
+          "authored": true
+        },
+        "xformOp:orient": {
+          "value": "(0.21643945574760437, 0.976296067237854, 1.2060177301265185e-9, 7.580750249758239e-9)",
+          "authored": true
+        },
+        "xformOp:rotateXYZ": {
+          "value": [
+            155.0000187483,
+            0.0,
+            0.0
+          ],
+          "authored": true
+        },
+        "xformOp:scale": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "authored": true
+        },
+        "xformOp:translate": {
+          "value": [
+            0.05977720767259598,
+            -0.10842502117156982,
+            0.06483781337738037
+          ],
+          "authored": true
+        },
+        "xformOpOrder": {
+          "value": [
+            "xformOp:translate",
+            "xformOp:orient",
+            "xformOp:scale"
+          ],
+          "authored": true
+        },
+        "zed2i:cadLensCenterMm": {
+          "value": [
+            -68.97221,
+            -51.75593,
+            -2.617175
+          ],
+          "authored": true
+        },
+        "zed2i:eye": {
+          "value": "right",
+          "authored": true
+        },
+        "zed2i:lens": {
+          "value": "2.1mm",
+          "authored": true
+        },
+        "zed2i:model": {
+          "value": "ZED 2i",
+          "authored": true
+        },
+        "zed2i:mountReference": {
+          "value": "gripper_body_with_camera.dae/ZED2i_002",
+          "authored": true
+        },
+        "zed2i:nominalBaselineM": {
+          "value": 0.12,
+          "authored": true
+        }
+      }
+    },
+    {
+      "path": "/OmniverseKit_Persp",
+      "type": "Camera",
+      "schemas": [],
+      "attrs": {
+        "clippingPlanes": {
+          "value": [],
+          "authored": false
+        },
+        "clippingRange": {
+          "value": [
+            0.009999999776482582,
+            10000000.0
+          ],
+          "authored": true
+        },
+        "exposure": {
+          "value": 0.0,
+          "authored": false
+        },
+        "focalLength": {
+          "value": 18.14756202697754,
+          "authored": true
+        },
+        "focusDistance": {
+          "value": 400.0,
+          "authored": true
+        },
+        "fStop": {
+          "value": 0.0,
+          "authored": false
+        },
+        "horizontalAperture": {
+          "value": 20.954999923706055,
+          "authored": false
+        },
+        "horizontalApertureOffset": {
+          "value": 0.0,
+          "authored": false
+        },
+        "omni:kit:centerOfInterest": {
+          "value": [
+            -3.9021214399273594e-16,
+            3.3306690738754696e-16,
+            -4.499999999999999
+          ],
+          "authored": true
+        },
+        "projection": {
+          "value": "perspective",
+          "authored": false
+        },
+        "purpose": {
+          "value": "default",
+          "authored": false
+        },
+        "shutter:close": {
+          "value": 0.0,
+          "authored": false
+        },
+        "shutter:open": {
+          "value": 0.0,
+          "authored": false
+        },
+        "stereoRole": {
+          "value": "mono",
+          "authored": false
+        },
+        "verticalAperture": {
+          "value": 15.290800094604492,
+          "authored": false
+        },
+        "verticalApertureOffset": {
+          "value": 0.0,
+          "authored": false
+        },
+        "visibility": {
+          "value": "inherited",
+          "authored": false
+        },
+        "xformOp:rotateXYZ": {
+          "value": [
+            70.52877807617188,
+            -3.49861029632758e-14,
+            135.0
+          ],
+          "authored": true
+        },
+        "xformOp:scale": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "authored": true
+        },
+        "xformOp:translate": {
+          "value": [
+            3.0000000000000004,
+            3.0000000000000004,
+            2.5
+          ],
+          "authored": true
+        },
+        "xformOpOrder": {
+          "value": [
+            "xformOp:translate",
+            "xformOp:rotateXYZ",
+            "xformOp:scale"
+          ],
+          "authored": true
+        }
+      }
+    },
+    {
+      "path": "/OmniverseKit_Front",
+      "type": "Camera",
+      "schemas": [],
+      "attrs": {
+        "clippingPlanes": {
+          "value": [],
+          "authored": false
+        },
+        "clippingRange": {
+          "value": [
+            1.0,
+            10000000.0
+          ],
+          "authored": true
+        },
+        "exposure": {
+          "value": 0.0,
+          "authored": false
+        },
+        "focalLength": {
+          "value": 50.0,
+          "authored": false
+        },
+        "focusDistance": {
+          "value": 0.0,
+          "authored": false
+        },
+        "fStop": {
+          "value": 0.0,
+          "authored": false
+        },
+        "horizontalAperture": {
+          "value": 50.0,
+          "authored": true
+        },
+        "horizontalApertureOffset": {
+          "value": 0.0,
+          "authored": false
+        },
+        "omni:kit:centerOfInterest": {
+          "value": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "authored": true
+        },
+        "projection": {
+          "value": "orthographic",
+          "authored": true
+        },
+        "purpose": {
+          "value": "default",
+          "authored": false
+        },
+        "shutter:close": {
+          "value": 0.0,
+          "authored": false
+        },
+        "shutter:open": {
+          "value": 0.0,
+          "authored": false
+        },
+        "stereoRole": {
+          "value": "mono",
+          "authored": false
+        },
+        "verticalAperture": {
+          "value": 50.0,
+          "authored": true
+        },
+        "verticalApertureOffset": {
+          "value": 0.0,
+          "authored": false
+        },
+        "visibility": {
+          "value": "inherited",
+          "authored": false
+        },
+        "xformOp:rotateXYZ": {
+          "value": [
+            90.0,
+            -1.2722218874358041e-14,
+            90.0
+          ],
+          "authored": true
+        },
+        "xformOp:scale": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "authored": true
+        },
+        "xformOp:translate": {
+          "value": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "authored": true
+        },
+        "xformOpOrder": {
+          "value": [
+            "xformOp:translate",
+            "xformOp:rotateXYZ",
+            "xformOp:scale"
+          ],
+          "authored": true
+        }
+      }
+    },
+    {
+      "path": "/OmniverseKit_Top",
+      "type": "Camera",
+      "schemas": [],
+      "attrs": {
+        "clippingPlanes": {
+          "value": [],
+          "authored": false
+        },
+        "clippingRange": {
+          "value": [
+            1.0,
+            10000000.0
+          ],
+          "authored": true
+        },
+        "exposure": {
+          "value": 0.0,
+          "authored": false
+        },
+        "focalLength": {
+          "value": 50.0,
+          "authored": false
+        },
+        "focusDistance": {
+          "value": 0.0,
+          "authored": false
+        },
+        "fStop": {
+          "value": 0.0,
+          "authored": false
+        },
+        "horizontalAperture": {
+          "value": 50.0,
+          "authored": true
+        },
+        "horizontalApertureOffset": {
+          "value": 0.0,
+          "authored": false
+        },
+        "omni:kit:centerOfInterest": {
+          "value": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "authored": true
+        },
+        "projection": {
+          "value": "orthographic",
+          "authored": true
+        },
+        "purpose": {
+          "value": "default",
+          "authored": false
+        },
+        "shutter:close": {
+          "value": 0.0,
+          "authored": false
+        },
+        "shutter:open": {
+          "value": 0.0,
+          "authored": false
+        },
+        "stereoRole": {
+          "value": "mono",
+          "authored": false
+        },
+        "verticalAperture": {
+          "value": 50.0,
+          "authored": true
+        },
+        "verticalApertureOffset": {
+          "value": 0.0,
+          "authored": false
+        },
+        "visibility": {
+          "value": "inherited",
+          "authored": false
+        },
+        "xformOp:rotateXYZ": {
+          "value": [
+            -1.2722218874358041e-14,
+            -7.0167091267055864e-15,
+            -90.0
+          ],
+          "authored": true
+        },
+        "xformOp:scale": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "authored": true
+        },
+        "xformOp:translate": {
+          "value": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "authored": true
+        },
+        "xformOpOrder": {
+          "value": [
+            "xformOp:translate",
+            "xformOp:rotateXYZ",
+            "xformOp:scale"
+          ],
+          "authored": true
+        }
+      }
+    },
+    {
+      "path": "/OmniverseKit_Right",
+      "type": "Camera",
+      "schemas": [],
+      "attrs": {
+        "clippingPlanes": {
+          "value": [],
+          "authored": false
+        },
+        "clippingRange": {
+          "value": [
+            1.0,
+            10000000.0
+          ],
+          "authored": true
+        },
+        "exposure": {
+          "value": 0.0,
+          "authored": false
+        },
+        "focalLength": {
+          "value": 50.0,
+          "authored": false
+        },
+        "focusDistance": {
+          "value": 0.0,
+          "authored": false
+        },
+        "fStop": {
+          "value": 0.0,
+          "authored": false
+        },
+        "horizontalAperture": {
+          "value": 50.0,
+          "authored": true
+        },
+        "horizontalApertureOffset": {
+          "value": 0.0,
+          "authored": false
+        },
+        "omni:kit:centerOfInterest": {
+          "value": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "authored": true
+        },
+        "projection": {
+          "value": "orthographic",
+          "authored": true
+        },
+        "purpose": {
+          "value": "default",
+          "authored": false
+        },
+        "shutter:close": {
+          "value": 0.0,
+          "authored": false
+        },
+        "shutter:open": {
+          "value": 0.0,
+          "authored": false
+        },
+        "stereoRole": {
+          "value": "mono",
+          "authored": false
+        },
+        "verticalAperture": {
+          "value": 50.0,
+          "authored": true
+        },
+        "verticalApertureOffset": {
+          "value": 0.0,
+          "authored": false
+        },
+        "visibility": {
+          "value": "inherited",
+          "authored": false
+        },
+        "xformOp:rotateXYZ": {
+          "value": [
+            90.0,
+            -1.4124500318633039e-30,
+            1.2722218874358041e-14
+          ],
+          "authored": true
+        },
+        "xformOp:scale": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "authored": true
+        },
+        "xformOp:translate": {
+          "value": [
+            0.0,
+            -5.0,
+            0.0
+          ],
+          "authored": true
+        },
+        "xformOpOrder": {
+          "value": [
+            "xformOp:translate",
+            "xformOp:rotateXYZ",
+            "xformOp:scale"
+          ],
+          "authored": true
+        }
+      }
+    }
+  ],
+  "settings": {
+    "/rtx/lighting/defaultUsdLuxVersion": null,
+    "/rtx/post/tonemap/op": 6,
+    "/rtx/post/tonemap/exposure": null,
+    "/rtx/post/tonemap/filmIso": 100.0,
+    "/rtx/post/tonemap/cameraShutter": 50.0,
+    "/rtx/post/tonemap/fNumber": 5.0,
+    "/rtx/post/histogram/enabled": false,
+    "/rtx/post/autoExposure/enabled": null,
+    "/rtx/rendermode": "RaytracedLighting",
+    "/rtx/post/tonemap": [
+      "wrapValue",
+      "op",
+      "exposureKey",
+      "luminanceLod",
+      "maxWhiteLuminance",
+      "whiteScale",
+      "cm2Factor",
+      "whitepoint",
+      "filmIso",
+      "fNumber",
+      "irayReinhard",
+      "enableSrgbToGamma",
+      "colorMode",
+      "dither",
+      "exposureTime",
+      "cameraShutter",
+      "ocio"
+    ]
+  }
+}

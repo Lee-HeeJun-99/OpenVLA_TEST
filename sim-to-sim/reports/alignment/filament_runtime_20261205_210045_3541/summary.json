@@ -1,0 +1,18 @@
+{
+  "frames": 100,
+  "startup_s": 2.8018651439924724,
+  "mean_ms": 14.488714000326581,
+  "p95_ms": 14.287419952597702,
+  "steady_p95_ms": 14.282476798689459,
+  "render_mean_ms": 11.982554480000001,
+  "exact_rgb_count": 1,
+  "max_rgb_mae": 0.0018557439179375454,
+  "unique_rgb": 100,
+  "throughput_fps": 69.01923800673129,
+  "notes": [
+    "One worker, sequential snapshot requests, no physics steps.",
+    "Wall includes text IPC, forward kinematics, GPU rendering, readback and raw file transfer, not PNG encoding or VLA.",
+    "Prior offline snapshots reused; tests rendering consistency, not new dynamic response.",
+    "10Hz target requires p95 <=100ms; actual end-to-end rollout not tested."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "filament": {
+    "repeat_mae": 0.0,
+    "cases": {
+      "baseline": {
+        "status": "RENDERED",
+        "sha256": "181b3cc1c00f0f76b1bc90ccfe3efef3dcade688f7abff06f23de6f44e4c3ac1",
+        "std": 8.571045987789553
+      },
+      "repeat": {
+        "status": "RENDERED",
+        "sha256": "181b3cc1c00f0f76b1bc90ccfe3efef3dcade688f7abff06f23de6f44e4c3ac1",
+        "std": 8.571045987789553,
+        "mae": 0.0,
+        "changed_pixel_fraction": 0.0,
+        "above_repeat_noise": false
+      },
+      "intensity": {
+        "status": "RENDERED",
+        "sha256": "416fb155e3a897ace4f3eedd29e2eeb573a862308b4286ff209a3a0b4df8b14c",
+        "std": 5.460863327856407,
+        "mae": 0.005185975229212053,
+        "changed_pixel_fraction": 0.33220703125,
+        "above_repeat_noise": true
+      },
+      "roughness": {
+        "status": "RENDERED",
+        "sha256": "1d413c0ab7aca9a38060712a6b96c9860b556d4355c43594bc090899c262daf9",
+        "std": 8.597411508706807,
+        "mae": 0.0003394650394880174,
+        "changed_pixel_fraction": 0.10985894097222222,
+        "above_repeat_noise": true
+      },
+      "metallic": {
+        "status": "RENDERED",
+        "sha256": "a73009ee4941c157b3ce731ed1a0fc6bce4d6798ac70704bcbdc750e0d29889f",
+        "std": 7.757280337967277,
+        "mae": 0.0026368790282316644,
+        "changed_pixel_fraction": 0.28094618055555554,
+        "above_repeat_noise": true
+      }
+    },
+    "pbr_response_pass": true
+  },
+  "classic": {
+    "cases": {
+      "baseline": {
+        "status": "BLOCKED_OR_INVALID",
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "repeat": {
+        "status": "BLOCKED_OR_INVALID",
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "intensity": {
+        "status": "BLOCKED_OR_INVALID",
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "roughness": {
+        "status": "BLOCKED_OR_INVALID",
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "metallic": {
+        "status": "BLOCKED_OR_INVALID",
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    "pbr_response_pass": null
+  }
+}

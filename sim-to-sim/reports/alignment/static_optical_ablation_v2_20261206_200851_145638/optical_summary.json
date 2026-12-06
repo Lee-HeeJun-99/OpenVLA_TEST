@@ -1,0 +1,83 @@
+{
+  "variants": {
+    "both_on": {
+      "n": 18,
+      "rgb_mae_mean": 0.08970324322581291,
+      "rgb_pass_count": 13,
+      "by_camera": {
+        "left_Camera": {
+          "n": 9,
+          "mae_mean": 0.09905340025822322,
+          "pass_count": 4,
+          "depth_filtered_mae_mean": 0.09874510102801853
+        },
+        "right_Camera": {
+          "n": 9,
+          "mae_mean": 0.0803530861934026,
+          "pass_count": 9,
+          "depth_filtered_mae_mean": 0.08012930221027798
+        }
+      }
+    },
+    "both_off": {
+      "n": 18,
+      "rgb_mae_mean": 0.5528512895107269,
+      "rgb_pass_count": 0,
+      "by_camera": {
+        "left_Camera": {
+          "n": 9,
+          "mae_mean": 0.5755307277043661,
+          "pass_count": 0,
+          "depth_filtered_mae_mean": 0.5763629873593649
+        },
+        "right_Camera": {
+          "n": 9,
+          "mae_mean": 0.5301718513170878,
+          "pass_count": 0,
+          "depth_filtered_mae_mean": 0.53075686428282
+        }
+      }
+    },
+    "exposure_only": {
+      "n": 18,
+      "rgb_mae_mean": 0.08970324322581291,
+      "rgb_pass_count": 13,
+      "by_camera": {
+        "left_Camera": {
+          "n": 9,
+          "mae_mean": 0.09905340025822322,
+          "pass_count": 4,
+          "depth_filtered_mae_mean": 0.09874510102801853
+        },
+        "right_Camera": {
+          "n": 9,
+          "mae_mean": 0.0803530861934026,
+          "pass_count": 9,
+          "depth_filtered_mae_mean": 0.08012930221027798
+        }
+      }
+    },
+    "cg_only": {
+      "n": 18,
+      "rgb_mae_mean": 0.5528512895107269,
+      "rgb_pass_count": 0,
+      "by_camera": {
+        "left_Camera": {
+          "n": 9,
+          "mae_mean": 0.5755307277043661,
+          "pass_count": 0,
+          "depth_filtered_mae_mean": 0.5763629873593649
+        },
+        "right_Camera": {
+          "n": 9,
+          "mae_mean": 0.5301718513170878,
+          "pass_count": 0,
+          "depth_filtered_mae_mean": 0.53075686428282
+        }
+      }
+    }
+  },
+  "approved_for_physics_alignment": false,
+  "hdr_status": "BLOCKED: no verified float-output executable",
+  "scope": "RGB versus archived Isaac fixed frames; depth-filtered grid not semantic mask; no offset or variant selected"
+}

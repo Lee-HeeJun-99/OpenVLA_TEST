@@ -1,0 +1,26 @@
+{
+  "model": "/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/reports/alignment/source_aligned_20261204_143831_23576/source_aligned.xml",
+  "model_sha256": "cb0fe50d9191187987b722f7745d501858273fd48372d9f8bae3cb9fc79b0cf0",
+  "references": {
+    "free": {
+      "path": "gripper_rate_20261204_113316_11412/isaac_response.json",
+      "sha256": "65af8858821c294396a25be21898dd16afeea2bd9e57be6efe952dc2fd6fbb75"
+    },
+    "red": {
+      "path": "base_audit_20261204_124845_14153/isaac_grasp.json",
+      "sha256": "e63b182b7db5fa5f9976932c2960b239f68218b7f2b4c04a17ad4e0211ad13ea"
+    },
+    "yellow": {
+      "path": "rgb_validation_20261204_135034_18478/yellow/reference/isaac_grasp.json",
+      "sha256": "aeb65470d4061b79b893c5524378c864f01ecfb0e0ededba6be06da6b44d230f"
+    },
+    "blue": {
+      "path": "rgb_next_20261204_140319_20480/blue_lift/reference/isaac_grasp.json",
+      "sha256": "a2a50315565ed732cec21877b467a402aa36fe654686204a679dedebe0a1b4b5"
+    }
+  },
+  "mujoco_version": "3.15.0",
+  "physics_hz": 600,
+  "command_hz": 60,
+  "note": "No VLA; no qpos forcing after initialization; no RGB changes. Fixed base first recorded pose, object initial velocities zero, friction .5 on fingers/cubes only; EE metric isolates joint tracking using same fixed base. No actuator force limits added. Candidate gain range heuristic."
+}

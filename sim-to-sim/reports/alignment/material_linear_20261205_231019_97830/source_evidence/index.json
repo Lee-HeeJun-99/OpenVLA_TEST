@@ -1,0 +1,2358 @@
+[
+  {
+    "file": "mujoco/mjrfilament.cc",
+    "sha256": "cd9af634335be4402a0a16087feae9df7511002c0eb3fec8bb965f51e7718fbe",
+    "matches": [
+      [
+        100,
+        "  material->emissive = -1.0f;"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/core/texture.cc",
+    "sha256": "0c03dde17cdf8831cf6573dfae6c436918ff12032ede68c0a6e1289d431dc2bf",
+    "matches": [
+      [
+        90,
+        "  if (config.color_space == mjCOLORSPACE_SRGB) {"
+      ],
+      [
+        93,
+        "        return filament::Texture::InternalFormat::SRGB8;"
+      ],
+      [
+        95,
+        "        return filament::Texture::InternalFormat::SRGB8_A8;"
+      ],
+      [
+        152,
+        "  } else if (config_.color_space != mjCOLORSPACE_SRGB) {"
+      ],
+      [
+        181,
+        "    const bool is_srgb = false;"
+      ],
+      [
+        182,
+        "    texture_ = ktxreader::Ktx1Reader::createTexture(engine_, bundle, is_srgb);"
+      ],
+      [
+        237,
+        "  if (config_.color_space != mjCOLORSPACE_SRGB) {"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/core/material_manager.cc",
+    "sha256": "96daaedd71bc72a04268f9cc8e6a40ff0e486b2ded9cc509a3b5aa8fd442b7a8",
+    "matches": [
+      [
+        119,
+        "  Combine(key, material.emissive_texture);"
+      ],
+      [
+        272,
+        "    instance->setParameter(\"BaseColorFactor\", filament::RgbaType::sRGB,"
+      ],
+      [
+        285,
+        "  if (fmaterial->hasParameter(\"EmissiveFactor\")) {"
+      ],
+      [
+        286,
+        "    const float emissive ="
+      ],
+      [
+        287,
+        "        material.emissive > 0"
+      ],
+      [
+        288,
+        "            ? material.emissive"
+      ],
+      [
+        289,
+        "            : (material.emissive_texture != nullptr ? 1.0f : 0.0f);"
+      ],
+      [
+        290,
+        "    instance->setParameter(\"EmissiveFactor\", emissive);"
+      ],
+      [
+        357,
+        "  TrySetTexture(\"Emissive\", material.emissive_texture, mjTEXROLE_EMISSIVE);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/core/renderable.cc",
+    "sha256": "efb943f8e1554a005aefc0e9089a8493d5d9f8c6324c3e54f7605631cbfbe6a5",
+    "matches": [
+      [
+        274,
+        "        material.color[3] *= 0.3;"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/core/object_manager.cc",
+    "sha256": "c4ddf8832741511ab808229ff94f60da1e6af1e023a8cc6cc2559c6cfc503e2e",
+    "matches": [
+      [
+        131,
+        "  fallback_textures_[mjTEXROLE_EMISSIVE] = fallback_white_;"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/core/imgui_editor.cc",
+    "sha256": "df51c19f3a70270bb2090b093f6f878e3a4663e5011c46f3e5a6fb2b0f1a5c6d",
+    "matches": [
+      [
+        427,
+        "  changed |= Ui(\"Exposure\", &opts.exposure, {.step = 0.01f, .fstep = 0.1f});"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/core/color_grading_options.h",
+    "sha256": "ebea755d7df28ec8c6b4d44ae16cf2316db709ee15a66769d4f1e43514cb4b05",
+    "matches": [
+      [
+        57,
+        "  float exposure = 0.0f;"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/core/scene_view.cc",
+    "sha256": "1fe867f7371b44e56bd46dc76f267e32d97978b777803f8621fa53164fea4b7a",
+    "matches": [
+      [
+        68,
+        "      .exposure(opts.exposure)"
+      ],
+      [
+        412,
+        "  cg.exposure = ReadElement(model, \"filament.cg.exposure\", cg.exposure);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/core/color_grading_options.cc",
+    "sha256": "03ab48dea69fa3c9be39e91c439845fa1a5f2b2c1400023b100f648259999058",
+    "matches": [
+      [
+        40,
+        "      ptr = new filament::LinearToneMapper();"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/support/model_renderables.cc",
+    "sha256": "dadaac1a23a36e56f396712fee09c15e4facdf22eec9d6c11523cb7e6ef5bf28",
+    "matches": [
+      [
+        788,
+        "    material.emissive_texture = get_texture(mjTEXROLE_EMISSIVE);"
+      ],
+      [
+        794,
+        "    material.emissive = model->mat_emission[matid];"
+      ],
+      [
+        807,
+        "    material.emissive = 0;"
+      ],
+      [
+        915,
+        "  material.emissive *= model_objects_->GetEmissiveMultiplier();"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/support/model_objects.cc",
+    "sha256": "c900cab59a1e7e5c1f669dee308051a5b2c3667d9ae803aa6083f1c30a82ffc2",
+    "matches": [
+      [
+        435,
+        "  emissive_multiplier_ = ReadElement("
+      ],
+      [
+        436,
+        "      model_, \"filament.phong.emissive_multiplier\", emissive_multiplier_);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/support/model_objects.h",
+    "sha256": "b30c6e06328ace2ce70d3a663e21c9ac43d8985c5dc0149355e3433af972f718",
+    "matches": [
+      [
+        68,
+        "  float GetEmissiveMultiplier() const { return emissive_multiplier_; }"
+      ],
+      [
+        82,
+        "  float emissive_multiplier_ = 0.3f;"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/phong_cube.mat",
+    "sha256": "66f0a24d25b2ce8db5f59f04c8a7cd9f2d82df18c541a9746af13f0a1b4f2da8",
+    "matches": [
+      [
+        23,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        47,
+        "    material.emissive      = vec4("
+      ],
+      [
+        48,
+        "        materialParams.BaseColorFactor.rgb * materialParams.EmissiveFactor, 0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/phong_cube_fade.mat",
+    "sha256": "45c650cd1541268f1e642e8ecc391201b03d137cc97bb3e71bf08f9f4106dafe",
+    "matches": [
+      [
+        24,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        48,
+        "    material.emissive      = vec4("
+      ],
+      [
+        49,
+        "        materialParams.BaseColorFactor.rgb * materialParams.EmissiveFactor, 0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/decor_fade.mat",
+    "sha256": "3846b6a9db94daef04e15c4fa4bcf78196514609f393b5445ad7d571aec9ff77",
+    "matches": [
+      [
+        30,
+        "    material.emissive      = vec4(0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/decor.mat",
+    "sha256": "fa91d03b59bb212c80d8b4e91c9b04b15896540ad933fcfa56ee45782dcc0527",
+    "matches": [
+      [
+        29,
+        "    material.emissive      = vec4(0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/phong_2d_uv_reflect.mat",
+    "sha256": "3f70c8b464e7ce6b31044c20f77c4b1093786c5c092c54b5251d7e528410282d",
+    "matches": [
+      [
+        24,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        47,
+        "    material.emissive      = vec4("
+      ],
+      [
+        48,
+        "        materialParams.BaseColorFactor.rgb * materialParams.EmissiveFactor, 0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/phong_color.mat",
+    "sha256": "aa67e1c753e938c190ea95de95342595f20ad02d65243d940a02571eab86c869",
+    "matches": [
+      [
+        22,
+        "        { type : float, name : EmissiveFactor }"
+      ],
+      [
+        32,
+        "    material.emissive      = vec4("
+      ],
+      [
+        33,
+        "        materialParams.BaseColorFactor.rgb * materialParams.EmissiveFactor, 0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/phong_2d_fade.mat",
+    "sha256": "815198a431e717ade37491ea51b79a3b1ce547a056610ebb0446e6bb92ed36c3",
+    "matches": [
+      [
+        24,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        53,
+        "    material.emissive      = vec4("
+      ],
+      [
+        54,
+        "        materialParams.BaseColorFactor.rgb * materialParams.EmissiveFactor, 0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/pbr_packed_transparent.mat",
+    "sha256": "e212a044ec1ea906be604d6b62cbabeeb61e54a4bb90b6b8b2f8376f3797adf8",
+    "matches": [
+      [
+        25,
+        "        { type : sampler2d, name : Emissive },"
+      ],
+      [
+        29,
+        "        { type : float, name : EmissiveFactor }"
+      ],
+      [
+        51,
+        "    material.emissive         = texture(materialParams_Emissive, uv);"
+      ],
+      [
+        52,
+        "    material.emissive.rgb     *= materialParams.EmissiveFactor;"
+      ],
+      [
+        53,
+        "    material.emissive.a       = (1.0 - material.emissive.a) *"
+      ],
+      [
+        54,
+        "                                materialParams.EmissiveFactor;"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/phong_color_reflect.mat",
+    "sha256": "d8f26b3147407cf53a2d623d1e63a28cab69f7ca7328aeecadafdc2f156aa583",
+    "matches": [
+      [
+        23,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        37,
+        "    material.emissive      = vec4("
+      ],
+      [
+        38,
+        "        materialParams.BaseColorFactor.rgb * materialParams.EmissiveFactor, 0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/phong_cube_reflect.mat",
+    "sha256": "55d08ae4711dcfa24f2997d63dd66fbcd945c13c54448db5bd94d3688dbefdc6",
+    "matches": [
+      [
+        24,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        52,
+        "    material.emissive      = vec4("
+      ],
+      [
+        53,
+        "        materialParams.BaseColorFactor.rgb * materialParams.EmissiveFactor, 0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/pbr_packed.mat",
+    "sha256": "f673aebcd68d869ffe097eedcef1767cc8608a87d71696ea8c5f67e4823793b9",
+    "matches": [
+      [
+        23,
+        "        { type : sampler2d, name : Emissive },"
+      ],
+      [
+        27,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        50,
+        "    material.emissive         = texture(materialParams_Emissive, uv);"
+      ],
+      [
+        51,
+        "    material.emissive.rgb     *= materialParams.EmissiveFactor;"
+      ],
+      [
+        52,
+        "    material.emissive.a       = (1.0 - material.emissive.a) *"
+      ],
+      [
+        53,
+        "                                materialParams.EmissiveFactor;"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/phong_color_fade.mat",
+    "sha256": "39f56541cf02e15f3cdc69f40a4b758614a59c2026868912a25e8f786fa61ba4",
+    "matches": [
+      [
+        23,
+        "        { type : float, name : EmissiveFactor }"
+      ],
+      [
+        33,
+        "    material.emissive      = vec4("
+      ],
+      [
+        34,
+        "        materialParams.BaseColorFactor.rgb * materialParams.EmissiveFactor, 0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/pbr_reflect.mat",
+    "sha256": "26f851d14713a8b39b2d1e813b7c664bae62c5909f9086654604b7beb9c22d6c",
+    "matches": [
+      [
+        26,
+        "        { type : sampler2d, name : Emissive },"
+      ],
+      [
+        30,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        76,
+        "    material.emissive         = texture(materialParams_Emissive, uv);"
+      ],
+      [
+        77,
+        "    material.emissive.rgb     *= materialParams.EmissiveFactor;"
+      ],
+      [
+        78,
+        "    material.emissive.a       = (1.0 - material.emissive.a) *"
+      ],
+      [
+        79,
+        "                                materialParams.EmissiveFactor;"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/phong_2d_uv.mat",
+    "sha256": "86cfd2b51a63f2b4d5ed6279dd1c2012c7ec5d152e73495d782e14877c4224a0",
+    "matches": [
+      [
+        23,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        42,
+        "    material.emissive      = vec4("
+      ],
+      [
+        43,
+        "        materialParams.BaseColorFactor.rgb * materialParams.EmissiveFactor, 0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/pbr_transparent.mat",
+    "sha256": "24a0e695453105dfbc19502009bcb645304763ac9bc11c5c9fd667b329b79776",
+    "matches": [
+      [
+        27,
+        "        { type : sampler2d, name : Emissive },"
+      ],
+      [
+        31,
+        "        { type : float, name : EmissiveFactor }"
+      ],
+      [
+        54,
+        "    material.emissive         = texture(materialParams_Emissive, uv);"
+      ],
+      [
+        55,
+        "    material.emissive.rgb     *= materialParams.EmissiveFactor;"
+      ],
+      [
+        56,
+        "    material.emissive.a       = (1.0 - material.emissive.a) *"
+      ],
+      [
+        57,
+        "                                materialParams.EmissiveFactor;"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/phong_2d.mat",
+    "sha256": "b7cbe5409f8fb1bc1db7c5e418368e47a3de4dcc20387d98d6433d5345309755",
+    "matches": [
+      [
+        23,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        52,
+        "    material.emissive      = vec4("
+      ],
+      [
+        53,
+        "        materialParams.BaseColorFactor.rgb * materialParams.EmissiveFactor, 0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/phong_2d_uv_fade.mat",
+    "sha256": "64e2709d2bbc89fc4327eabdfcefbb6d9e2429268270ddd14c7c77638cc8d384",
+    "matches": [
+      [
+        24,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        43,
+        "    material.emissive      = vec4("
+      ],
+      [
+        44,
+        "        materialParams.BaseColorFactor.rgb * materialParams.EmissiveFactor, 0.0);"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/pbr.mat",
+    "sha256": "8cf415f218b9a6fbbfccccc4c0b5887355e353335a5172d5d2b2e549ae20c554",
+    "matches": [
+      [
+        25,
+        "        { type : sampler2d, name : Emissive },"
+      ],
+      [
+        29,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        53,
+        "    material.emissive         = texture(materialParams_Emissive, uv);"
+      ],
+      [
+        54,
+        "    material.emissive.rgb     *= materialParams.EmissiveFactor;"
+      ],
+      [
+        55,
+        "    material.emissive.a       = (1.0 - material.emissive.a) *"
+      ],
+      [
+        56,
+        "                                materialParams.EmissiveFactor;"
+      ]
+    ]
+  },
+  {
+    "file": "mujoco/assets/pbr_packed_reflect.mat",
+    "sha256": "1fe49e66f334c8f4c4ace55da79976e05de21d50868c6179a8b1b10f6c02fe24",
+    "matches": [
+      [
+        24,
+        "        { type : sampler2d, name : Emissive },"
+      ],
+      [
+        28,
+        "        { type : float, name : EmissiveFactor },"
+      ],
+      [
+        73,
+        "    material.emissive         = texture(materialParams_Emissive, uv);"
+      ],
+      [
+        74,
+        "    material.emissive.rgb     *= materialParams.EmissiveFactor;"
+      ],
+      [
+        75,
+        "    material.emissive.a       = (1.0 - material.emissive.a) *"
+      ],
+      [
+        76,
+        "                                materialParams.EmissiveFactor;"
+      ]
+    ]
+  },
+  {
+    "file": "filament/third_party/libassimp/include/assimp/material.h",
+    "sha256": "33726d88baba04cd2d4e38e6ce2fe5b67c005f0d5420376f2b7d3228f646af23",
+    "matches": [
+      [
+        225,
+        "    aiTextureType_EMISSIVE = 4,"
+      ],
+      [
+        290,
+        "    aiTextureType_EMISSION_COLOR = 14,"
+      ],
+      [
+        932,
+        "#define AI_MATKEY_COLOR_EMISSIVE \"$clr.emissive\",0,0"
+      ],
+      [
+        973,
+        "#define AI_MATKEY_TEXTURE_EMISSIVE(N)   \\"
+      ],
+      [
+        974,
+        "    AI_MATKEY_TEXTURE(aiTextureType_EMISSIVE,N)"
+      ],
+      [
+        1013,
+        "#define AI_MATKEY_UVWSRC_EMISSIVE(N)    \\"
+      ],
+      [
+        1014,
+        "    AI_MATKEY_UVWSRC(aiTextureType_EMISSIVE,N)"
+      ],
+      [
+        1052,
+        "#define AI_MATKEY_TEXOP_EMISSIVE(N) \\"
+      ],
+      [
+        1053,
+        "    AI_MATKEY_TEXOP(aiTextureType_EMISSIVE,N)"
+      ],
+      [
+        1091,
+        "#define AI_MATKEY_MAPPING_EMISSIVE(N)   \\"
+      ],
+      [
+        1092,
+        "    AI_MATKEY_MAPPING(aiTextureType_EMISSIVE,N)"
+      ],
+      [
+        1130,
+        "#define AI_MATKEY_TEXBLEND_EMISSIVE(N)  \\"
+      ],
+      [
+        1131,
+        "    AI_MATKEY_TEXBLEND(aiTextureType_EMISSIVE,N)"
+      ],
+      [
+        1169,
+        "#define AI_MATKEY_MAPPINGMODE_U_EMISSIVE(N) \\"
+      ],
+      [
+        1170,
+        "    AI_MATKEY_MAPPINGMODE_U(aiTextureType_EMISSIVE,N)"
+      ],
+      [
+        1208,
+        "#define AI_MATKEY_MAPPINGMODE_V_EMISSIVE(N) \\"
+      ],
+      [
+        1209,
+        "    AI_MATKEY_MAPPINGMODE_V(aiTextureType_EMISSIVE,N)"
+      ],
+      [
+        1247,
+        "#define AI_MATKEY_TEXMAP_AXIS_EMISSIVE(N)   \\"
+      ],
+      [
+        1248,
+        "    AI_MATKEY_TEXMAP_AXIS(aiTextureType_EMISSIVE,N)"
+      ],
+      [
+        1286,
+        "#define AI_MATKEY_UVTRANSFORM_EMISSIVE(N)   \\"
+      ],
+      [
+        1287,
+        "    AI_MATKEY_UVTRANSFORM(aiTextureType_EMISSIVE,N)"
+      ],
+      [
+        1328,
+        "#define AI_MATKEY_TEXFLAGS_EMISSIVE(N)  \\"
+      ],
+      [
+        1329,
+        "    AI_MATKEY_TEXFLAGS(aiTextureType_EMISSIVE,N)"
+      ]
+    ]
+  },
+  {
+    "file": "filament/third_party/dawn/src/dawn/common/ColorSpace.h",
+    "sha256": "360c3a1e67bba9c6b5708936e6b854229cdd9291b94bd7159c1def2ef0bb389e",
+    "matches": [
+      [
+        57,
+        "// color gradients. (Read up on sRGB, that's the most used and well known perceptual color space)."
+      ],
+      [
+        196,
+        "// sRGB is the same as Rec709."
+      ],
+      [
+        197,
+        "inline constexpr math::Mat3x3f kRGBToXYZ_sRGB = kRGBToXYZ_Rec709;"
+      ],
+      [
+        198,
+        "inline constexpr math::Mat3x3f kXYZToRGB_sRGB = kXYZToRGB_Rec709;"
+      ],
+      [
+        238,
+        "// https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.html#TRANSFER_SRGB"
+      ],
+      [
+        239,
+        "inline constexpr TransferFunction kEOTF_sRGB = {"
+      ],
+      [
+        248,
+        "inline constexpr TransferFunction kEOTFInverse_sRGB = {"
+      ],
+      [
+        304,
+        "// the sRGB spec defines it as 80 nits. Note that this constant is only informative and Dawn allows"
+      ]
+    ]
+  },
+  {
+    "file": "filament/third_party/draco/src/draco/material/material.cc",
+    "sha256": "4cd4c4b8478c5d72b1197de9243c7f534e46ff9730954bc0eed908f851711c54",
+    "matches": [
+      [
+        33,
+        "  emissive_factor_ = src.emissive_factor_;"
+      ],
+      [
+        76,
+        "  emissive_factor_ = Vector3f(0.f, 0.f, 0.f);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/third_party/draco/src/draco/material/material_test.cc",
+    "sha256": "17cd34837feafcaa7ac0152c91979eda8101dd4aaef9458659ab7b34c77abb53",
+    "matches": [
+      [
+        31,
+        "  material.SetMetallicFactor(0.3f);"
+      ],
+      [
+        32,
+        "  ASSERT_EQ(material.GetMetallicFactor(), 0.3f);"
+      ],
+      [
+        35,
+        "  material.SetEmissiveFactor(draco::Vector3f(0.2f, 0.f, 0.1f));"
+      ],
+      [
+        36,
+        "  ASSERT_EQ(material.GetEmissiveFactor(), draco::Vector3f(0.2f, 0.f, 0.1f));"
+      ],
+      [
+        95,
+        "  material.SetTextureMap(std::move(texture2), draco::TextureMap::EMISSIVE, 1);"
+      ],
+      [
+        97,
+        "  ASSERT_NE(material.GetTextureMapByType(draco::TextureMap::EMISSIVE), nullptr);"
+      ],
+      [
+        98,
+        "  ASSERT_EQ(material.GetTextureMapByType(draco::TextureMap::EMISSIVE)"
+      ],
+      [
+        103,
+        "  // Try to add the emissive texture one more time. This should replace the"
+      ],
+      [
+        104,
+        "  // previous instance of the emissive texture on the material."
+      ],
+      [
+        109,
+        "  material.SetTextureMap(std::move(texture2), draco::TextureMap::EMISSIVE, 2);"
+      ],
+      [
+        111,
+        "  ASSERT_EQ(material.GetTextureMapByType(draco::TextureMap::EMISSIVE)"
+      ],
+      [
+        137,
+        "  ASSERT_EQ(material.GetMetallicFactor(), 0.3f);"
+      ],
+      [
+        141,
+        "  ASSERT_NE(material.GetMetallicFactor(), 0.3f);"
+      ],
+      [
+        151,
+        "  material.SetColorFactor(draco::Vector4f(0.3f, 0.2f, 0.4f, 0.9f));"
+      ],
+      [
+        154,
+        "  material.SetEmissiveFactor(draco::Vector3f(0.3f, 0.1f, 0.2f));"
+      ],
+      [
+        184,
+        "  material.SetTextureMap(std::move(texture), draco::TextureMap::EMISSIVE, 2);"
+      ],
+      [
+        193,
+        "  ASSERT_EQ(material.GetEmissiveFactor(), new_material.GetEmissiveFactor());"
+      ],
+      [
+        270,
+        "  material.SetTextureMap(std::move(texture), draco::TextureMap::EMISSIVE, 0);"
+      ],
+      [
+        280,
+        "  ASSERT_NE(material.GetTextureMapByType(draco::TextureMap::EMISSIVE), nullptr);"
+      ],
+      [
+        282,
+        "            draco::TextureMap::EMISSIVE);"
+      ],
+      [
+        287,
+        "  ASSERT_EQ(removed_texture->type(), draco::TextureMap::EMISSIVE);"
+      ],
+      [
+        289,
+        "  ASSERT_EQ(material.GetTextureMapByType(draco::TextureMap::EMISSIVE), nullptr);"
+      ],
+      [
+        305,
+        "      material.SetTextureMap(texture_raw, draco::TextureMap::EMISSIVE, 0));"
+      ]
+    ]
+  },
+  {
+    "file": "filament/third_party/draco/src/draco/material/material.h",
+    "sha256": "0bf9c7be707e6533f8b77bb12b1d8b8ae91f1fc242ca09360dfff7e3596b20c5",
+    "matches": [
+      [
+        70,
+        "  Vector3f GetEmissiveFactor() const { return emissive_factor_; }"
+      ],
+      [
+        71,
+        "  void SetEmissiveFactor(const Vector3f &emissive_factor) {"
+      ],
+      [
+        72,
+        "    emissive_factor_ = emissive_factor;"
+      ],
+      [
+        222,
+        "  Vector3f emissive_factor_;"
+      ]
+    ]
+  },
+  {
+    "file": "filament/android/filament-android/src/main/cpp/ColorGrading.cpp",
+    "sha256": "6fc01044b52cba1abe96fee369d011972d57238637c7976a17da48aa46cfdfd3",
+    "matches": [
+      [
+        93,
+        "Java_com_google_android_filament_ColorGrading_nBuilderExposure(JNIEnv *env, jclass clazz, jlong nativeBuilder, jfloat exposure) {"
+      ],
+      [
+        95,
+        "    builder->exposure(exposure);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/android/filament-android/src/main/cpp/Colors.cpp",
+    "sha256": "032d39143240b594c9a4ce2f8224beb5a69cc786a97afd4f10d6bbeebc076d32",
+    "matches": [
+      [
+        53,
+        "Java_com_google_android_filament_Colors_nToSRGB__FFF_3F(JNIEnv *env, jclass clazz, jfloat colorx, jfloat colory, jfloat colorz, jfloatArray out_) {"
+      ],
+      [
+        55,
+        "    *reinterpret_cast<float3 *>(out) = Color::toSRGB(float3{colorx, colory, colorz});"
+      ],
+      [
+        67,
+        "Java_com_google_android_filament_Colors_nToSRGB__FFFF_3F(JNIEnv *env, jclass clazz, jfloat colorx, jfloat colory, jfloat colorz, jfloat colorw, jfloatArray out_) {"
+      ],
+      [
+        69,
+        "    *reinterpret_cast<float4 *>(out) = Color::toSRGB(float4{colorx, colory, colorz, colorw});"
+      ]
+    ]
+  },
+  {
+    "file": "filament/android/filament-android/src/main/cpp/Exposure.cpp",
+    "sha256": "c43a81aa6d306552c13a9e8cf4d87cbe58887b5085311b202ac05aa704735aea",
+    "matches": [
+      [
+        20,
+        "#include <filament/Exposure.h>"
+      ],
+      [
+        30,
+        "Java_com_google_android_filament_Exposure_nEv100__J(JNIEnv *env, jclass clazz, jlong nativeCamera) {"
+      ],
+      [
+        32,
+        "    return (jfloat)Exposure::ev100(*camera);"
+      ],
+      [
+        36,
+        "Java_com_google_android_filament_Exposure_nEv100__FFF(JNIEnv *env, jclass clazz, jfloat aperture, jfloat shutterSpeed, jfloat sensitivity) {"
+      ],
+      [
+        37,
+        "    return (jfloat)Exposure::ev100(aperture, shutterSpeed, sensitivity);"
+      ],
+      [
+        41,
+        "Java_com_google_android_filament_Exposure_nEv100FromLuminance(JNIEnv *env, jclass clazz, jfloat luminance) {"
+      ],
+      [
+        42,
+        "    return (jfloat)Exposure::ev100FromLuminance(luminance);"
+      ],
+      [
+        46,
+        "Java_com_google_android_filament_Exposure_nEv100FromIlluminance(JNIEnv *env, jclass clazz, jfloat illuminance) {"
+      ],
+      [
+        47,
+        "    return (jfloat)Exposure::ev100FromIlluminance(illuminance);"
+      ],
+      [
+        51,
+        "Java_com_google_android_filament_Exposure_nExposure__J(JNIEnv *env, jclass clazz, jlong nativeCamera) {"
+      ],
+      [
+        53,
+        "    return (jfloat)Exposure::exposure(*camera);"
+      ],
+      [
+        57,
+        "Java_com_google_android_filament_Exposure_nExposure__FFF(JNIEnv *env, jclass clazz, jfloat aperture, jfloat shutterSpeed, jfloat sensitivity) {"
+      ],
+      [
+        58,
+        "    return (jfloat)Exposure::exposure(aperture, shutterSpeed, sensitivity);"
+      ],
+      [
+        62,
+        "Java_com_google_android_filament_Exposure_nExposure__F(JNIEnv *env, jclass clazz, jfloat ev100) {"
+      ],
+      [
+        63,
+        "    return (jfloat)Exposure::exposure(ev100);"
+      ],
+      [
+        67,
+        "Java_com_google_android_filament_Exposure_nLuminance__J(JNIEnv *env, jclass clazz, jlong nativeCamera) {"
+      ],
+      [
+        69,
+        "    return (jfloat)Exposure::luminance(*camera);"
+      ],
+      [
+        73,
+        "Java_com_google_android_filament_Exposure_nLuminance__FFF(JNIEnv *env, jclass clazz, jfloat aperture, jfloat shutterSpeed, jfloat sensitivity) {"
+      ],
+      [
+        74,
+        "    return (jfloat)Exposure::luminance(aperture, shutterSpeed, sensitivity);"
+      ],
+      [
+        78,
+        "Java_com_google_android_filament_Exposure_nLuminance__F(JNIEnv *env, jclass clazz, jfloat ev100) {"
+      ],
+      [
+        79,
+        "    return (jfloat)Exposure::luminance(ev100);"
+      ],
+      [
+        83,
+        "Java_com_google_android_filament_Exposure_nIlluminance__J(JNIEnv *env, jclass clazz, jlong nativeCamera) {"
+      ],
+      [
+        85,
+        "    return (jfloat)Exposure::illuminance(*camera);"
+      ],
+      [
+        89,
+        "Java_com_google_android_filament_Exposure_nIlluminance__FFF(JNIEnv *env, jclass clazz, jfloat aperture, jfloat shutterSpeed, jfloat sensitivity) {"
+      ],
+      [
+        90,
+        "    return (jfloat)Exposure::illuminance(aperture, shutterSpeed, sensitivity);"
+      ],
+      [
+        94,
+        "Java_com_google_android_filament_Exposure_nIlluminance__F(JNIEnv *env, jclass clazz, jfloat ev100) {"
+      ],
+      [
+        95,
+        "    return (jfloat)Exposure::illuminance(ev100);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/android/gltfio-android/src/main/cpp/MaterialKey.h",
+    "sha256": "0c169c02411108bdf48ca0ba8ae6d28c945259f207953a53d9ab039fbd42d655",
+    "matches": [
+      [
+        41,
+        "    jfieldID hasEmissiveTexture;"
+      ],
+      [
+        57,
+        "    jfieldID emissiveUV;"
+      ]
+    ]
+  },
+  {
+    "file": "filament/android/gltfio-android/src/main/cpp/MaterialKey.cpp",
+    "sha256": "3456e44957ec1398c7a426030e52bf3ed4b11e04d9eeb4f720123673e58d994f",
+    "matches": [
+      [
+        41,
+        "    hasEmissiveTexture = field(\"hasEmissiveTexture\", \"Z\");"
+      ],
+      [
+        57,
+        "    emissiveUV = field(\"emissiveUV\", \"I\");"
+      ],
+      [
+        79,
+        "    dst.hasEmissiveTexture = env->GetBooleanField(src, hasEmissiveTexture);"
+      ],
+      [
+        95,
+        "    dst.emissiveUV = env->GetIntField(src, emissiveUV);"
+      ],
+      [
+        117,
+        "    env->SetBooleanField(dst, hasEmissiveTexture, src.hasEmissiveTexture);"
+      ],
+      [
+        133,
+        "    env->SetIntField(dst, emissiveUV, src.emissiveUV);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/include/filament/Exposure.h",
+    "sha256": "61a12af2f136e4c15be8edf6998b1b828e482be43d17bc0dfd62a7236dcc706c",
+    "matches": [
+      [
+        19,
+        "#ifndef TNT_FILAMENT_EXPOSURE_H"
+      ],
+      [
+        20,
+        "#define TNT_FILAMENT_EXPOSURE_H"
+      ],
+      [
+        29,
+        " * A series of utilities to compute exposure, exposure value at ISO 100 (EV100),"
+      ],
+      [
+        32,
+        "namespace Exposure {"
+      ],
+      [
+        35,
+        " * Returns the exposure value (EV at ISO 100) of the specified camera."
+      ],
+      [
+        41,
+        " * Returns the exposure value (EV at ISO 100) of the specified exposure parameters."
+      ],
+      [
+        47,
+        " * Returns the exposure value (EV at ISO 100) for the given average luminance (in @f$ \\frac{cd}{m^2} @f$)."
+      ],
+      [
+        53,
+        "* Returns the exposure value (EV at ISO 100) for the given illuminance (in lux)."
+      ],
+      [
+        59,
+        " * Returns the photometric exposure for the specified camera."
+      ],
+      [
+        62,
+        "float exposure(const Camera& camera) noexcept;"
+      ],
+      [
+        65,
+        " * Returns the photometric exposure for the specified exposure parameters."
+      ],
+      [
+        66,
+        " * This function is equivalent to calling `exposure(ev100(aperture, shutterSpeed, sensitivity))`"
+      ],
+      [
+        70,
+        "float exposure(float aperture, float shutterSpeed, float sensitivity) noexcept;"
+      ],
+      [
+        73,
+        " * Returns the photometric exposure for the given EV100."
+      ],
+      [
+        76,
+        "float exposure(float ev100) noexcept;"
+      ],
+      [
+        85,
+        " * Returns the incident luminance in @f$ \\frac{cd}{m^2} @f$ for the specified exposure parameters of"
+      ],
+      [
+        97,
+        " * correct exposure"
+      ],
+      [
+        109,
+        " * Returns the illuminance in lux for the specified exposure parameters of"
+      ],
+      [
+        121,
+        " * correct exposure."
+      ],
+      [
+        126,
+        "} // namespace exposure"
+      ],
+      [
+        129,
+        "#endif // TNT_FILAMENT_EXPOSURE_H"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/include/filament/Color.h",
+    "sha256": "7835ed3a25c69d2f6ef4336de427f123a30ee8efb5aa523d109144a0b5567e91",
+    "matches": [
+      [
+        35,
+        "//! RGB color in sRGB space"
+      ],
+      [
+        36,
+        "using sRGBColor  = math::float3;"
+      ],
+      [
+        41,
+        "//! RGBA color in sRGB space, with alpha"
+      ],
+      [
+        42,
+        "using sRGBColorA  = math::float4;"
+      ],
+      [
+        46,
+        "    sRGB,   //!< the color is defined in Rec.709-sRGB-D65 (sRGB) space"
+      ],
+      [
+        47,
+        "    LINEAR, //!< the color is defined in Rec.709-Linear-D65 (\"linear sRGB\") space"
+      ],
+      [
+        53,
+        "     * the color is defined in Rec.709-sRGB-D65 (sRGB) space and the RGB values"
+      ],
+      [
+        57,
+        "    sRGB,"
+      ],
+      [
+        59,
+        "     * the color is defined in Rec.709-Linear-D65 (\"linear sRGB\") space and the"
+      ],
+      [
+        65,
+        "     * the color is defined in Rec.709-sRGB-D65 (sRGB) space and the RGB values"
+      ],
+      [
+        69,
+        "    PREMULTIPLIED_sRGB,"
+      ],
+      [
+        71,
+        "     * the color is defined in Rec.709-Linear-D65 (\"linear sRGB\") space and the"
+      ],
+      [
+        78,
+        "//! type of color conversion to use when converting to/from sRGB and linear spaces"
+      ],
+      [
+        80,
+        "    ACCURATE,   //!< accurate conversion using the sRGB standard"
+      ],
+      [
+        95,
+        "    //! converts an RGB color in sRGB space to an RGB color in linear space"
+      ],
+      [
+        97,
+        "    static LinearColor toLinear(sRGBColor const& color) noexcept;"
+      ],
+      [
+        100,
+        "     * Converts an RGB color in Rec.709-Linear-D65 (\"linear sRGB\") space to an"
+      ],
+      [
+        101,
+        "     * RGB color in Rec.709-sRGB-D65 (sRGB) space."
+      ],
+      [
+        104,
+        "    static sRGBColor toSRGB(LinearColor const& color) noexcept;"
+      ],
+      [
+        107,
+        "     * Converts an RGBA color in Rec.709-sRGB-D65 (sRGB) space to an RGBA color in"
+      ],
+      [
+        108,
+        "     * Rec.709-Linear-D65 (\"linear sRGB\") space the alpha component is left unmodified."
+      ],
+      [
+        111,
+        "    static LinearColorA toLinear(sRGBColorA const& color) noexcept;"
+      ],
+      [
+        114,
+        "     * Converts an RGBA color in Rec.709-Linear-D65 (\"linear sRGB\") space to"
+      ],
+      [
+        115,
+        "     * an RGBA color in Rec.709-sRGB-D65 (sRGB) space the alpha component is"
+      ],
+      [
+        119,
+        "    static sRGBColorA toSRGB(LinearColorA const& color) noexcept;"
+      ],
+      [
+        122,
+        "     * Converts a correlated color temperature to a linear RGB color in sRGB"
+      ],
+      [
+        130,
+        "     * sRGB space the temperature must be expressed in kelvin and must be in"
+      ],
+      [
+        142,
+        "     * @param color the desired linear RGB color in sRGB space"
+      ],
+      [
+        150,
+        "    static math::float3 sRGBToLinear(math::float3 color) noexcept;"
+      ],
+      [
+        151,
+        "    static math::float3 linearToSRGB(math::float3 color) noexcept;"
+      ],
+      [
+        156,
+        "inline LinearColor Color::toLinear<FAST>(sRGBColor const& color) noexcept {"
+      ],
+      [
+        161,
+        "inline LinearColorA Color::toLinear<FAST>(sRGBColorA const& color) noexcept {"
+      ],
+      [
+        166,
+        "inline LinearColor Color::toLinear<ACCURATE>(sRGBColor const& color) noexcept {"
+      ],
+      [
+        167,
+        "    return sRGBToLinear(color);"
+      ],
+      [
+        171,
+        "inline LinearColorA Color::toLinear<ACCURATE>(sRGBColorA const& color) noexcept {"
+      ],
+      [
+        172,
+        "    return LinearColorA{sRGBToLinear(color.rgb), color.a};"
+      ],
+      [
+        177,
+        "inline sRGBColor Color::toSRGB<FAST>(LinearColor const& color) noexcept {"
+      ],
+      [
+        182,
+        "inline sRGBColorA Color::toSRGB<FAST>(LinearColorA const& color) noexcept {"
+      ],
+      [
+        183,
+        "    return sRGBColorA{pow(color.rgb, 1.0f / 2.2f), color.a};"
+      ],
+      [
+        187,
+        "inline sRGBColor Color::toSRGB<ACCURATE>(LinearColor const& color) noexcept {"
+      ],
+      [
+        188,
+        "    return linearToSRGB(color);"
+      ],
+      [
+        192,
+        "inline sRGBColorA Color::toSRGB<ACCURATE>(LinearColorA const& color) noexcept {"
+      ],
+      [
+        193,
+        "    return sRGBColorA{linearToSRGB(color.rgb), color.a};"
+      ],
+      [
+        204,
+        "        case RgbaType::sRGB:"
+      ],
+      [
+        208,
+        "        case RgbaType::PREMULTIPLIED_sRGB:"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/include/filament/ColorSpace.h",
+    "sha256": "f443b60ddcb573b9ef2e46142516d0b6ce4422476648fe75be8fd58764e13950",
+    "matches": [
+      [
+        192,
+        " * // Declares a \"linear sRGB\" color space."
+      ],
+      [
+        239,
+        "//! Rec.709 color gamut, used in the sRGB and DisplayP3 color spaces."
+      ],
+      [
+        247,
+        "//! sRGB transfer function."
+      ],
+      [
+        248,
+        "constexpr TransferFunction sRGB = { 1.0 / 1.055, 0.055 / 1.055, 1.0 / 12.92, 0.04045, 2.4 };"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/include/filament/LightManager.h",
+    "sha256": "04992e1c64a6e746e2528d15a50d9cbbc9db762bbecf062e27e0c069869af051",
+    "matches": [
+      [
+        364,
+        "        float maxShadowDistance = 0.3f;"
+      ],
+      [
+        613,
+        "         * @param color Color of the light specified in the linear sRGB color-space."
+      ],
+      [
+        863,
+        "     * Dynamically updates the light's hue as linear sRGB"
+      ],
+      [
+        866,
+        "     * @param color Color of the light specified in the linear sRGB color-space."
+      ],
+      [
+        875,
+        "     * @return the light's color in linear sRGB"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/include/filament/Material.h",
+    "sha256": "0f740b15e1790fd9f793a9edcf0c6b066d4fd2a9f59de7e0b83b3caa4e44648d",
+    "matches": [
+      [
+        478,
+        "     * @param type Whether the color is specified in the linear or sRGB space"
+      ],
+      [
+        491,
+        "     * @param type Whether the color is specified in the linear or sRGB space"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/include/filament/ColorGrading.h",
+    "sha256": "71763b75a5b78f84f48b65e9f8c0a59215d83fabaa90aaf896c02886b0c3e79c",
+    "matches": [
+      [
+        77,
+        " * - Exposure"
+      ],
+      [
+        95,
+        " * - Exposure: 0.0"
+      ],
+      [
+        109,
+        " * - Output color space: Rec709-sRGB-D65"
+      ],
+      [
+        154,
+        "        FILMIC        = 3,     //!< Filmic tone mapping, modelled after ACES but applied in sRGB space"
+      ],
+      [
+        155,
+        "        DISPLAY_RANGE = 4,     //!< Tone mapping used to validate/debug scene exposure"
+      ],
+      [
+        248,
+        "         * Enables or disables the luminance scaling component (LICH) from the exposure value"
+      ],
+      [
+        277,
+        "         * Adjusts the exposure of this image. The exposure is specified in stops:"
+      ],
+      [
+        279,
+        "         * a factor of 2. This means that an exposure of 3 will brighten the image 8 times"
+      ],
+      [
+        280,
+        "         * more than an exposure of 0 (2^3 = 8 and 2^0 = 1). Contrary to the camera's exposure,"
+      ],
+      [
+        283,
+        "         * @param exposure Value in EV stops. Can be negative, 0, or positive."
+      ],
+      [
+        287,
+        "        Builder& exposure(float exposure) noexcept;"
+      ],
+      [
+        483,
+        "         * Specifies a custom 3D color grading LUT to map the final sRGB color."
+      ],
+      [
+        484,
+        "         * The LUT is applied after post-processing and in LDR (sRGB space)."
+      ],
+      [
+        502,
+        "         * NOTE: Currently the output color space must be one of Rec709-sRGB-D65 or"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/include/filament/MaterialInstance.h",
+    "sha256": "041d674c4ded67087122ee49f3a46a9e3e7b232714d842173659a9218307fb2d",
+    "matches": [
+      [
+        240,
+        "     * @param type          Whether the color value is encoded as Linear or sRGB."
+      ],
+      [
+        266,
+        "     * @param type          Whether the color value is encoded as Linear or sRGB/A."
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/src/Color.cpp",
+    "sha256": "bd7a98804dba006bcddf29ac5199471d6bce3c30308940163cc568e8d44c0576",
+    "matches": [
+      [
+        28,
+        "float3 Color::sRGBToLinear(float3 const color) noexcept {"
+      ],
+      [
+        29,
+        "    return EOTF_sRGB(color);"
+      ],
+      [
+        32,
+        "float3 Color::linearToSRGB(float3 const color) noexcept {"
+      ],
+      [
+        33,
+        "    return OETF_sRGB(color);"
+      ],
+      [
+        45,
+        "    float3 const linear = XYZ_to_sRGB * xyY_to_XYZ({3.0f * u * d, 2.0f * v * d, 1.0f});"
+      ],
+      [
+        59,
+        "    float3 const linear = XYZ_to_sRGB * xyY_to_XYZ({x, y, 1.0f});"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/src/ColorSpaceUtils.cpp",
+    "sha256": "30ce340920bea62d0897e490ce44b0d8c68885d4dc7142130dd77501d90e3e00",
+    "matches": [
+      [
+        50,
+        "//       target arbitrary output gamuts. The solution below works only for sRGB/Rec.709"
+      ],
+      [
+        52,
+        "// Finds the maximum saturation possible for a given hue that fits in sRGB"
+      ],
+      [
+        138,
+        "    // Convert to linear sRGB to find the first point where at least one of r,g or b >= 1:"
+      ],
+      [
+        139,
+        "    float3 const rgb_at_max = OkLab_to_sRGB({1.0f, S_cusp * a, S_cusp * b});"
+      ],
+      [
+        250,
+        "    float3 const lab = sRGB_to_OkLab(rgb);"
+      ],
+      [
+        266,
+        "    return OkLab_to_sRGB({L_clipped, C_clipped * a_, C_clipped * b_});"
+      ],
+      [
+        269,
+        "float3 gamutMapping_sRGB(float3 const rgb) noexcept {"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/src/Exposure.cpp",
+    "sha256": "1bf76629b80bde76066612b60601cdc555b32b6d388c4145171eb41ea8a62af5",
+    "matches": [
+      [
+        19,
+        "#include <filament/Exposure.h>"
+      ],
+      [
+        24,
+        "namespace Exposure {"
+      ],
+      [
+        45,
+        "    // Reference: https://en.wikipedia.org/wiki/Exposure_value"
+      ],
+      [
+        60,
+        "    // Reference: https://en.wikipedia.org/wiki/Exposure_value"
+      ],
+      [
+        66,
+        "    // calibration constant, the exposure value can be computed as such:"
+      ],
+      [
+        77,
+        "    // Reference: https://en.wikipedia.org/wiki/Exposure_value"
+      ],
+      [
+        81,
+        "float exposure(const Camera& c) noexcept {"
+      ],
+      [
+        83,
+        "    return exposure(camera.getAperture(), camera.getShutterSpeed(), camera.getSensitivity());"
+      ],
+      [
+        86,
+        "float exposure(float const aperture, float const shutterSpeed, float const sensitivity) noexcept {"
+      ],
+      [
+        87,
+        "    // This is equivalent to calling exposure(ev100(N, t, S))"
+      ],
+      [
+        93,
+        "float exposure(float const ev100) noexcept {"
+      ],
+      [
+        94,
+        "    // The photometric exposure H is defined by:"
+      ],
+      [
+        108,
+        "    // This method defines the maximum possible exposure that does not lead to"
+      ],
+      [
+        111,
+        "    // The factor 78 is chosen so that exposure settings based on a standard"
+      ],
+      [
+        166,
+        "    // Reference: https://en.wikipedia.org/wiki/Exposure_value"
+      ],
+      [
+        184,
+        "    // calibration constant, the exposure value can be computed as such:"
+      ],
+      [
+        197,
+        "    // Reference: https://en.wikipedia.org/wiki/Exposure_value"
+      ],
+      [
+        201,
+        "} // namespace Exposure"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/src/ColorSpaceUtils.h",
+    "sha256": "0e1b0434f4ebf2358703cab569175e5905b2912553d61925f6fcad817ddc4ad0",
+    "matches": [
+      [
+        43,
+        "constexpr mat3f XYZ_to_sRGB{"
+      ],
+      [
+        49,
+        "constexpr mat3f sRGB_to_XYZ{"
+      ],
+      [
+        103,
+        "constexpr mat3f AP1_to_sRGB{"
+      ],
+      [
+        109,
+        "constexpr mat3f sRGB_to_AP1{"
+      ],
+      [
+        115,
+        "constexpr mat3f AP0_to_sRGB{"
+      ],
+      [
+        121,
+        "constexpr mat3f sRGB_to_AP0{"
+      ],
+      [
+        127,
+        "constexpr mat3f sRGB_to_OkLab_LMS{"
+      ],
+      [
+        157,
+        "constexpr mat3f OkLab_LMS_to_sRGB{"
+      ],
+      [
+        163,
+        "constexpr mat3f sRGB_to_Rec2020 = XYZ_to_Rec2020 * sRGB_to_XYZ;"
+      ],
+      [
+        165,
+        "constexpr mat3f Rec2020_to_sRGB = XYZ_to_sRGB * Rec2020_to_XYZ;"
+      ],
+      [
+        167,
+        "constexpr mat3f sRGB_to_LMS_CAT16 = XYZ_to_CIECAT16 * sRGB_to_XYZ;"
+      ],
+      [
+        169,
+        "constexpr mat3f LMS_CAT16_to_sRGB = XYZ_to_sRGB * CIECAT16_to_XYZ;"
+      ],
+      [
+        200,
+        "// RGB to luminance coefficients for Rec.709, from sRGB_to_XYZ"
+      ],
+      [
+        270,
+        "inline float3 OETF_sRGB(float3 x) noexcept {"
+      ],
+      [
+        281,
+        "inline float3 EOTF_sRGB(float3 x) noexcept {"
+      ],
+      [
+        339,
+        "inline float3 sRGB_to_OkLab(float3 const x) noexcept {"
+      ],
+      [
+        340,
+        "    return OkLab_LMS_to_OkLab * cbrt(sRGB_to_OkLab_LMS * x);"
+      ],
+      [
+        347,
+        "inline float3 OkLab_to_sRGB(float3 const x) noexcept {"
+      ],
+      [
+        348,
+        "    return OkLab_LMS_to_sRGB * pow3(OkLab_to_OkLab_LMS * x);"
+      ],
+      [
+        387,
+        "float3 gamutMapping_sRGB(float3 rgb) noexcept;"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/src/MaterialDefinition.cpp",
+    "sha256": "ff735e33cbac2aa36fa7bb77c29e5b0e2a61672887924054798b73475d554b57",
+    "matches": [
+      [
+        581,
+        "    specializationConstants[+ReservedSpecializationConstants::CONFIG_SRGB_SWAPCHAIN_EMULATION] ="
+      ],
+      [
+        582,
+        "            driver.isWorkaroundNeeded(Workaround::EMULATE_SRGB_SWAPCHAIN);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/src/details/ColorGrading.cpp",
+    "sha256": "dd047e8084ba71fdd57fed361a5f817451bbd7020f9404dcca4855ec226764c3",
+    "matches": [
+      [
+        94,
+        "    // Exposure"
+      ],
+      [
+        95,
+        "    float  exposure         = 0.0f;"
+      ],
+      [
+        123,
+        "    ColorSpace outputColorSpace = Rec709-sRGB-D65;"
+      ],
+      [
+        143,
+        "               exposure == rhs.exposure &&"
+      ],
+      [
+        229,
+        "ColorGrading::Builder& ColorGrading::Builder::exposure(float const exposure) noexcept {"
+      ],
+      [
+        230,
+        "    mImpl->exposure = exposure;"
+      ],
+      [
+        351,
+        "                mImpl->toneMapper = new LinearToneMapper();"
+      ],
+      [
+        434,
+        "    constexpr float3 k{0.2f, 0.2f, 0.3f};"
+      ],
+      [
+        471,
+        "    constexpr float logExposure = 380.0f;"
+      ],
+      [
+        474,
+        "    v *= logExposure;"
+      ],
+      [
+        487,
+        "    return (LMS_to_RGB * qHat) / logExposure;"
+      ],
+      [
+        631,
+        "    // Troy Sobotka, 2021, \"EVILS - Exposure Value Invariant Luminance Scaling\""
+      ],
+      [
+        740,
+        "// forces post-processing to be performed in sRGB to guarantee that the inverse tone"
+      ],
+      [
+        747,
+        "    return sRGB_to_Rec2020;"
+      ],
+      [
+        754,
+        "    return Rec2020_to_sRGB;"
+      ],
+      [
+        773,
+        "    return OETF_sRGB;"
+      ],
+      [
+        824,
+        "    float const expScale = builder->hasAdjustments ? std::exp2(builder->exposure) : 1.0f;"
+      ],
+      [
+        871,
+        "    // Medium state supports linear or sRGB."
+      ],
+      [
+        872,
+        "    bool const isSupportedColorSpace = builder->outputColorSpace == Rec709-sRGB-D65 ||"
+      ],
+      [
+        884,
+        "                                builder->outputColorSpace == Rec709-sRGB-D65 &&"
+      ],
+      [
+        1081,
+        "        v = gamutMapping_sRGB(v);"
+      ],
+      [
+        1084,
+        "    // TODO: We should convert to the output color space if we use a working color space that's not sRGB"
+      ],
+      [
+        1164,
+        "                v_oetf_sRGB(cg_r, cg_g, cg_b);"
+      ],
+      [
+        1189,
+        "    bool const isSrgb = (builder->outputColorSpace == Rec709-sRGB-D65);"
+      ],
+      [
+        1197,
+        "        auto work = [data, b, &config, &builder, &isSrgb](JobSystem&, JobSystem::Job*) {"
+      ],
+      [
+        1292,
+        "                            return gamutMapping_sRGB(float3{r, g, b});"
+      ],
+      [
+        1309,
+        "                    if (UTILS_LIKELY(isSrgb)) {"
+      ],
+      [
+        1310,
+        "                        v_oetf_sRGB(cg_r, cg_g, cg_b);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/src/details/ColorGradingNeon.h",
+    "sha256": "2a624c77890c6d2d6108d143b4841145f65401858001e1bcf45dc9a1aafbbcd2",
+    "matches": [
+      [
+        172,
+        " * Vectorized sRGB Opto-Electronic Transfer Function (OETF)."
+      ],
+      [
+        173,
+        " * Evaluates the piece-wise linear/exponential sRGB transfer function on four RGB color"
+      ],
+      [
+        181,
+        "inline void v_oetf_sRGB(float32x4_t& cg_r, float32x4_t& cg_g, float32x4_t& cg_b) {"
+      ],
+      [
+        360,
+        "    constexpr float3 k{0.2f, 0.2f, 0.3f};"
+      ],
+      [
+        380,
+        "    constexpr float logExposure = 380.0f;"
+      ],
+      [
+        382,
+        "    float32x4_t const ev_r = vmulq_n_f32(vr, logExposure);"
+      ],
+      [
+        383,
+        "    float32x4_t const ev_g = vmulq_n_f32(vg, logExposure);"
+      ],
+      [
+        384,
+        "    float32x4_t const ev_b = vmulq_n_f32(vb, logExposure);"
+      ],
+      [
+        420,
+        "    // (LMS_to_RGB * qHat) / logExposure"
+      ],
+      [
+        421,
+        "    constexpr float invLogExposure = 1.0f / logExposure;"
+      ],
+      [
+        422,
+        "    vr = vmulq_n_f32(vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(qh_L, LMS_to_RGB[0][0]), qh_M, LMS_to_RGB[1][0]), qh_S, LMS_to_RGB[2][0]), invLogExposure);"
+      ],
+      [
+        423,
+        "    vg = vmulq_n_f32(vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(qh_L, LMS_to_RGB[0][1]), qh_M, LMS_to_RGB[1][1]), qh_S, LMS_to_RGB[2][1]), invLogExposure);"
+      ],
+      [
+        424,
+        "    vb = vmulq_n_f32(vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(qh_L, LMS_to_RGB[0][2]), qh_M, LMS_to_RGB[1][2]), qh_S, LMS_to_RGB[2][2]), invLogExposure);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/src/ds/ColorPassDescriptorSet.cpp",
+    "sha256": "1e847191f811a4f3429b630b8a1d29ef729ef1338fe19545927e9b60c629392a",
+    "matches": [
+      [
+        34,
+        "#include <filament/Exposure.h>"
+      ],
+      [
+        155,
+        "void ColorPassDescriptorSet::prepareExposure(float const ev100) noexcept {"
+      ],
+      [
+        156,
+        "    const float exposure = Exposure::exposure(ev100);"
+      ],
+      [
+        158,
+        "    s.exposure = exposure;"
+      ],
+      [
+        309,
+        "        float exposure,"
+      ],
+      [
+        323,
+        "                lcm.getColor(directionalLight), lcm.getIntensity(directionalLight) * exposure };"
+      ],
+      [
+        351,
+        "        float const exposure, size_t const count,"
+      ],
+      [
+        363,
+        "                lcm.getColor(li), lcm.getIntensity(li) * exposure };"
+      ],
+      [
+        369,
+        "        float const intensity, float const exposure) noexcept {"
+      ],
+      [
+        375,
+        "    s.iblLuminance = intensity * exposure;"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/src/ds/ColorPassDescriptorSet.h",
+    "sha256": "c212d66b8bac7c28b5b6795f6a979317ef9e0a63d923c3f8ad7e45c899e1a694",
+    "matches": [
+      [
+        100,
+        "    void prepareExposure(float ev100) noexcept;"
+      ],
+      [
+        114,
+        "    void prepareDirectionalLight(FEngine& engine, float exposure,"
+      ],
+      [
+        120,
+        "    void prepareExtraDirectionalLights(FEngine& engine, float exposure, size_t count,"
+      ],
+      [
+        125,
+        "            FIndirectLight const& ibl, float intensity, float exposure) noexcept;"
+      ]
+    ]
+  },
+  {
+    "file": "filament/filament/src/materials/colorGrading/colorGrading.mat",
+    "sha256": "d5e9bed5719aba0210a569ccb75850536e24734390b4572488fb0374bf3c0832",
+    "matches": [
+      [
+        114,
+        "    return saturate(mask + (1.0 - smoothstep(0.0, 0.3, d)));"
+      ]
+    ]
+  },
+  {
+    "file": "filament/libs/image/include/image/ColorTransform.h",
+    "sha256": "bb8042fc9d075128e6a61021fa1f66c553b4767b4434e7c049c93f0b4c3c3b30",
+    "matches": [
+      [
+        35,
+        "uint32_t linearToRGB_10_11_11_REV(const T& linear) {"
+      ],
+      [
+        50,
+        "inline filament::math::float4 linearToRGBM(const T& linear) {"
+      ],
+      [
+        81,
+        "inline filament::math::float3 linearTosRGB(const T& linear) {"
+      ],
+      [
+        86,
+        "    float3 sRGB;"
+      ],
+      [
+        89,
+        "            sRGB[i] = linear[i] * 12.92f;"
+      ],
+      [
+        91,
+        "            sRGB[i] = a1 * std::pow(linear[i], p) - a;"
+      ],
+      [
+        94,
+        "    return sRGB;"
+      ],
+      [
+        97,
+        "inline float linearTosRGB(float linear) {"
+      ],
+      [
+        109,
+        "T sRGBToLinear(const T& sRGB);"
+      ],
+      [
+        112,
+        "inline filament::math::float3 sRGBToLinear(const filament::math::float3& sRGB) {"
+      ],
+      [
+        119,
+        "        if (sRGB[i] <= 0.04045f) {"
+      ],
+      [
+        120,
+        "            linear[i] = sRGB[i] * (1.0f / 12.92f);"
+      ],
+      [
+        122,
+        "            linear[i] = std::pow((sRGB[i] + a) / a1, p);"
+      ],
+      [
+        129,
+        "inline filament::math::float4 sRGBToLinear(const filament::math::float4& sRGB) {"
+      ],
+      [
+        136,
+        "        if (sRGB[i] <= 0.04045f) {"
+      ],
+      [
+        137,
+        "            linear[i] = sRGB[i] * (1.0f / 12.92f);"
+      ],
+      [
+        139,
+        "            linear[i] = std::pow((sRGB[i] + a) / a1, p);"
+      ],
+      [
+        142,
+        "    linear[3] = sRGB[3];"
+      ],
+      [
+        147,
+        "T linearToSRGB(const T& color);"
+      ],
+      [
+        150,
+        "inline filament::math::float3 linearToSRGB(const filament::math::float3& color) {"
+      ],
+      [
+        152,
+        "    float3 sRGBColor{color};"
+      ],
+      [
+        154,
+        "    for (size_t i = 0; i < sRGBColor.size(); i++) {"
+      ],
+      [
+        155,
+        "        sRGBColor[i] = (sRGBColor[i] <= 0.0031308f) ?"
+      ],
+      [
+        156,
+        "                sRGBColor[i] * 12.92f : (powf(sRGBColor[i], 1.0f / 2.4f) * 1.055f) - 0.055f;"
+      ],
+      [
+        158,
+        "    return sRGBColor;"
+      ],
+      [
+        161,
+        "// Creates a N-channel sRGB image from a linear floating-point image."
+      ],
+      [
+        162,
+        "// The source image can have more than N channels, but only the first 3 are converted to sRGB."
+      ],
+      [
+        164,
+        "std::unique_ptr<uint8_t[]> fromLinearTosRGB(const LinearImage& image) {"
+      ],
+      [
+        175,
+        "                float source = n < 3 ? linearTosRGB(p[n]) : p[n];"
+      ],
+      [
+        186,
+        "std::unique_ptr<uint8_t[]> fromLinearToRGB(const LinearImage& image) {"
+      ],
+      [
+        208,
+        "std::unique_ptr<uint8_t[]> fromLinearToRGBM(const LinearImage& image) {"
+      ],
+      [
+        219,
+        "            float4 l(linearToRGBM(*src) * std::numeric_limits<T>::max() + 0.5f);"
+      ],
+      [
+        230,
+        "inline std::unique_ptr<uint8_t[]> fromLinearToRGB_10_11_11_REV(const LinearImage& image) {"
+      ],
+      [
+        241,
+        "            uint32_t v = linearToRGB_10_11_11_REV(*src);"
+      ],
+      [
+        251,
+        "std::unique_ptr<uint8_t[]> fromLinearToGrayscale(const LinearImage& image) {"
+      ],
+      [
+        278,
+        "             filament::math::float3 sRGB(proc(p[0]), proc(p[1]), proc(p[2]));"
+      ],
+      [
+        279,
+        "            sRGB /= std::numeric_limits<T>::max();"
+      ],
+      [
+        280,
+        "            *d++ = transform(sRGB);"
+      ],
+      [
+        306,
+        "             filament::math::float4 sRGB(proc(p[0]), proc(p[1]), proc(p[2]), proc(p[3]));"
+      ],
+      [
+        307,
+        "            sRGB /= std::numeric_limits<T>::max();"
+      ],
+      [
+        308,
+        "            *d++ = transform(sRGB);"
+      ],
+      [
+        335,
+        "inline LinearImage fromLinearToRGBM(const LinearImage& image) {"
+      ],
+      [
+        343,
+        "            *dst = linearToRGBM(*src);"
+      ],
+      [
+        356,
+        "            filament::math::float3 sRGB(p[0], p[1], p[2]);"
+      ],
+      [
+        357,
+        "            sRGB /= std::numeric_limits<T>::max();"
+      ],
+      [
+        358,
+        "            *d++ = filament::math::float4(sRGBToLinear(sRGB), 1.0f);"
+      ],
+      [
+        371,
+        "            filament::math::float3 sRGB(p[0], p[1], p[2]);"
+      ],
+      [
+        372,
+        "            sRGB /= std::numeric_limits<T>::max();"
+      ],
+      [
+        373,
+        "            *d++ = sRGBToLinear(sRGB);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/libs/filabridge/include/filament/MaterialEnums.h",
+    "sha256": "6f6657940a2942d12dc2b0eb850748a8018304e668c3afe05e78cbbe4255bb95",
+    "matches": [
+      [
+        49,
+        "    UNLIT,               //!< no lighting applied, emissive possible"
+      ],
+      [
+        274,
+        "    EMISSIVE,                 //!< float4, all shading models"
+      ]
+    ]
+  },
+  {
+    "file": "filament/libs/gltfio/include/gltfio/MaterialProvider.h",
+    "sha256": "9c164b6774e65597da35f6af7e2babc3e727f785fa915ad06ac3afdf63cecd86",
+    "matches": [
+      [
+        56,
+        "    bool hasEmissiveTexture : 1;"
+      ],
+      [
+        82,
+        "    uint8_t emissiveUV;"
+      ]
+    ]
+  },
+  {
+    "file": "filament/libs/gltfio/src/MaterialProvider.cpp",
+    "sha256": "030b058136a8b33af595a19a324e201da5a88778ba4ca142a68e66a9507c98d6",
+    "matches": [
+      [
+        31,
+        "        (k1.hasEmissiveTexture == k2.hasEmissiveTexture) &&"
+      ],
+      [
+        46,
+        "        (k1.emissiveUV == k2.emissiveUV) &&"
+      ],
+      [
+        96,
+        "    if (key->hasEmissiveTexture && retval[key->emissiveUV] == UNUSED) {"
+      ],
+      [
+        98,
+        "            key->hasEmissiveTexture = false;"
+      ],
+      [
+        100,
+        "            retval[key->emissiveUV] = (UvSet) index++;"
+      ],
+      [
+        182,
+        "    const auto& emissiveUV = uvstrings[uvmap[config.emissiveUV]];"
+      ],
+      [
+        198,
+        "    replaceAll(\"${emissive}\", emissiveUV);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/shaders/src/surface_material_inputs.fs",
+    "sha256": "d415cdd6dd72e52297a110a8c362c029403100d76a83e86c2a42cefd710155ac",
+    "matches": [
+      [
+        32,
+        "    vec4  emissive;"
+      ],
+      [
+        150,
+        "    material.emissive = vec4(vec3(0.0), 1.0);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/shaders/src/surface_light_indirect.fs",
+    "sha256": "67d2c1e46ad0b102349d9cc31354ef21dfb49404bc21ab684ed63246c73e8028",
+    "matches": [
+      [
+        834,
+        "    // Note: iblLuminance is already premultiplied by the exposure"
+      ]
+    ]
+  },
+  {
+    "file": "filament/shaders/src/surface_light_punctual.fs",
+    "sha256": "39072944b271490e4dc00e2684952b5920433d6d3bfe238f79c64b03e9575f70",
+    "matches": [
+      [
+        149,
+        "    light.colorIntensity.w = computePreExposedIntensity(intensity, frameUniforms.exposure);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/shaders/src/surface_light_directional.fs",
+    "sha256": "858bbfe987b8254a1517fcdb9fc7b9141f6d257f8bb78b8756a8e7aeb8dbc928",
+    "matches": [
+      [
+        25,
+        "    // note: lightColorIntensity.w is always premultiplied by the exposure"
+      ],
+      [
+        126,
+        "            // note: colorIntensity.w is always premultiplied by the exposure"
+      ]
+    ]
+  },
+  {
+    "file": "filament/shaders/src/surface_shading_lit.fs",
+    "sha256": "3e9d1b0d55f65b487cd9c43a72079e5457d4abfbacc142d8cc4768e2512543df",
+    "matches": [
+      [
+        349,
+        "vec3 emissive(const MaterialInputs material, float alpha) {"
+      ],
+      [
+        350,
+        "#if defined(MATERIAL_HAS_EMISSIVE)"
+      ],
+      [
+        351,
+        "    highp vec4 emissive = material.emissive;"
+      ],
+      [
+        352,
+        "    highp float attenuation = mix(1.0, getExposure(), emissive.w);"
+      ],
+      [
+        356,
+        "    return emissive.rgb * attenuation;"
+      ],
+      [
+        370,
+        "    color.rgb += emissive(material, color.a);"
+      ]
+    ]
+  },
+  {
+    "file": "filament/shaders/src/surface_shading_unlit.fs",
+    "sha256": "935f9d58239123f2a5eaf19fbb605e7f5a8393cb751cf02c9056475469213c9d",
+    "matches": [
+      [
+        1,
+        "void addEmissive(const MaterialInputs material, inout vec4 color) {"
+      ],
+      [
+        2,
+        "#if defined(MATERIAL_HAS_EMISSIVE)"
+      ],
+      [
+        3,
+        "    highp vec4 emissive = material.emissive;"
+      ],
+      [
+        4,
+        "    highp float attenuation = mix(1.0, getExposure(), emissive.w);"
+      ],
+      [
+        8,
+        "    color.rgb += emissive.rgb * attenuation;"
+      ],
+      [
+        26,
+        " * emissive properties are taken into account:"
+      ],
+      [
+        28,
+        " * finalColor = baseColor + emissive"
+      ],
+      [
+        30,
+        " * The emissive factor is only applied if the fragment passes the optional"
+      ],
+      [
+        78,
+        "    addEmissive(material, color);"
+      ]
+    ]
+  }
+]

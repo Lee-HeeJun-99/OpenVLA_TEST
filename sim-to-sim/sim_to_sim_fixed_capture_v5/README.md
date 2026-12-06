@@ -1,0 +1,3 @@
+# Fixed Capture V5
+Run `bash sim_to_sim_fixed_capture_v5/run.sh` from the existing sim-to-sim workspace.
+V4 stopped before kinematic refresh because `/World/a0509` did not match an articulation. V5 tries the original robot prim path and discovers USD ArticulationRootAPI paths. It records candidates, failures, selected path, count and DOF state validation in `articulation_view.json` before attempting kinematic refresh. Original zero-tick, archived-pose, marker, and hash checks remain unchanged. No model/controller edits or extra dependencies. Runtime compatibility and kinematic refresh remain untested. Result: reports/alignment/fixed_capture_v5_<timestamp>_<pid>.tar.gz.

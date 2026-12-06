@@ -1,0 +1,281 @@
+{
+  "criteria": {
+    "arm_rmse_deg": 0.1,
+    "finger_max_tracking_mm": 0.5,
+    "finger_max_limit_violation_mm": 0.1,
+    "finger_max_speed_m_s": 0.21
+  },
+  "results": [
+    {
+      "mode": "baseline",
+      "hz": 60,
+      "steps": 492,
+      "warnings": 0,
+      "arm_rmse_deg": [
+        0.025062503925757495,
+        0.058853223209785734,
+        0.03376392363763946,
+        0.0326528542241965,
+        0.01585763021977947,
+        0.01585683966669897
+      ],
+      "finger_rmse_mm": [
+        1.9453975421757317,
+        0.24013792254864968
+      ],
+      "finger_max_tracking_mm": 34.54492584447745,
+      "finger_max_limit_violation_mm": 5.54492667897745,
+      "finger_max_speed_m_s": 2.0729243847747676,
+      "reaction_peak_N": 0.0,
+      "reaction_work_J": 0.0,
+      "reaction_positive_work_J": 0.0,
+      "reaction_active_steps": 0,
+      "constraint_iteration_failures": 0,
+      "actual_constraint_residual_m_s": 1.8729243847747676,
+      "trial_steps": 0,
+      "elapsed_wall_s": 2.735085481999704,
+      "screen_pass": false
+    },
+    {
+      "mode": "velocity",
+      "hz": 60,
+      "steps": 492,
+      "warnings": 0,
+      "arm_rmse_deg": [
+        0.025059909730800897,
+        0.058853226402142064,
+        0.033763925205626655,
+        0.03265282520356451,
+        0.015857629960572436,
+        0.015856847102402073
+      ],
+      "finger_rmse_mm": [
+        0.4919968289481978,
+        0.1742931356715631
+      ],
+      "finger_max_tracking_mm": 3.329714383411137,
+      "finger_max_limit_violation_mm": 0.24058568610396622,
+      "finger_max_speed_m_s": 0.20000000012274824,
+      "reaction_peak_N": 20389.641521020912,
+      "reaction_work_J": -86.94634418099,
+      "reaction_positive_work_J": 0.0,
+      "reaction_active_steps": 7,
+      "constraint_iteration_failures": 0,
+      "actual_constraint_residual_m_s": 1.2274822824842602e-10,
+      "trial_steps": 513,
+      "elapsed_wall_s": 2.701486448999276,
+      "screen_pass": false
+    },
+    {
+      "mode": "velocity",
+      "hz": 120,
+      "steps": 984,
+      "warnings": 0,
+      "arm_rmse_deg": [
+        0.020748368204846993,
+        0.05703067883487923,
+        0.030640943677786598,
+        0.029469722180553996,
+        0.007385561855761769,
+        0.007382323622787737
+      ],
+      "finger_rmse_mm": [
+        0.1892813364699709,
+        0.07097233615025658
+      ],
+      "finger_max_tracking_mm": 1.6661248194859997,
+      "finger_max_limit_violation_mm": 0.23191083731914763,
+      "finger_max_speed_m_s": 0.2000000000359824,
+      "reaction_peak_N": 20165.849778725533,
+      "reaction_work_J": -40.3488444423307,
+      "reaction_positive_work_J": 0.0,
+      "reaction_active_steps": 5,
+      "constraint_iteration_failures": 0,
+      "actual_constraint_residual_m_s": 3.5982383739252555e-11,
+      "trial_steps": 999,
+      "elapsed_wall_s": 2.631614800000534,
+      "screen_pass": false
+    },
+    {
+      "mode": "velocity",
+      "hz": 300,
+      "steps": 2460,
+      "warnings": 0,
+      "arm_rmse_deg": [
+        0.019609549634927743,
+        0.05659023740151175,
+        0.02987228357907094,
+        0.02869214661078981,
+        0.0030660786432068422,
+        0.003057608493274486
+      ],
+      "finger_rmse_mm": [
+        0.06416975842545515,
+        0.01110931746199143
+      ],
+      "finger_max_tracking_mm": 0.7059131023404781,
+      "finger_max_limit_violation_mm": 0.20876800976629123,
+      "finger_max_speed_m_s": 0.19999999999975246,
+      "reaction_peak_N": 19507.78088592854,
+      "reaction_work_J": -15.242899558529864,
+      "reaction_positive_work_J": 0.0,
+      "reaction_active_steps": 4,
+      "constraint_iteration_failures": 0,
+      "actual_constraint_residual_m_s": 0.0,
+      "trial_steps": 2472,
+      "elapsed_wall_s": 2.8558666610006185,
+      "screen_pass": false
+    },
+    {
+      "mode": "velocity",
+      "hz": 600,
+      "steps": 4920,
+      "warnings": 0,
+      "arm_rmse_deg": [
+        0.019438273956264,
+        0.056522957448992016,
+        0.0297591480920174,
+        0.02858022125137961,
+        0.001724425399393776,
+        0.001709124623847689
+      ],
+      "finger_rmse_mm": [
+        0.03587634203742289,
+        0.00933436371355913
+      ],
+      "finger_max_tracking_mm": 0.39819188366497255,
+      "finger_max_limit_violation_mm": 0.21627509624181096,
+      "finger_max_speed_m_s": 0.19999999999991086,
+      "reaction_peak_N": 18451.416321710418,
+      "reaction_work_J": -6.968110862246082,
+      "reaction_positive_work_J": 0.0,
+      "reaction_active_steps": 3,
+      "constraint_iteration_failures": 0,
+      "actual_constraint_residual_m_s": 0.0,
+      "trial_steps": 4929,
+      "elapsed_wall_s": 3.154063992999909,
+      "screen_pass": false
+    },
+    {
+      "mode": "velocity_position",
+      "hz": 60,
+      "steps": 492,
+      "warnings": 0,
+      "arm_rmse_deg": [
+        0.025059921471809906,
+        0.05885322640634179,
+        0.03376392520799748,
+        0.03265282512092028,
+        0.015857629960370007,
+        0.015856847102268007
+      ],
+      "finger_rmse_mm": [
+        0.49199679522384604,
+        0.1740763324148658
+      ],
+      "finger_max_tracking_mm": 3.3297143834023553,
+      "finger_max_limit_violation_mm": 0.10000000000000099,
+      "finger_max_speed_m_s": 0.20000000012274824,
+      "reaction_peak_N": 20389.641521020912,
+      "reaction_work_J": -86.94936179246439,
+      "reaction_positive_work_J": 0.0,
+      "reaction_active_steps": 8,
+      "constraint_iteration_failures": 0,
+      "actual_constraint_residual_m_s": 1.2274822824842602e-10,
+      "trial_steps": 516,
+      "elapsed_wall_s": 2.696762872000363,
+      "screen_pass": false
+    },
+    {
+      "mode": "velocity_position",
+      "hz": 120,
+      "steps": 984,
+      "warnings": 0,
+      "arm_rmse_deg": [
+        0.020748385572135663,
+        0.05703067861310852,
+        0.03064094356341896,
+        0.02946972208996079,
+        0.0073855618559379825,
+        0.007382323622472775
+      ],
+      "finger_rmse_mm": [
+        0.18928132914312024,
+        0.07081603642069388
+      ],
+      "finger_max_tracking_mm": 1.6661233635023849,
+      "finger_max_limit_violation_mm": 0.1000000000000005,
+      "finger_max_speed_m_s": 0.2000000000359824,
+      "reaction_peak_N": 20165.849778725533,
+      "reaction_work_J": -40.351220653754964,
+      "reaction_positive_work_J": 0.0,
+      "reaction_active_steps": 6,
+      "constraint_iteration_failures": 0,
+      "actual_constraint_residual_m_s": 3.5982383739252555e-11,
+      "trial_steps": 1002,
+      "elapsed_wall_s": 2.5788948159997744,
+      "screen_pass": false
+    },
+    {
+      "mode": "velocity_position",
+      "hz": 300,
+      "steps": 2460,
+      "warnings": 0,
+      "arm_rmse_deg": [
+        0.01960955152024246,
+        0.056590237251979564,
+        0.02987228350128211,
+        0.02869214652899275,
+        0.003066078643503075,
+        0.0030576084926082093
+      ],
+      "finger_rmse_mm": [
+        0.0641698270306487,
+        0.010615681624700049
+      ],
+      "finger_max_tracking_mm": 0.7059131023404781,
+      "finger_max_limit_violation_mm": 0.0999999999999983,
+      "finger_max_speed_m_s": 0.20000000000029736,
+      "reaction_peak_N": 19507.78088592854,
+      "reaction_work_J": -15.246961043567673,
+      "reaction_positive_work_J": 0.0,
+      "reaction_active_steps": 5,
+      "constraint_iteration_failures": 0,
+      "actual_constraint_residual_m_s": 2.9734548157023255e-13,
+      "trial_steps": 2475,
+      "elapsed_wall_s": 2.8908839209998405,
+      "screen_pass": false
+    },
+    {
+      "mode": "velocity_position",
+      "hz": 600,
+      "steps": 4920,
+      "warnings": 0,
+      "arm_rmse_deg": [
+        0.01943827290879913,
+        0.056522957311314896,
+        0.029759148020205718,
+        0.028580221165211268,
+        0.0017244253998578288,
+        0.0017091246226306493
+      ],
+      "finger_rmse_mm": [
+        0.03587631927834516,
+        0.008932006848511144
+      ],
+      "finger_max_tracking_mm": 0.39819188366497255,
+      "finger_max_limit_violation_mm": 0.10000000000000375,
+      "finger_max_speed_m_s": 0.20000000000022164,
+      "reaction_peak_N": 18451.416321710418,
+      "reaction_work_J": -6.974670385924333,
+      "reaction_positive_work_J": 6.407224098530987e-17,
+      "reaction_active_steps": 5,
+      "constraint_iteration_failures": 0,
+      "actual_constraint_residual_m_s": 2.2162827129079687e-13,
+      "trial_steps": 4935,
+      "elapsed_wall_s": 3.1788077109995356,
+      "screen_pass": false
+    }
+  ],
+  "note": "Experimental predictive generalized reaction force, not verified PhysX equivalence. No qpos/qvel overwrite after initialization. Baseline unconstrained predicted velocity array is a zero placeholder. Positive work and residuals must be inspected separately from screen_pass."
+}

@@ -1,0 +1,202 @@
+<mujoco model="isaac_aligned_candidate">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.016666666666666666" integrator="implicitfast" gravity="0 0 -9.81" />
+  <visual>
+    <global offwidth="1280" offheight="720" />
+    <map znear="0.05" zfar="100" />
+    <rgba haze=".75 .77 .8 1" />
+  </visual>
+  <statistic extent="1" />
+  <asset>
+    <mesh name="mesh_000" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_000.obj" />
+    <mesh name="mesh_001" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_001.obj" />
+    <mesh name="mesh_002" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_002.obj" />
+    <mesh name="mesh_003" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_003.obj" />
+    <mesh name="mesh_004" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_004.obj" />
+    <mesh name="mesh_005" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_005.obj" />
+    <mesh name="mesh_006" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_006.obj" />
+    <mesh name="mesh_007" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_007.obj" />
+    <mesh name="mesh_008" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_008.obj" />
+    <mesh name="mesh_009" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_009.obj" />
+    <mesh name="mesh_010" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_010.obj" />
+    <mesh name="mesh_011" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_011.obj" />
+    <mesh name="mesh_012" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_012.obj" />
+    <mesh name="mesh_013" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_013.obj" />
+    <mesh name="mesh_014" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_014.obj" />
+    <mesh name="mesh_015" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_015.obj" />
+    <mesh name="mesh_016" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_016.obj" />
+    <mesh name="mesh_017" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_017.obj" />
+    <mesh name="mesh_018" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_018.obj" />
+    <mesh name="mesh_019" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_019.obj" />
+    <mesh name="mesh_020" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_020.obj" />
+    <mesh name="mesh_021" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_021.obj" />
+    <mesh name="mesh_022" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_022.obj" />
+    <mesh name="mesh_023" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_023.obj" />
+    <mesh name="mesh_024" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_024.obj" />
+    <mesh name="mesh_025" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_025.obj" />
+    <mesh name="mesh_026" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_026.obj" />
+    <mesh name="mesh_027" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_027.obj" />
+    <mesh name="mesh_028" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_028.obj" />
+    <mesh name="mesh_029" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_029.obj" />
+    <mesh name="mesh_030" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_030.obj" />
+    <mesh name="mesh_031" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_031.obj" />
+    <mesh name="mesh_032" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_032.obj" />
+    <mesh name="mesh_033" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_033.obj" />
+    <mesh name="mesh_034" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_034.obj" />
+    <mesh name="mesh_035" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/20261204_102950_5533/meshes/mesh_035.obj" />
+    <mesh name="mesh_000_mat0" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_000_mat0.obj" />
+    <mesh name="mesh_000_mat1" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_000_mat1.obj" />
+    <mesh name="mesh_011_mat0" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_011_mat0.obj" />
+    <mesh name="mesh_011_mat1" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_011_mat1.obj" />
+    <mesh name="mesh_029_mat0" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_029_mat0.obj" />
+    <mesh name="mesh_029_mat1" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_029_mat1.obj" />
+    <mesh name="mesh_029_mat2" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_029_mat2.obj" />
+    <mesh name="mesh_029_mat3" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_029_mat3.obj" />
+    <mesh name="mesh_029_mat4" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_029_mat4.obj" />
+    <mesh name="mesh_029_mat5" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_029_mat5.obj" />
+    <mesh name="mesh_029_mat6" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_029_mat6.obj" />
+    <mesh name="mesh_029_mat7" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_029_mat7.obj" />
+    <mesh name="mesh_029_mat8" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_029_mat8.obj" />
+    <mesh name="mesh_029_mat9" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_029_mat9.obj" />
+    <mesh name="mesh_029_mat10" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_029_mat10.obj" />
+    <mesh name="mesh_032_mat0" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_032_mat0.obj" />
+    <mesh name="mesh_032_mat1" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_032_mat1.obj" />
+    <mesh name="mesh_032_mat2" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_032_mat2.obj" />
+    <mesh name="mesh_032_mat3" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_032_mat3.obj" />
+    <mesh name="mesh_034_mat0" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_034_mat0.obj" />
+    <mesh name="mesh_034_mat1" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_034_mat1.obj" />
+    <mesh name="mesh_034_mat2" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_034_mat2.obj" />
+    <mesh name="mesh_034_mat3" file="/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/assets/mujoco/aligned/visual_20261204_104203_6926/mesh_034_mat3.obj" />
+    <texture name="turf" type="2d" file="/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/textures/artificial_turf_albedo.png" />
+    <material name="turf" texture="turf" texrepeat="100 100" rgba=".20 .15 .24 1" specular="0.1" shininess="0.1" />
+    <texture name="oak" type="2d" file="/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/textures/table_beech_albedo.png" />
+    <material name="oak" texture="oak" texrepeat="1 1" rgba="0.83 0.44 0.44 1.0" specular="0.1" shininess="0.1" />
+    <texture name="sky" type="skybox" builtin="flat" rgb1=".75 .77 .8" width="64" height="64" />
+  </asset>
+  <worldbody>
+    <body name="base">
+      <body name="link_1" pos="0 0 0.979528009892" quat="1 0 0 0">
+        <inertial pos="-6.90000015311e-05 0.0244229994714 -0.0073750000447" quat="0.9940634 0.10870572 -0.004601753 -5.799401e-05" mass="3.7149999141693115" diaginertia="0.0189901702106 0.0135697899386 0.0170210395008" />
+        <joint name="joint_1" type="hinge" axis="0 0 1" range="-6.28319968825 6.28319968825" />
+        <body name="link_2" pos="0 0 0" quat="0.49989817 -0.5001018 -0.49999997 -0.49999997">
+          <inertial pos="0.20449000597 -1.2520999845e-17 0.132709994912" quat="0.99999905 0.0013970685 8.835844e-06 -0.0002177641" mass="6.836999893188477" diaginertia="0.0193989556283 0.256270080805 0.254420042038" />
+          <joint name="joint_2" type="hinge" axis="0 0 1" range="-6.28319968825 6.28319968825" />
+          <body name="link_3" pos="0.409000009298 0 0" quat="0.70703477 0 0 0.7071788">
+            <inertial pos="7.10000022082e-05 -0.00512300012633 0.0330090001225" quat="0.9989229 -0.04627362 -0.0015406708 0.0031013666" mass="2.7690000534057617" diaginertia="0.012525992468 0.0139119522646 0.00877465587109" />
+            <joint name="joint_3" type="hinge" axis="0 0 1" range="-2.79249990526 2.79249990526" />
+            <body name="link_4" pos="0 -0.36700001359 0" quat="0.70703477 0.7071788 0 0">
+              <inertial pos="-8.60000000102e-05 0.0863479971886 -0.0860309973359" quat="0.98357517 -0.18048318 0.00021311946 0.0023869176" mass="2.678999900817871" diaginertia="0.0560680814087 0.0528175011277 0.00763341877609" />
+              <joint name="joint_4" type="hinge" axis="0 0 1" range="-6.28319968825 6.28319968825" />
+              <body name="link_5" pos="0 0 0" quat="0.70703477 -0.7071788 0 0">
+                <inertial pos="9.10000017029e-05 -0.00645700003952 0.0154339997098" quat="0.9989609 0.045313656 0.0033462683 -0.003556486" mass="2.0510001182556152" diaginertia="0.00907877739519 0.00845555309206 0.0104695660993" />
+                <joint name="joint_5" type="hinge" axis="0 0 1" range="-6.28319968825 6.28319968825" />
+                <body name="link_6" pos="0 -0.123999997973 0" quat="0.70703477 0.7071788 0 0">
+                  <inertial pos="1.98320376512e-05 2.18495315494e-05 -0.0428725816309" quat="0.9999991 0.0008774796 -0.0011037946 -7.5024545e-05" mass="2.7730000019073486" diaginertia="0.0156511031091 0.016599200666 0.0125180752948" />
+                  <joint name="joint_6" type="hinge" axis="0 0 1" range="-6.28319968825 6.28319968825" />
+                  <body name="tool1_1" pos="0 0 0.00999999977648" quat="0.7071055 0 0 -0.7071081">
+                    <inertial pos="-3.30000002577e-05 3.60000012734e-05 -0.0494429990649" quat="0.99999344 -0.0022284728 -0.0019466736 0.002126692" mass="0.5" diaginertia="0.00865824054927 0.0068183420226 0.00807291548699" />
+                    <joint name="gripper_joint_1" type="slide" axis="1 0 0" range="-0.0289999991655 0" />
+                    <geom name="mesh_033" type="mesh" mesh="mesh_033" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+                    <geom name="mesh_032_mat0" type="mesh" mesh="mesh_032_mat0" contype="0" conaffinity="0" group="0" rgba="0.5295233130455017 0.5295233130455017 0.5295233130455017 1.0" density="0" />
+                    <geom name="mesh_032_mat1" type="mesh" mesh="mesh_032_mat1" contype="0" conaffinity="0" group="0" rgba="0.02028794027864933 0.014443540014326572 0.7991030812263489 1.0" density="0" />
+                    <geom name="mesh_032_mat2" type="mesh" mesh="mesh_032_mat2" contype="0" conaffinity="0" group="0" rgba="1.0 0.9764941930770874 0.953277587890625 1.0" density="0" />
+                    <geom name="mesh_032_mat3" type="mesh" mesh="mesh_032_mat3" contype="0" conaffinity="0" group="0" rgba="0.5295233130455017 0.5295233130455017 0.5295233130455017 1.0" density="0" />
+                  </body>
+                  <body name="tool1_2" pos="0 0 0.00999999977648" quat="0.7071055 0 0 -0.7071081">
+                    <inertial pos="-3.30000002577e-05 3.60000012734e-05 -0.0494429990649" quat="0.99999344 -0.0022284728 -0.0019466736 0.002126692" mass="0.5" diaginertia="0.00865824054927 0.0068183420226 0.00807291548699" />
+                    <joint name="gripper_joint_2" type="slide" axis="1 0 0" range="0 0.0289999991655" />
+                    <geom name="mesh_035" type="mesh" mesh="mesh_035" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+                    <geom name="mesh_034_mat0" type="mesh" mesh="mesh_034_mat0" contype="0" conaffinity="0" group="0" rgba="0.5295233130455017 0.5295233130455017 0.5295233130455017 1.0" density="0" />
+                    <geom name="mesh_034_mat1" type="mesh" mesh="mesh_034_mat1" contype="0" conaffinity="0" group="0" rgba="1.0 0.9764941930770874 0.953277587890625 1.0" density="0" />
+                    <geom name="mesh_034_mat2" type="mesh" mesh="mesh_034_mat2" contype="0" conaffinity="0" group="0" rgba="0.5295233130455017 0.5295233130455017 0.5295233130455017 1.0" density="0" />
+                    <geom name="mesh_034_mat3" type="mesh" mesh="mesh_034_mat3" contype="0" conaffinity="0" group="0" rgba="0.02028794027864933 0.014443540014326572 0.7991030812263489 1.0" density="0" />
+                  </body>
+                  <geom name="mesh_028" type="mesh" mesh="mesh_028" contype="0" conaffinity="0" group="0" rgba="0.6499999761581421 0.6499999761581421 0.6499999761581421 1.0" density="0" />
+                  <geom name="mesh_030" type="mesh" mesh="mesh_030" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+                  <geom name="mesh_031" type="mesh" mesh="mesh_031" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+                  <site name="tool0" pos="0 0 0.00999999977648" quat="0.707105517387 -3.14314420811e-22 -7.85047632438e-17 -0.707108044983" size=".001" rgba="0 0 0 0" />
+                  <camera name="left_Camera" pos="-0.108424838169 0.0602231812325 0.0748377479185" quat="-0.15304553225 -0.690344318278 0.69034678596 0.153046079321" fovy="70.99350614434516" />
+                  <camera name="right_Camera" pos="-0.108425248998 -0.0597768187668 0.0748377479185" quat="-0.15304553225 -0.690344318278 0.69034678596 0.153046079321" fovy="70.99350614434516" />
+                  <geom name="mesh_029_mat0" type="mesh" mesh="mesh_029_mat0" contype="0" conaffinity="0" group="0" rgba="0.800000011920929 0.800000011920929 0.800000011920929 1.0" density="0" />
+                  <geom name="mesh_029_mat1" type="mesh" mesh="mesh_029_mat1" contype="0" conaffinity="0" group="0" rgba="0.012663720175623894 0.012663720175623894 0.012663720175623894 1.0" density="0" />
+                  <geom name="mesh_029_mat2" type="mesh" mesh="mesh_029_mat2" contype="0" conaffinity="0" group="0" rgba="0.016988050192594528 0.016988050192594528 0.016988050192594528 1.0" density="0" />
+                  <geom name="mesh_029_mat3" type="mesh" mesh="mesh_029_mat3" contype="0" conaffinity="0" group="0" rgba="0.0 0.0009923740290105343 0.1332084983587265 1.0" density="0" />
+                  <geom name="mesh_029_mat4" type="mesh" mesh="mesh_029_mat4" contype="0" conaffinity="0" group="0" rgba="0.5234432220458984 0.5113977789878845 0.49950531125068665 1.0" density="0" />
+                  <geom name="mesh_029_mat5" type="mesh" mesh="mesh_029_mat5" contype="0" conaffinity="0" group="0" rgba="0.5295233130455017 0.5295233130455017 0.5295233130455017 1.0" density="0" />
+                  <geom name="mesh_029_mat6" type="mesh" mesh="mesh_029_mat6" contype="0" conaffinity="0" group="0" rgba="1.0 1.0 1.0 1.0" density="0" />
+                  <geom name="mesh_029_mat7" type="mesh" mesh="mesh_029_mat7" contype="0" conaffinity="0" group="0" rgba="0.800000011920929 0.800000011920929 0.800000011920929 1.0" density="0" />
+                  <geom name="mesh_029_mat8" type="mesh" mesh="mesh_029_mat8" contype="0" conaffinity="0" group="0" rgba="0.11193159967660904 0.11193250119686127 0.11193239688873291 1.0" density="0" />
+                  <geom name="mesh_029_mat9" type="mesh" mesh="mesh_029_mat9" contype="0" conaffinity="0" group="0" rgba="0.11193159967660904 0.11193250119686127 0.11193239688873291 1.0" density="0" />
+                  <geom name="mesh_029_mat10" type="mesh" mesh="mesh_029_mat10" contype="0" conaffinity="0" group="0" rgba="0.00834375899285078 0.00834375899285078 0.00834375899285078 1.0" density="0" />
+                </body>
+                <geom name="mesh_024" type="mesh" mesh="mesh_024" contype="0" conaffinity="0" group="0" rgba="0.6499999761581421 0.6499999761581421 0.6499999761581421 1.0" density="0" />
+                <geom name="mesh_025" type="mesh" mesh="mesh_025" contype="0" conaffinity="0" group="0" rgba="1.0 1.0 1.0 1.0" density="0" />
+                <geom name="mesh_026" type="mesh" mesh="mesh_026" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+                <geom name="mesh_027" type="mesh" mesh="mesh_027" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+              </body>
+              <geom name="mesh_020" type="mesh" mesh="mesh_020" contype="0" conaffinity="0" group="0" rgba="1.0 1.0 1.0 1.0" density="0" />
+              <geom name="mesh_021" type="mesh" mesh="mesh_021" contype="0" conaffinity="0" group="0" rgba="1.0 1.0 1.0 1.0" density="0" />
+              <geom name="mesh_022" type="mesh" mesh="mesh_022" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+              <geom name="mesh_023" type="mesh" mesh="mesh_023" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+            </body>
+            <geom name="mesh_016" type="mesh" mesh="mesh_016" contype="0" conaffinity="0" group="0" rgba="0.6499999761581421 0.6499999761581421 0.6499999761581421 1.0" density="0" />
+            <geom name="mesh_017" type="mesh" mesh="mesh_017" contype="0" conaffinity="0" group="0" rgba="1.0 1.0 1.0 1.0" density="0" />
+            <geom name="mesh_018" type="mesh" mesh="mesh_018" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+            <geom name="mesh_019" type="mesh" mesh="mesh_019" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+          </body>
+          <geom name="mesh_010" type="mesh" mesh="mesh_010" contype="0" conaffinity="0" group="0" rgba="1.0 1.0 1.0 1.0" density="0" />
+          <geom name="mesh_012" type="mesh" mesh="mesh_012" contype="0" conaffinity="0" group="0" rgba="1.0 1.0 1.0 1.0" density="0" />
+          <geom name="mesh_013" type="mesh" mesh="mesh_013" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+          <geom name="mesh_014" type="mesh" mesh="mesh_014" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+          <geom name="mesh_015" type="mesh" mesh="mesh_015" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+          <geom name="mesh_011_mat0" type="mesh" mesh="mesh_011_mat0" contype="0" conaffinity="0" group="0" rgba="0.800000011920929 0.800000011920929 0.800000011920929 1.0" density="0" />
+          <geom name="mesh_011_mat1" type="mesh" mesh="mesh_011_mat1" contype="0" conaffinity="0" group="0" rgba="1.0 1.0 1.0 1.0" density="0" />
+        </body>
+        <geom name="mesh_004" type="mesh" mesh="mesh_004" contype="0" conaffinity="0" group="0" rgba="0.6499999761581421 0.6499999761581421 0.6499999761581421 1.0" density="0" />
+        <geom name="mesh_005" type="mesh" mesh="mesh_005" contype="0" conaffinity="0" group="0" rgba="1.0 1.0 1.0 1.0" density="0" />
+        <geom name="mesh_006" type="mesh" mesh="mesh_006" contype="0" conaffinity="0" group="0" rgba="0.6499999761581421 0.6499999761581421 0.6499999761581421 1.0" density="0" />
+        <geom name="mesh_007" type="mesh" mesh="mesh_007" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+        <geom name="mesh_008" type="mesh" mesh="mesh_008" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+        <geom name="mesh_009" type="mesh" mesh="mesh_009" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+      </body>
+      <geom name="mesh_001" type="mesh" mesh="mesh_001" contype="0" conaffinity="0" group="0" rgba="0.4000000059604645 0.4000000059604645 0.4000000059604645 1.0" density="0" />
+      <geom name="mesh_002" type="mesh" mesh="mesh_002" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+      <geom name="mesh_003" type="mesh" mesh="mesh_003" contype="2" conaffinity="1" group="3" rgba="0.65 0.65 0.65 0" density="0" />
+      <geom name="mesh_000_mat0" type="mesh" mesh="mesh_000_mat0" contype="0" conaffinity="0" group="0" rgba="0.0 0.0 0.0 1.0" density="0" />
+      <geom name="mesh_000_mat1" type="mesh" mesh="mesh_000_mat1" contype="0" conaffinity="0" group="0" rgba="1.0 1.0 1.0 1.0" density="0" />
+    </body>
+    <geom name="Top" type="box" pos="0.620488119843 0.000488163954463 0.818029" quat="1 0 0 0" size="0.3 0.6 0.025" rgba="1 1 1 1" contype="1" conaffinity="3" material="oak" />
+    <geom name="LegFrontLeft" type="box" pos="0.390488119843 0.530488163954 0.3965145" quat="1 0 0 0" size="0.0325 0.0325 0.3965145" rgba="0.159999996424 0.180000007153 0.20000000298 1" contype="1" conaffinity="3" />
+    <geom name="LegFrontRight" type="box" pos="0.390488119843 -0.529511836045 0.3965145" quat="1 0 0 0" size="0.0325 0.0325 0.3965145" rgba="0.159999996424 0.180000007153 0.20000000298 1" contype="1" conaffinity="3" />
+    <geom name="LegBackLeft" type="box" pos="0.850488119843 0.530488163954 0.3965145" quat="1 0 0 0" size="0.0325 0.0325 0.3965145" rgba="0.159999996424 0.180000007153 0.20000000298 1" contype="1" conaffinity="3" />
+    <geom name="LegBackRight" type="box" pos="0.850488119843 -0.529511836045 0.3965145" quat="1 0 0 0" size="0.0325 0.0325 0.3965145" rgba="0.159999996424 0.180000007153 0.20000000298 1" contype="1" conaffinity="3" />
+    <body name="BlueCube" pos="0.62 0.000488163954463 0.861529" quat="1 0 0 0">
+      <freejoint name="BlueCube_free" />
+      <geom type="box" size="0.0175 0.0175 0.0175" mass="0.15000000596046448" rgba="0.0399999991059 0.180000007153 0.899999976158 1" contype="1" conaffinity="3" />
+    </body>
+    <body name="YellowCube" pos="0.5 -0.179511836046 0.861529" quat="1 0 0 0">
+      <freejoint name="YellowCube_free" />
+      <geom type="box" size="0.0175 0.0175 0.0175" mass="0.15000000596046448" rgba="0.949999988079 0.72000002861 0.0299999993294 1" contype="1" conaffinity="3" />
+    </body>
+    <body name="Cube_7cm" pos="0.5 0.180488163954 0.861529" quat="1 0 0 0">
+      <freejoint name="Cube_7cm_free" />
+      <geom type="box" size="0.0175 0.0175 0.0175" mass="0.15000000596046448" rgba="0.850000023842 0.0799999982119 0.0399999991059 1" contype="1" conaffinity="3" />
+    </body>
+    <geom name="floor" type="plane" size="25 25 .1" rgba="1 1 1 1" contype="1" conaffinity="3" material="turf" />
+    <light pos="0 0 3" dir="0.6125710384338148 0.27128067940940276 -0.7424038765061041" directional="true" diffuse="1 .94 .84" ambient=".25 .27 .3" castshadow="true" />
+  </worldbody>
+  <actuator>
+    <position name="joint_1_position" joint="joint_1" kp="100" kv="10" ctrlrange="-6.28319968825 6.28319968825" />
+    <position name="joint_2_position" joint="joint_2" kp="100" kv="10" ctrlrange="-6.28319968825 6.28319968825" />
+    <position name="joint_3_position" joint="joint_3" kp="100" kv="10" ctrlrange="-2.79249990526 2.79249990526" />
+    <position name="joint_4_position" joint="joint_4" kp="100" kv="10" ctrlrange="-6.28319968825 6.28319968825" />
+    <position name="joint_5_position" joint="joint_5" kp="100" kv="10" ctrlrange="-6.28319968825 6.28319968825" />
+    <position name="joint_6_position" joint="joint_6" kp="100" kv="10" ctrlrange="-6.28319968825 6.28319968825" />
+    <position name="gripper_joint_1_position" joint="gripper_joint_1" kp="100" kv="10" ctrlrange="-0.0289999991655 0" />
+    <position name="gripper_joint_2_position" joint="gripper_joint_2" kp="100" kv="10" ctrlrange="0 0.0289999991655" />
+  </actuator>
+  <contact />
+  <keyframe>
+    <key name="home" qpos="-3.18584752083 -0.0184738114476 -0.715305566788 0.0218860581517 -1.98104774952 -3.11541707813 0 0 0.62 0.000488163954463 0.861529 1 0 0 0 0.5 -0.179511836046 0.861529 1 0 0 0 0.5 0.180488163954 0.861529 1 0 0 0" ctrl="-3.18584752083 -0.0184738114476 -0.715305566788 0.0218860581517 -1.98104774952 -3.11541707813 0 0" />
+  </keyframe>
+</mujoco>

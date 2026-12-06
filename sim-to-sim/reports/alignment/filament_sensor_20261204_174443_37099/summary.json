@@ -1,0 +1,46 @@
+{
+  "frames": 100,
+  "visible": 0,
+  "projection_rmse_px": null,
+  "projection_max_px": null,
+  "max_schedule_error_s": 7.336353746723034e-13,
+  "max_reference_clock_error_s": 5.163245013761752e-07,
+  "render_wall_mean_s": 3.9390722796201225,
+  "render_wall_p95_s": 3.9783076190526114,
+  "render_wall_total_s": 393.90722796201226,
+  "unique_rgb": 100,
+  "lag_scan": [
+    {
+      "lag_frames": -2,
+      "count": 0,
+      "rmse_px": null
+    },
+    {
+      "lag_frames": -1,
+      "count": 0,
+      "rmse_px": null
+    },
+    {
+      "lag_frames": 0,
+      "count": 0,
+      "rmse_px": null
+    },
+    {
+      "lag_frames": 1,
+      "count": 0,
+      "rmse_px": null
+    },
+    {
+      "lag_frames": 2,
+      "count": 0,
+      "rmse_px": null
+    }
+  ],
+  "clock_pass": true,
+  "notes": [
+    "Offline snapshot replay; not a persistent renderer or real-time 10Hz proof.",
+    "Marker threshold may fail with dark PBR; inspect images before concluding latency.",
+    "100 samples at 0 through 9.9 seconds.",
+    "No controller gains changed."
+  ]
+}

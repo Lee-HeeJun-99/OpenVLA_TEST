@@ -1,0 +1,122 @@
+{
+  "stable_reference_count": 8,
+  "excluded_unstable": 6,
+  "expected_outputs": 96,
+  "actual_outputs": 96,
+  "errors": [],
+  "summary": {
+    "tint": {
+      "left_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.0973140744601979,
+        "worst_rgb_mae": 0.10757027420343138,
+        "global_threshold_pass": 5,
+        "mean_table_roi_mae": 0.06619070090499579,
+        "table_roi_count": 8
+      },
+      "right_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.07935884793599446,
+        "worst_rgb_mae": 0.08534509995404412,
+        "global_threshold_pass": 8,
+        "mean_table_roi_mae": 0.06697847328934016,
+        "table_roi_count": 8
+      }
+    },
+    "table_raw": {
+      "left_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.16660350350772635,
+        "worst_rgb_mae": 0.20029389624502145,
+        "global_threshold_pass": 0,
+        "mean_table_roi_mae": 0.18178393981036017,
+        "table_roi_count": 8
+      },
+      "right_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.15357942955166687,
+        "worst_rgb_mae": 0.18855884028416053,
+        "global_threshold_pass": 0,
+        "mean_table_roi_mae": 0.18265426112156288,
+        "table_roi_count": 8
+      }
+    },
+    "floor_raw": {
+      "left_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.11119495653638653,
+        "worst_rgb_mae": 0.12784247304878982,
+        "global_threshold_pass": 1,
+        "mean_table_roi_mae": 0.06630155479206759,
+        "table_roi_count": 8
+      },
+      "right_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.09910275421890558,
+        "worst_rgb_mae": 0.1176900676652497,
+        "global_threshold_pass": 3,
+        "mean_table_roi_mae": 0.06708741982777913,
+        "table_roi_count": 8
+      }
+    },
+    "cube_raw": {
+      "left_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.09840199807110955,
+        "worst_rgb_mae": 0.1095161662382238,
+        "global_threshold_pass": 5,
+        "mean_table_roi_mae": 0.06619076915815765,
+        "table_roi_count": 8
+      },
+      "right_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.08037193242241354,
+        "worst_rgb_mae": 0.08587445277793734,
+        "global_threshold_pass": 8,
+        "mean_table_roi_mae": 0.0669785177006441,
+        "table_roi_count": 8
+      }
+    },
+    "robot_raw": {
+      "left_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.10412376347710105,
+        "worst_rgb_mae": 0.11474902583103554,
+        "global_threshold_pass": 2,
+        "mean_table_roi_mae": 0.07091558680814855,
+        "table_roi_count": 8
+      },
+      "right_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.08338873620126762,
+        "worst_rgb_mae": 0.09154218785903033,
+        "global_threshold_pass": 8,
+        "mean_table_roi_mae": 0.06962703302794812,
+        "table_roi_count": 8
+      }
+    },
+    "tint_aces": {
+      "left_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.12721664391311946,
+        "worst_rgb_mae": 0.1500489777209712,
+        "global_threshold_pass": 0,
+        "mean_table_roi_mae": 0.0956203815983791,
+        "table_roi_count": 8
+      },
+      "right_Camera": {
+        "count": 8,
+        "mean_rgb_mae": 0.10556919714983772,
+        "worst_rgb_mae": 0.11655546450147442,
+        "global_threshold_pass": 2,
+        "mean_table_roi_mae": 0.0963416062149347,
+        "table_roi_count": 8
+      }
+    }
+  },
+  "tint_prior_exact": true,
+  "approved_for_production": false,
+  "physical_unit_equivalence": false,
+  "scope": "Stable archived state replay only. ROI is geometric; actual occlusion and HDR of new variants not verified. No candidate auto-selected.",
+  "complete": true
+}

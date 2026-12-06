@@ -1,0 +1,104 @@
+isaac 0
+mujoco 0
+{
+  "isaac": {
+    "frames": 100,
+    "visible": 100,
+    "joint1_span_deg": 7.9892910551841325,
+    "max_schedule_error_s": 5.163252350115499e-07,
+    "max_interval_error_s": 5.2154064122955646e-09,
+    "projection_rmse_px": 1.1769256947028908,
+    "projection_max_px": 1.6757545319988236,
+    "offset_corrected_rmse_px": 0.5532889006835555,
+    "marker_motion_span_px": 220.22715545545242,
+    "fresh_metadata": 100,
+    "lag_scan": [
+      {
+        "ticks": 0,
+        "count": 100,
+        "rmse_px": 1.1769256947028908
+      },
+      {
+        "ticks": 1,
+        "count": 100,
+        "rmse_px": 2.327872657813678
+      },
+      {
+        "ticks": 2,
+        "count": 100,
+        "rmse_px": 4.183402750553531
+      },
+      {
+        "ticks": 3,
+        "count": 100,
+        "rmse_px": 6.123049468235467
+      },
+      {
+        "ticks": 4,
+        "count": 100,
+        "rmse_px": 8.091464468616845
+      },
+      {
+        "ticks": 5,
+        "count": 100,
+        "rmse_px": 10.073395230046264
+      },
+      {
+        "ticks": 6,
+        "count": 100,
+        "rmse_px": 12.054305193372487
+      },
+      {
+        "ticks": 7,
+        "count": 100,
+        "rmse_px": 14.00824234812562
+      },
+      {
+        "ticks": 8,
+        "count": 100,
+        "rmse_px": 15.968167155953633
+      },
+      {
+        "ticks": 9,
+        "count": 100,
+        "rmse_px": 17.915774696897216
+      },
+      {
+        "ticks": 10,
+        "count": 100,
+        "rmse_px": 19.870689770277533
+      },
+      {
+        "ticks": 11,
+        "count": 100,
+        "rmse_px": 21.826482903267365
+      },
+      {
+        "ticks": 12,
+        "count": 100,
+        "rmse_px": 23.77279097812841
+      }
+    ]
+  },
+  "mujoco": {
+    "frames": 100,
+    "visible": 100,
+    "joint1_span_deg": 2.888327391147223,
+    "max_schedule_error_s": 7.336353746723034e-13,
+    "max_interval_error_s": 1.5626389071599078e-14,
+    "projection_rmse_px": 1.3812531784280266,
+    "projection_max_px": 1.9392369812148162,
+    "offset_corrected_rmse_px": 0.6045359868435952,
+    "marker_motion_span_px": 115.43396380615195,
+    "fresh_metadata": null,
+    "lag_scan": []
+  },
+  "max_relative_time_error_s": 5.163245013761752e-07,
+  "clock_pass": true,
+  "notes": [
+    "Projection residual is an indirect moving-state check, not exact exposure proof.",
+    "Fixed world marker is placed independently in each simulator; do not compare RGB or motion between engines.",
+    "No gains changed. MuJoCo uses held 60 Hz target with 600 Hz physics.",
+    "Raw projection errors may include calibration, scene transform or segmentation bias. Review lag scan and motion span before declaring sync."
+  ]
+}

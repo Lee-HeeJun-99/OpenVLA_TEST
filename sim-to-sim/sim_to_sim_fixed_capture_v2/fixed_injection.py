@@ -1,0 +1,90 @@
+import os as _os, json as _json, hashlib as _hash
+from pathlib import Path as _Path
+from pxr import Usd as _Usd, UsdGeom as _UG
+from PIL import Image as _Image
+import omni.physx as _px
+import omni.replicator.core as _rep
+from pxr import Gf as _Gf
+_o=_Path(_os.environ['RESPONSE_DIR']); _requests=_json.loads((_o/'requested.json').read_text()); _results=[]
+_names=[f'joint_{i}' for i in range(1,7)]+['gripper_joint_1','gripper_joint_2']
+_ix=np.array([list(robot.dof_names).index(n) for n in _names],dtype=np.int64)
+_cubes={'red':'Cube_7cm','yellow':'YellowCube','blue':'BlueCube'}
+_map={str(getattr(c,'prim_path',getattr(c,'_prim_path',''))):c for c in cameras.values()}
+_cp={n:'/World/a0509/link_6/tool0/'+n for n in ('left_Camera','right_Camera')}
+assert all(p in _map for p in _cp.values()),list(_map)
+_paths={}
+for _n in ['base']+[f'link_{i}' for i in range(1,7)]+['tool1_1','tool1_2','tool0','Top','LegFrontLeft','LegFrontRight','LegBackLeft','LegBackRight']:
+    _found=[str(p.GetPath()) for p in stage.Traverse() if p.GetName()==_n and (_n in ('Top','LegFrontLeft','LegFrontRight','LegBackLeft','LegBackRight') or str(p.GetPath()).startswith('/World/a0509/'))]
+    assert len(_found)==1,(_n,_found); _paths[_n]=_found[0]
+_paths.update(_cp)
+def _matrix(p): return np.asarray(_UG.XformCache(_Usd.TimeCode.Default()).GetLocalToWorldTransform(stage.GetPrimAtPath(p))).T.tolist()
+def _state():
+    return dict(qpos=np.asarray(robot.get_joint_positions())[_ix].tolist(),qvel=np.asarray(robot.get_joint_velocities())[_ix].tolist(),objects={n:[np.asarray(x).tolist() for x in runtime.target_cubes[c].get_world_pose()] for c,n in _cubes.items()},matrices={n:_matrix(p) for n,p in _paths.items()})
+_ticks=[]; _sub=_px.get_physx_interface().subscribe_physics_step_events(lambda dt:_ticks.append(float(dt)))
+timeline.pause(); _t=float(timeline.get_current_time()); _initial=_state()
+_ann={}; _diag=[]
+_marker='/World/S2SFixedCaptureDiagnosticMarker'
+assert not stage.GetPrimAtPath(_marker).IsValid()
+with _Usd.EditContext(stage,stage.GetSessionLayer()):
+    _sphere=_UG.Sphere.Define(stage,_marker); _sphere.CreateRadiusAttr(.008); _sphere.CreateDisplayColorAttr([_Gf.Vec3f(1.,0.,1.)]); _op=_UG.Xformable(_sphere).AddTranslateOp(); _sphere.MakeInvisible()
+def _render():
+    _rep.orchestrator.step(rt_subframes=4,delta_time=0.0,pause_timeline=True)
+    assert len(_ticks)==0 and abs(float(timeline.get_current_time())-_t)<1e-9, ('Physics/time advanced',len(_ticks),float(timeline.get_current_time()),_t)
+def _rgb(n):
+    a=np.asarray(_ann[n].get_data()); assert a.dtype==np.uint8 and a.ndim==3 and a.shape[:2]==(720,1280) and a.shape[2]>=3, (n,a.shape,a.dtype)
+    return np.ascontiguousarray(a[:,:,:3]).copy()
+def _log(): (_o/'capture_diagnostics.json').write_text(_json.dumps(_diag,indent=2,allow_nan=False))
+try:
+    for _n,_p in _cp.items():
+        _products=[]
+        for _prim in stage.Traverse():
+            if _prim.GetTypeName()=='RenderProduct':
+                _rel=_prim.GetRelationship('camera')
+                if _rel and str(_p) in [str(x) for x in _rel.GetTargets()]:
+                    _res=_prim.GetAttribute('resolution').Get()
+                    if _res is not None and tuple(_res)==(1280,720): _products.append(str(_prim.GetPath()))
+        # Prefer the product owned by the original camera wrapper; otherwise require uniqueness.
+        _c=_map[_p]; _rp=getattr(_c,'_render_product_path',None)
+        if callable(getattr(_c,'get_render_product_path',None)): _rp=_c.get_render_product_path()
+        _rp=str(_rp)
+        if _rp not in _products:
+            assert len(_products)==1, (_n,'Ambiguous render products',_products,_rp)
+            _rp=_products[0]
+        _ann[_n]=_rep.AnnotatorRegistry.get_annotator('rgb'); _ann[_n].attach([_rp]); _diag.append(dict(camera=_n,product=_rp)); _log()
+    for _req in _requests:
+        _s=_req['state']; _dir=_o/'fresh'/(_req['task']+'_'+_req['phase']); _dir.mkdir(parents=True)
+        robot.set_joint_positions(np.asarray(_s['qpos']),joint_indices=_ix); robot.set_joint_velocities(np.zeros(8),joint_indices=_ix)
+        for _c,_n in _cubes.items():
+            _p,_q=_s['objects'][_n]; runtime.target_cubes[_c].set_world_pose(position=np.asarray(_p),orientation=np.asarray(_q))
+        _pre=_state(); _render(); _clean={n:_rgb(n) for n in _cp}; _proof={}
+        for _n,_p in _cp.items():
+            _K=np.asarray(_map[_p].get_intrinsics_matrix()); _u,_v=640,360; _z=.25
+            _point=(np.asarray(_matrix(_p))@np.array([(_u-_K[0,2])*_z/_K[0,0],-(_v-_K[1,2])*_z/_K[1,1],-_z,1.]))[:3]
+            with _Usd.EditContext(stage,stage.GetSessionLayer()): _op.Set(_Gf.Vec3d(*map(float,_point))); _sphere.MakeVisible()
+            _render(); _marked=_rgb(_n); _Image.fromarray(_marked).save(_dir/(_n+'_diagnostic_marker.png'))
+            with _Usd.EditContext(stage,stage.GetSessionLayer()): _sphere.MakeInvisible()
+            _render(); _after=_rgb(_n)
+            _delta=np.max(np.abs(_marked.astype(float)-_after.astype(float)),axis=2); _roi=_delta[300:420,580:700]; _base=np.max(np.abs(_clean[_n].astype(float)-_after.astype(float)),axis=2)
+            _metric=dict(camera=_n,pose=_dir.name,marker_changed_pixels=int((_roi>40).sum()),clean_repeat_mae=float(_base.mean()/255),clean_repeat_roi_mae=float(_base[300:420,580:700].mean()/255),physics_ticks=len(_ticks))
+            _diag.append(_metric); _log(); _Image.fromarray(_after).save(_dir/(_n+'_diagnostic_clean.png'))
+            assert _metric['marker_changed_pixels']>=25 and _metric['clean_repeat_mae']<=.02 and _metric['clean_repeat_roi_mae']<=.02, ('Marker render evidence insufficient',_metric)
+            _proof[_n]=_metric
+        _render(); _final={n:_rgb(n) for n in _cp}
+        _post=_state(); assert len(_ticks)==0 and float(timeline.get_current_time())==_t,('Unexpected physics advancement',len(_ticks))
+        assert np.max(np.abs(np.asarray(_post['qpos'])-np.asarray(_s['qpos'])))<=1e-5, 'Requested joint state not applied'
+        assert np.max(np.abs(np.asarray(_pre['qpos'])-np.asarray(_post['qpos'])))<=1e-7, 'Joint state changed'
+        for _n,(_p,_q) in _s['objects'].items():
+            _pp,_qq=_post['objects'][_n]; assert np.linalg.norm(np.asarray(_pp)-_p)<=1e-5 and abs(np.dot(_qq,_q))>=1-1e-5,('Object pose mismatch',_n)
+        _rec=dict(task=_req['task'],phase=_req['phase'],state=_post,physics_ticks=0,views={},archived_stable=_req['archived_stable'])
+        for _n,_p in _cp.items():
+            _cam=_map[_p]; _stamp=str(_cam.get_current_frame().get('rendering_frame')); _a=_final[_n]; assert np.abs(_a.astype(float)-_clean[_n].astype(float)).mean()/255<=.02, 'Final clean image differs'; assert _a.dtype==np.uint8 and _a.shape[:2]==(720,1280) and _a.shape[2]>=3
+            _a=np.ascontiguousarray(_a[:,:,:3]); _fn=_dir/(_n+'.png'); _Image.fromarray(_a).save(_fn)
+            _pr=stage.GetPrimAtPath(_p); _uc=_UG.Camera(_pr)
+            _rec['views'][_n]=dict(image=str(_fn.relative_to(_o)),sha256=_hash.sha256(_a.tobytes()).hexdigest(),K=np.asarray(_cam.get_intrinsics_matrix()).tolist(),rendering_frame=_stamp,clipping_range=list(_uc.GetClippingRangeAttr().Get()),depth_available=False, freshness_proof=_proof[_n], source="direct_replicator_rgb", wrapper_stamp_diagnostic_only=True)
+        _results.append(_rec); (_o/'fresh_capture.json').write_text(_json.dumps(_results,indent=2,allow_nan=False)); print('FIXED',_req['task'],_req['phase'],flush=True)
+finally:
+    for _a in _ann.values(): _a.detach()
+    with _Usd.EditContext(stage,stage.GetSessionLayer()): stage.RemovePrim(_marker)
+    _sub=None
+    # No USD save. This process is disposable; leave timeline paused.
+assert len(_results)==9

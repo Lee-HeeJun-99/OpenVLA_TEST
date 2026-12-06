@@ -1,0 +1,2013 @@
+{
+  "note": "Static replay, zero physics steps. Base applied per snapshot; no permanent model change. Native renderer RGB; no color fitting. Table pose audited, not altered. Same-image control tests metric code only.",
+  "complete": false,
+  "samples": [
+    {
+      "phase": "settle",
+      "time": 2.0000001043081284,
+      "capture_quality": {
+        "stable_window_pass": false,
+        "window_s": 0.18333334289491177,
+        "arm_range_deg": 0.0013250566989824737,
+        "finger_range_mm": 0.002863374447770184,
+        "object_position_mm": {
+          "Cube_7cm": 1.4901161193847656e-05,
+          "YellowCube": 1.4901161193847656e-05,
+          "BlueCube": 1.9208528101444244e-06
+        },
+        "object_rotation_deg": {
+          "Cube_7cm": 5.053878465470131e-05,
+          "YellowCube": 4.130005916871033e-05,
+          "BlueCube": 4.058793579644416e-05
+        },
+        "matrix_position_mm": {
+          "base": 0.44928708211784174,
+          "tool0": 0.7462892017749313,
+          "left_Camera": 0.7753656296525022,
+          "right_Camera": 0.7908954157951149,
+          "Top": 0.0,
+          "LegFrontLeft": 0.0,
+          "LegFrontRight": 0.0,
+          "LegBackLeft": 0.0,
+          "LegBackRight": 0.0
+        },
+        "matrix_rotation_deg": {
+          "base": 0.0222158992782603,
+          "tool0": 0.022119556560068837,
+          "left_Camera": 0.022119556560068837,
+          "right_Camera": 0.022119556560068837,
+          "Top": 0.0,
+          "LegFrontLeft": 0.0,
+          "LegFrontRight": 0.0,
+          "LegBackLeft": 0.0,
+          "LegBackRight": 0.0
+        },
+        "exact_render_state_sync_verified": false
+      },
+      "base_before": {
+        "position_mm": 0.4154818408664449,
+        "rotation_deg": 0.0358615433590332
+      },
+      "base_after": {
+        "position_mm": 0.0,
+        "rotation_deg": 0.0
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 1.2074182697257333e-06
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 1.2074182697257333e-06
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "cameras": {
+        "left_Camera": {
+          "mask_audit": {
+            "classes": {
+              "background": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 191691,
+                "intersection_pixels": 0,
+                "iou": 0.0,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "robot": {
+                "isaac_pixels": 42901,
+                "mujoco_pixels": 43190,
+                "intersection_pixels": 42894,
+                "iou": 0.9929856240016668,
+                "rgb_mae_overlap": 0.17689673602581024,
+                "rgb_mae_overlap_channels": [
+                  0.16301313042640686,
+                  0.17492245137691498,
+                  0.19290918111801147
+                ]
+              },
+              "gripper": {
+                "isaac_pixels": 26470,
+                "mujoco_pixels": 26270,
+                "intersection_pixels": 26256,
+                "iou": 0.991391028545537,
+                "rgb_mae_overlap": 0.16861994564533234,
+                "rgb_mae_overlap_channels": [
+                  0.1609678715467453,
+                  0.17115890979766846,
+                  0.17374832928180695
+                ]
+              },
+              "table_top": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "table_legs": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "floor": {
+                "isaac_pixels": 660474,
+                "mujoco_pixels": 660449,
+                "intersection_pixels": 660368,
+                "iou": 0.9997169047240578,
+                "rgb_mae_overlap": 0.08418955653905869,
+                "rgb_mae_overlap_channels": [
+                  0.08427375555038452,
+                  0.054319363087415695,
+                  0.11355196684598923
+                ]
+              },
+              "red": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "yellow": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "blue": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "unknown": {
+                "isaac_pixels": 191755,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": 0.0,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              }
+            },
+            "isaac_id_mapping": {
+              "0": {
+                "label": "missing",
+                "class": "unknown",
+                "pixels": 191755
+              },
+              "12": {
+                "label": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 14153
+              },
+              "13": {
+                "label": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 12317
+              },
+              "26": {
+                "label": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh",
+                "class": "robot",
+                "pixels": 42901
+              },
+              "27": {
+                "label": "/World/GroundPlane/CollisionMesh",
+                "class": "floor",
+                "pixels": 660474
+              }
+            },
+            "known_fraction": 0.7919325086805555,
+            "same_class_fraction": 0.7915776909722222,
+            "different_class_fraction": 0.00035481770833333334,
+            "mae_same_class": 0.09267924726009369,
+            "mae_different_class": 0.24284544587135315,
+            "mapping_review_required": true,
+            "exact_rgb_mask_sync_verified": false
+          },
+          "pose": {
+            "position_mm": 0.0003886003631972931,
+            "rotation_deg": 1.6946922994434602e-05
+          },
+          "rgb": {
+            "mae": 0.07518602487291214,
+            "mae_rgb": [
+              0.07538839528891435,
+              0.0538529837284462,
+              0.09631669560220651
+            ],
+            "rmse": 0.09733730476203263,
+            "psnr_db": 20.23441366794892,
+            "mean_rgb_isaac": [
+              0.34377086737701656,
+              0.4681078176113756,
+              0.3255906692555232
+            ],
+            "mean_rgb_mujoco": [
+              0.2737810202175823,
+              0.42390122888826504,
+              0.23311292382286775
+            ],
+            "exact_pixel_fraction": 2.170138888888889e-06
+          },
+          "same_image_control": {
+            "mae": 0.0,
+            "mae_rgb": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rmse": 0.0,
+            "psnr_db": null,
+            "mean_rgb_isaac": [
+              0.34377086737701656,
+              0.4681078176113756,
+              0.3255906692555232
+            ],
+            "mean_rgb_mujoco": [
+              0.34377086737701656,
+              0.4681078176113756,
+              0.3255906692555232
+            ],
+            "exact_pixel_fraction": 1.0
+          },
+          "fovy_deg": 70.99350614434516
+        },
+        "right_Camera": {
+          "mask_audit": {
+            "classes": {
+              "background": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 191587,
+                "intersection_pixels": 0,
+                "iou": 0.0,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "robot": {
+                "isaac_pixels": 42870,
+                "mujoco_pixels": 43168,
+                "intersection_pixels": 42866,
+                "iou": 0.9929120726396738,
+                "rgb_mae_overlap": 0.17375344038009644,
+                "rgb_mae_overlap_channels": [
+                  0.16076743602752686,
+                  0.17177322506904602,
+                  0.18889620900154114
+                ]
+              },
+              "gripper": {
+                "isaac_pixels": 26387,
+                "mujoco_pixels": 26176,
+                "intersection_pixels": 26141,
+                "iou": 0.9893649231700855,
+                "rgb_mae_overlap": 0.2026044875383377,
+                "rgb_mae_overlap_channels": [
+                  0.20651961863040924,
+                  0.2117277979850769,
+                  0.18958288431167603
+                ]
+              },
+              "table_top": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "table_legs": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "floor": {
+                "isaac_pixels": 660692,
+                "mujoco_pixels": 660669,
+                "intersection_pixels": 660556,
+                "iou": 0.9996231868705594,
+                "rgb_mae_overlap": 0.08449600636959076,
+                "rgb_mae_overlap_channels": [
+                  0.08490320295095444,
+                  0.0538988821208477,
+                  0.11426246911287308
+                ]
+              },
+              "red": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "yellow": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "blue": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "unknown": {
+                "isaac_pixels": 191651,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": 0.0,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              }
+            },
+            "isaac_id_mapping": {
+              "0": {
+                "label": "missing",
+                "class": "unknown",
+                "pixels": 191651
+              },
+              "12": {
+                "label": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 12263
+              },
+              "13": {
+                "label": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 14124
+              },
+              "26": {
+                "label": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh",
+                "class": "robot",
+                "pixels": 42870
+              },
+              "27": {
+                "label": "/World/GroundPlane/CollisionMesh",
+                "class": "floor",
+                "pixels": 660692
+              }
+            },
+            "known_fraction": 0.7920453559027778,
+            "same_class_fraction": 0.7916265190972223,
+            "different_class_fraction": 0.00041883680555555554,
+            "mae_same_class": 0.09397231787443161,
+            "mae_different_class": 0.22729861736297607,
+            "mapping_review_required": true,
+            "exact_rgb_mask_sync_verified": false
+          },
+          "pose": {
+            "position_mm": 0.00039245005207279413,
+            "rotation_deg": 1.6946922994434602e-05
+          },
+          "rgb": {
+            "mae": 0.07645315620461142,
+            "mae_rgb": [
+              0.07764940342479623,
+              0.054616864106986934,
+              0.09709320108278148
+            ],
+            "rmse": 0.09931109192384828,
+            "psnr_db": 20.060044860444883,
+            "mean_rgb_isaac": [
+              0.3501473822192592,
+              0.47482328687210396,
+              0.33055792143493223
+            ],
+            "mean_rgb_mujoco": [
+              0.2820951499493903,
+              0.43465350540653946,
+              0.24119107860910305
+            ],
+            "exact_pixel_fraction": 0.0
+          },
+          "same_image_control": {
+            "mae": 0.0,
+            "mae_rgb": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rmse": 0.0,
+            "psnr_db": null,
+            "mean_rgb_isaac": [
+              0.3501473822192592,
+              0.47482328687210396,
+              0.33055792143493223
+            ],
+            "mean_rgb_mujoco": [
+              0.3501473822192592,
+              0.47482328687210396,
+              0.33055792143493223
+            ],
+            "exact_pixel_fraction": 1.0
+          },
+          "fovy_deg": 70.99350614434516
+        }
+      },
+      "tool0": {
+        "position_mm": 0.00036924605944272244,
+        "rotation_deg": 1.651119651020547e-05
+      }
+    },
+    {
+      "phase": "pregrasp",
+      "time": 32.816668378189206,
+      "capture_quality": {
+        "stable_window_pass": true,
+        "window_s": 0.18333334289491177,
+        "arm_range_deg": 2.7320756680051004e-05,
+        "finger_range_mm": 0.00016577541828155518,
+        "object_position_mm": {
+          "Cube_7cm": 1.4901161193847656e-05,
+          "YellowCube": 0.0,
+          "BlueCube": 1.4551915228366852e-06
+        },
+        "object_rotation_deg": {
+          "Cube_7cm": 6.276252614847843e-05,
+          "YellowCube": 3.791370271781103e-05,
+          "BlueCube": 3.354798136800641e-05
+        },
+        "matrix_position_mm": {
+          "base": 0.0192004037794259,
+          "tool0": 0.07901038680978931,
+          "left_Camera": 0.07559151855316942,
+          "right_Camera": 0.07744185748089691,
+          "Top": 0.0,
+          "LegFrontLeft": 0.0,
+          "LegFrontRight": 0.0,
+          "LegBackLeft": 0.0,
+          "LegBackRight": 0.0
+        },
+        "matrix_rotation_deg": {
+          "base": 0.0024734696332292107,
+          "tool0": 0.002456317315351209,
+          "left_Camera": 0.002456317315351209,
+          "right_Camera": 0.002456317315351209,
+          "Top": 0.0,
+          "LegFrontLeft": 0.0,
+          "LegFrontRight": 0.0,
+          "LegBackLeft": 0.0,
+          "LegBackRight": 0.0
+        },
+        "exact_render_state_sync_verified": false
+      },
+      "base_before": {
+        "position_mm": 0.12576617650678432,
+        "rotation_deg": 0.02793728526993287
+      },
+      "base_after": {
+        "position_mm": 0.0,
+        "rotation_deg": 0.0
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 1.7075472925031877e-06
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "cameras": {
+        "left_Camera": {
+          "mask_audit": {
+            "classes": {
+              "background": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "robot": {
+                "isaac_pixels": 248198,
+                "mujoco_pixels": 246738,
+                "intersection_pixels": 246335,
+                "iou": 0.9908849924175687,
+                "rgb_mae_overlap": 0.13073140382766724,
+                "rgb_mae_overlap_channels": [
+                  0.13591143488883972,
+                  0.12819962203502655,
+                  0.12784408032894135
+                ]
+              },
+              "gripper": {
+                "isaac_pixels": 47729,
+                "mujoco_pixels": 47665,
+                "intersection_pixels": 47665,
+                "iou": 0.9986590961469965,
+                "rgb_mae_overlap": 0.12922696769237518,
+                "rgb_mae_overlap_channels": [
+                  0.15441463887691498,
+                  0.11649946868419647,
+                  0.11682825535535812
+                ]
+              },
+              "table_top": {
+                "isaac_pixels": 462345,
+                "mujoco_pixels": 462060,
+                "intersection_pixels": 462058,
+                "iou": 0.9993749283546773,
+                "rgb_mae_overlap": 0.1161627396941185,
+                "rgb_mae_overlap_channels": [
+                  0.1438567340373993,
+                  0.12695936858654022,
+                  0.07709769159555435
+                ]
+              },
+              "table_legs": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "floor": {
+                "isaac_pixels": 152274,
+                "mujoco_pixels": 154175,
+                "intersection_pixels": 152274,
+                "iou": 0.9876698556834765,
+                "rgb_mae_overlap": 0.06186933442950249,
+                "rgb_mae_overlap_channels": [
+                  0.06675618886947632,
+                  0.020069535821676254,
+                  0.0988064780831337
+                ]
+              },
+              "red": {
+                "isaac_pixels": 5287,
+                "mujoco_pixels": 5264,
+                "intersection_pixels": 5264,
+                "iou": 0.9956497068280689,
+                "rgb_mae_overlap": 0.11115160584449768,
+                "rgb_mae_overlap_channels": [
+                  0.19252465665340424,
+                  0.07971467077732086,
+                  0.061217352747917175
+                ]
+              },
+              "yellow": {
+                "isaac_pixels": 2477,
+                "mujoco_pixels": 2470,
+                "intersection_pixels": 2469,
+                "iou": 0.9963680387409201,
+                "rgb_mae_overlap": 0.22770141065120697,
+                "rgb_mae_overlap_channels": [
+                  0.32534727454185486,
+                  0.24409617483615875,
+                  0.11366582661867142
+                ]
+              },
+              "blue": {
+                "isaac_pixels": 3290,
+                "mujoco_pixels": 3228,
+                "intersection_pixels": 3228,
+                "iou": 0.9811550151975684,
+                "rgb_mae_overlap": 0.2537405788898468,
+                "rgb_mae_overlap_channels": [
+                  0.34953176975250244,
+                  0.2470725029706955,
+                  0.16463151574134827
+                ]
+              },
+              "unknown": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              }
+            },
+            "isaac_id_mapping": {
+              "3": {
+                "label": "/World/Environment/Objects/YellowCube",
+                "class": "yellow",
+                "pixels": 2477
+              },
+              "7": {
+                "label": "/World/Environment/Objects/BlueCube",
+                "class": "blue",
+                "pixels": 3290
+              },
+              "10": {
+                "label": "/World/Cube_7cm",
+                "class": "red",
+                "pixels": 5287
+              },
+              "12": {
+                "label": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 26080
+              },
+              "13": {
+                "label": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 21649
+              },
+              "20": {
+                "label": "/World/a0509/base/visuals/A0509_0_0/mesh",
+                "class": "robot",
+                "pixels": 8949
+              },
+              "25": {
+                "label": "/World/Environment/Table/TopWoodSurface",
+                "class": "table_top",
+                "pixels": 462345
+              },
+              "26": {
+                "label": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh",
+                "class": "robot",
+                "pixels": 41246
+              },
+              "27": {
+                "label": "/World/GroundPlane/CollisionMesh",
+                "class": "floor",
+                "pixels": 152274
+              },
+              "28": {
+                "label": "/World/a0509/base/visuals/A0509_base/mesh",
+                "class": "robot",
+                "pixels": 198003
+              }
+            },
+            "known_fraction": 1.0,
+            "same_class_fraction": 0.9974967447916666,
+            "different_class_fraction": 0.0025032552083333335,
+            "mae_same_class": 0.11250461637973785,
+            "mae_different_class": 0.6171560287475586,
+            "mapping_review_required": true,
+            "exact_rgb_mask_sync_verified": false
+          },
+          "pose": {
+            "position_mm": 0.00031044547629897656,
+            "rotation_deg": 4.3567559711830945e-05
+          },
+          "rgb": {
+            "mae": 0.11376787598720042,
+            "mae_rgb": [
+              0.13253070959298613,
+              0.11048440053048038,
+              0.0982885178379725
+            ],
+            "rmse": 0.18229805997466722,
+            "psnr_db": 14.784359062093008,
+            "mean_rgb_isaac": [
+              0.7110819546604595,
+              0.6353790466747871,
+              0.5158202827145213
+            ],
+            "mean_rgb_mujoco": [
+              0.6698512518711393,
+              0.6163085809852972,
+              0.4775551172713871
+            ],
+            "exact_pixel_fraction": 0.0
+          },
+          "same_image_control": {
+            "mae": 0.0,
+            "mae_rgb": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rmse": 0.0,
+            "psnr_db": null,
+            "mean_rgb_isaac": [
+              0.7110819546604595,
+              0.6353790466747871,
+              0.5158202827145213
+            ],
+            "mean_rgb_mujoco": [
+              0.7110819546604595,
+              0.6353790466747871,
+              0.5158202827145213
+            ],
+            "exact_pixel_fraction": 1.0
+          },
+          "fovy_deg": 70.99350614434516
+        },
+        "right_Camera": {
+          "mask_audit": {
+            "classes": {
+              "background": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "robot": {
+                "isaac_pixels": 143441,
+                "mujoco_pixels": 143846,
+                "intersection_pixels": 143440,
+                "iou": 0.9971706048787948,
+                "rgb_mae_overlap": 0.09791623055934906,
+                "rgb_mae_overlap_channels": [
+                  0.10155688971281052,
+                  0.0960177481174469,
+                  0.09596750885248184
+                ]
+              },
+              "gripper": {
+                "isaac_pixels": 47678,
+                "mujoco_pixels": 47625,
+                "intersection_pixels": 47625,
+                "iou": 0.9988883761902765,
+                "rgb_mae_overlap": 0.12233088910579681,
+                "rgb_mae_overlap_channels": [
+                  0.150102898478508,
+                  0.10538895428180695,
+                  0.11152124404907227
+                ]
+              },
+              "table_top": {
+                "isaac_pixels": 460536,
+                "mujoco_pixels": 460246,
+                "intersection_pixels": 460245,
+                "iou": 0.9993659575669273,
+                "rgb_mae_overlap": 0.11176122725009918,
+                "rgb_mae_overlap_channels": [
+                  0.1404484510421753,
+                  0.12243657559156418,
+                  0.07183736562728882
+                ]
+              },
+              "table_legs": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "floor": {
+                "isaac_pixels": 257075,
+                "mujoco_pixels": 257104,
+                "intersection_pixels": 257075,
+                "iou": 0.9998872051776713,
+                "rgb_mae_overlap": 0.05469546839594841,
+                "rgb_mae_overlap_channels": [
+                  0.05600462481379509,
+                  0.024575693532824516,
+                  0.08316982537508011
+                ]
+              },
+              "red": {
+                "isaac_pixels": 6694,
+                "mujoco_pixels": 6675,
+                "intersection_pixels": 6674,
+                "iou": 0.9968633308439133,
+                "rgb_mae_overlap": 0.14234793186187744,
+                "rgb_mae_overlap_channels": [
+                  0.28305086493492126,
+                  0.08874765038490295,
+                  0.05524827539920807
+                ]
+              },
+              "yellow": {
+                "isaac_pixels": 2889,
+                "mujoco_pixels": 2878,
+                "intersection_pixels": 2878,
+                "iou": 0.9961924541363794,
+                "rgb_mae_overlap": 0.2516644299030304,
+                "rgb_mae_overlap_channels": [
+                  0.3715211749076843,
+                  0.2785235047340393,
+                  0.10495109856128693
+                ]
+              },
+              "blue": {
+                "isaac_pixels": 3287,
+                "mujoco_pixels": 3226,
+                "intersection_pixels": 3226,
+                "iou": 0.9814420444174019,
+                "rgb_mae_overlap": 0.2774844467639923,
+                "rgb_mae_overlap_channels": [
+                  0.37698063254356384,
+                  0.26308655738830566,
+                  0.192386195063591
+                ]
+              },
+              "unknown": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              }
+            },
+            "isaac_id_mapping": {
+              "3": {
+                "label": "/World/Environment/Objects/YellowCube",
+                "class": "yellow",
+                "pixels": 2889
+              },
+              "7": {
+                "label": "/World/Environment/Objects/BlueCube",
+                "class": "blue",
+                "pixels": 3287
+              },
+              "10": {
+                "label": "/World/Cube_7cm",
+                "class": "red",
+                "pixels": 6694
+              },
+              "12": {
+                "label": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 21615
+              },
+              "13": {
+                "label": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 26063
+              },
+              "25": {
+                "label": "/World/Environment/Table/TopWoodSurface",
+                "class": "table_top",
+                "pixels": 460536
+              },
+              "26": {
+                "label": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh",
+                "class": "robot",
+                "pixels": 41239
+              },
+              "27": {
+                "label": "/World/GroundPlane/CollisionMesh",
+                "class": "floor",
+                "pixels": 257075
+              },
+              "28": {
+                "label": "/World/a0509/base/visuals/A0509_base/mesh",
+                "class": "robot",
+                "pixels": 102202
+              }
+            },
+            "known_fraction": 1.0,
+            "same_class_fraction": 0.9995258246527777,
+            "different_class_fraction": 0.00047417534722222224,
+            "mae_same_class": 0.09546515345573425,
+            "mae_different_class": 0.20995798707008362,
+            "mapping_review_required": true,
+            "exact_rgb_mask_sync_verified": false
+          },
+          "pose": {
+            "position_mm": 0.0003810034165961376,
+            "rotation_deg": 4.3567559711830945e-05
+          },
+          "rgb": {
+            "mae": 0.09551944614651418,
+            "mae_rgb": [
+              0.11420475898715822,
+              0.0910099911487979,
+              0.08134358830363374
+            ],
+            "rmse": 0.14384885661670901,
+            "psnr_db": 16.84187171503201,
+            "mean_rgb_isaac": [
+              0.6383574261314187,
+              0.5853245549116096,
+              0.4411710026906295
+            ],
+            "mean_rgb_mujoco": [
+              0.5967547487759974,
+              0.5702093673423166,
+              0.396570121015971
+            ],
+            "exact_pixel_fraction": 1.0850694444444444e-06
+          },
+          "same_image_control": {
+            "mae": 0.0,
+            "mae_rgb": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rmse": 0.0,
+            "psnr_db": null,
+            "mean_rgb_isaac": [
+              0.6383574261314187,
+              0.5853245549116096,
+              0.4411710026906295
+            ],
+            "mean_rgb_mujoco": [
+              0.6383574261314187,
+              0.5853245549116096,
+              0.4411710026906295
+            ],
+            "exact_pixel_fraction": 1.0
+          },
+          "fovy_deg": 70.99350614434516
+        }
+      },
+      "tool0": {
+        "position_mm": 0.00038788693024988634,
+        "rotation_deg": 4.345028477579268e-05
+      }
+    },
+    {
+      "phase": "approach",
+      "time": 37.650001963600516,
+      "capture_quality": {
+        "stable_window_pass": true,
+        "window_s": 0.18333334289491177,
+        "arm_range_deg": 3.4150945850063755e-05,
+        "finger_range_mm": 0.00021420419216156006,
+        "object_position_mm": {
+          "Cube_7cm": 1.4901161193847656e-05,
+          "YellowCube": 0.0,
+          "BlueCube": 1.6007106751203537e-06
+        },
+        "object_rotation_deg": {
+          "Cube_7cm": 3.993616922797983e-05,
+          "YellowCube": 2.7374065524263836e-05,
+          "BlueCube": 2.8725391641998546e-05
+        },
+        "matrix_position_mm": {
+          "base": 0.014521505109973921,
+          "tool0": 0.06222424763040569,
+          "left_Camera": 0.05894096783507051,
+          "right_Camera": 0.060259791440116034,
+          "Top": 0.0,
+          "LegFrontLeft": 0.0,
+          "LegFrontRight": 0.0,
+          "LegBackLeft": 0.0,
+          "LegBackRight": 0.0
+        },
+        "matrix_rotation_deg": {
+          "base": 0.002199873012407522,
+          "tool0": 0.0022043215364792213,
+          "left_Camera": 0.0022043215364792213,
+          "right_Camera": 0.0022043215364792213,
+          "Top": 0.0,
+          "LegFrontLeft": 0.0,
+          "LegFrontRight": 0.0,
+          "LegBackLeft": 0.0,
+          "LegBackRight": 0.0
+        },
+        "exact_render_state_sync_verified": false
+      },
+      "base_before": {
+        "position_mm": 0.1708296743466476,
+        "rotation_deg": 0.02760315209296026
+      },
+      "base_after": {
+        "position_mm": 0.0,
+        "rotation_deg": 0.0
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 1.7075472925031877e-06
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "cameras": {
+        "left_Camera": {
+          "mask_audit": {
+            "classes": {
+              "background": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "robot": {
+                "isaac_pixels": 139800,
+                "mujoco_pixels": 140220,
+                "intersection_pixels": 139800,
+                "iou": 0.9970047068891742,
+                "rgb_mae_overlap": 0.1052260771393776,
+                "rgb_mae_overlap_channels": [
+                  0.11420571058988571,
+                  0.10020828247070312,
+                  0.10098754614591599
+                ]
+              },
+              "gripper": {
+                "isaac_pixels": 47740,
+                "mujoco_pixels": 47668,
+                "intersection_pixels": 47667,
+                "iou": 0.9984499696277832,
+                "rgb_mae_overlap": 0.12459472566843033,
+                "rgb_mae_overlap_channels": [
+                  0.15696953237056732,
+                  0.10972949117422104,
+                  0.10711478441953659
+                ]
+              },
+              "table_top": {
+                "isaac_pixels": 701331,
+                "mujoco_pixels": 701001,
+                "intersection_pixels": 701000,
+                "iou": 0.9995266150696104,
+                "rgb_mae_overlap": 0.12291225790977478,
+                "rgb_mae_overlap_channels": [
+                  0.15335164964199066,
+                  0.1325843334197998,
+                  0.08318088948726654
+                ]
+              },
+              "table_legs": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "floor": {
+                "isaac_pixels": 11542,
+                "mujoco_pixels": 11568,
+                "intersection_pixels": 11542,
+                "iou": 0.9977524204702628,
+                "rgb_mae_overlap": 0.06548440456390381,
+                "rgb_mae_overlap_channels": [
+                  0.07168117165565491,
+                  0.01886586844921112,
+                  0.10591869056224823
+                ]
+              },
+              "red": {
+                "isaac_pixels": 7171,
+                "mujoco_pixels": 7154,
+                "intersection_pixels": 7154,
+                "iou": 0.9976293403988287,
+                "rgb_mae_overlap": 0.16419190168380737,
+                "rgb_mae_overlap_channels": [
+                  0.25002285838127136,
+                  0.1413664072751999,
+                  0.10119112581014633
+                ]
+              },
+              "yellow": {
+                "isaac_pixels": 4817,
+                "mujoco_pixels": 4806,
+                "intersection_pixels": 4806,
+                "iou": 0.9977164210089268,
+                "rgb_mae_overlap": 0.248705193400383,
+                "rgb_mae_overlap_channels": [
+                  0.39881664514541626,
+                  0.2613956928253174,
+                  0.08591796457767487
+                ]
+              },
+              "blue": {
+                "isaac_pixels": 9199,
+                "mujoco_pixels": 9183,
+                "intersection_pixels": 9176,
+                "iou": 0.9967412557028025,
+                "rgb_mae_overlap": 0.21791888773441315,
+                "rgb_mae_overlap_channels": [
+                  0.23694264888763428,
+                  0.16697600483894348,
+                  0.24982844293117523
+                ]
+              },
+              "unknown": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              }
+            },
+            "isaac_id_mapping": {
+              "3": {
+                "label": "/World/Environment/Objects/YellowCube",
+                "class": "yellow",
+                "pixels": 4817
+              },
+              "7": {
+                "label": "/World/Environment/Objects/BlueCube",
+                "class": "blue",
+                "pixels": 9199
+              },
+              "10": {
+                "label": "/World/Cube_7cm",
+                "class": "red",
+                "pixels": 7171
+              },
+              "12": {
+                "label": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 26094
+              },
+              "13": {
+                "label": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 21646
+              },
+              "25": {
+                "label": "/World/Environment/Table/TopWoodSurface",
+                "class": "table_top",
+                "pixels": 701331
+              },
+              "26": {
+                "label": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh",
+                "class": "robot",
+                "pixels": 41238
+              },
+              "27": {
+                "label": "/World/GroundPlane/CollisionMesh",
+                "class": "floor",
+                "pixels": 11542
+              },
+              "28": {
+                "label": "/World/a0509/base/visuals/A0509_base/mesh",
+                "class": "robot",
+                "pixels": 98562
+              }
+            },
+            "known_fraction": 1.0,
+            "same_class_fraction": 0.9995062934027777,
+            "different_class_fraction": 0.0004937065972222222,
+            "mae_same_class": 0.12151885777711868,
+            "mae_different_class": 0.1890425980091095,
+            "mapping_review_required": true,
+            "exact_rgb_mask_sync_verified": false
+          },
+          "pose": {
+            "position_mm": 0.0003136979524080964,
+            "rotation_deg": 7.466493386946008e-05
+          },
+          "rgb": {
+            "mae": 0.12155220389660495,
+            "mae_rgb": [
+              0.1492566848786721,
+              0.12600007233759947,
+              0.08939985447326508
+            ],
+            "rmse": 0.17856944792818594,
+            "psnr_db": 14.963856881090557,
+            "mean_rgb_isaac": [
+              0.8024041053970947,
+              0.6434937491500702,
+              0.525142697268688
+            ],
+            "mean_rgb_mujoco": [
+              0.7500148037526075,
+              0.6148796806897745,
+              0.4872745012933432
+            ],
+            "exact_pixel_fraction": 0.0
+          },
+          "same_image_control": {
+            "mae": 0.0,
+            "mae_rgb": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rmse": 0.0,
+            "psnr_db": null,
+            "mean_rgb_isaac": [
+              0.8024041053970947,
+              0.6434937491500702,
+              0.525142697268688
+            ],
+            "mean_rgb_mujoco": [
+              0.8024041053970947,
+              0.6434937491500702,
+              0.525142697268688
+            ],
+            "exact_pixel_fraction": 1.0
+          },
+          "fovy_deg": 70.99350614434516
+        },
+        "right_Camera": {
+          "mask_audit": {
+            "classes": {
+              "background": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "robot": {
+                "isaac_pixels": 54092,
+                "mujoco_pixels": 54437,
+                "intersection_pixels": 54091,
+                "iou": 0.9936257761122745,
+                "rgb_mae_overlap": 0.08856035023927689,
+                "rgb_mae_overlap_channels": [
+                  0.12292931228876114,
+                  0.07209695130586624,
+                  0.07062375545501709
+                ]
+              },
+              "gripper": {
+                "isaac_pixels": 47681,
+                "mujoco_pixels": 47625,
+                "intersection_pixels": 47624,
+                "iou": 0.9987836080701313,
+                "rgb_mae_overlap": 0.12318164110183716,
+                "rgb_mae_overlap_channels": [
+                  0.15625813603401184,
+                  0.10321714729070663,
+                  0.11007621884346008
+                ]
+              },
+              "table_top": {
+                "isaac_pixels": 707455,
+                "mujoco_pixels": 707118,
+                "intersection_pixels": 707117,
+                "iou": 0.9995208182558349,
+                "rgb_mae_overlap": 0.11498934775590897,
+                "rgb_mae_overlap_channels": [
+                  0.1524488925933838,
+                  0.1184987798333168,
+                  0.07424432039260864
+                ]
+              },
+              "table_legs": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "floor": {
+                "isaac_pixels": 93559,
+                "mujoco_pixels": 93629,
+                "intersection_pixels": 93559,
+                "iou": 0.9992523683901355,
+                "rgb_mae_overlap": 0.056570179760456085,
+                "rgb_mae_overlap_channels": [
+                  0.060338109731674194,
+                  0.016524259001016617,
+                  0.09293223917484283
+                ]
+              },
+              "red": {
+                "isaac_pixels": 9632,
+                "mujoco_pixels": 9624,
+                "intersection_pixels": 9620,
+                "iou": 0.9983395599833956,
+                "rgb_mae_overlap": 0.20290599763393402,
+                "rgb_mae_overlap_channels": [
+                  0.356535941362381,
+                  0.14424514770507812,
+                  0.10793464630842209
+                ]
+              },
+              "yellow": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "blue": {
+                "isaac_pixels": 9181,
+                "mujoco_pixels": 9167,
+                "intersection_pixels": 9159,
+                "iou": 0.9967352269017303,
+                "rgb_mae_overlap": 0.22792766988277435,
+                "rgb_mae_overlap_channels": [
+                  0.24529942870140076,
+                  0.17003725469112396,
+                  0.2684294581413269
+                ]
+              },
+              "unknown": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              }
+            },
+            "isaac_id_mapping": {
+              "7": {
+                "label": "/World/Environment/Objects/BlueCube",
+                "class": "blue",
+                "pixels": 9181
+              },
+              "10": {
+                "label": "/World/Cube_7cm",
+                "class": "red",
+                "pixels": 9632
+              },
+              "12": {
+                "label": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 21619
+              },
+              "13": {
+                "label": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 26062
+              },
+              "25": {
+                "label": "/World/Environment/Table/TopWoodSurface",
+                "class": "table_top",
+                "pixels": 707455
+              },
+              "26": {
+                "label": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh",
+                "class": "robot",
+                "pixels": 41233
+              },
+              "27": {
+                "label": "/World/GroundPlane/CollisionMesh",
+                "class": "floor",
+                "pixels": 93559
+              },
+              "28": {
+                "label": "/World/a0509/base/visuals/A0509_base/mesh",
+                "class": "robot",
+                "pixels": 12859
+              }
+            },
+            "known_fraction": 1.0,
+            "same_class_fraction": 0.9995334201388889,
+            "different_class_fraction": 0.00046657986111111113,
+            "mae_same_class": 0.10996872931718826,
+            "mae_different_class": 0.2119440883398056,
+            "mapping_review_required": true,
+            "exact_rgb_mask_sync_verified": false
+          },
+          "pose": {
+            "position_mm": 0.00042379285258526924,
+            "rotation_deg": 7.466493386946008e-05
+          },
+          "rgb": {
+            "mae": 0.11001623348992377,
+            "mae_rgb": [
+              0.14449968511680492,
+              0.1053158488218917,
+              0.08023316653083848
+            ],
+            "rmse": 0.15895787829267802,
+            "psnr_db": 15.974358853034236,
+            "mean_rgb_isaac": [
+              0.7168336184318697,
+              0.5673445286975562,
+              0.4361672666460911
+            ],
+            "mean_rgb_mujoco": [
+              0.651453750511745,
+              0.5370046211182433,
+              0.3875414836938028
+            ],
+            "exact_pixel_fraction": 0.0
+          },
+          "same_image_control": {
+            "mae": 0.0,
+            "mae_rgb": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rmse": 0.0,
+            "psnr_db": null,
+            "mean_rgb_isaac": [
+              0.7168336184318697,
+              0.5673445286975562,
+              0.4361672666460911
+            ],
+            "mean_rgb_mujoco": [
+              0.7168336184318697,
+              0.5673445286975562,
+              0.4361672666460911
+            ],
+            "exact_pixel_fraction": 1.0
+          },
+          "fovy_deg": 70.99350614434516
+        }
+      },
+      "tool0": {
+        "position_mm": 0.00036114370264958757,
+        "rotation_deg": 7.503499841472262e-05
+      }
+    },
+    {
+      "phase": "close",
+      "time": 42.65000222437084,
+      "capture_quality": {
+        "stable_window_pass": false,
+        "window_s": 0.18333334289491177,
+        "arm_range_deg": 0.0015163019957428307,
+        "finger_range_mm": 0.009573530405759811,
+        "object_position_mm": {
+          "Cube_7cm": 1.4901161193847656e-05,
+          "YellowCube": 0.0,
+          "BlueCube": 0.07574335256557527
+        },
+        "object_rotation_deg": {
+          "Cube_7cm": 3.474344759864636e-05,
+          "YellowCube": 4.5881894249578165e-05,
+          "BlueCube": 0.0654402985631622
+        },
+        "matrix_position_mm": {
+          "base": 0.018500363367029173,
+          "tool0": 0.036713708130337225,
+          "left_Camera": 0.03521104450185793,
+          "right_Camera": 0.03644953696197171,
+          "Top": 0.0,
+          "LegFrontLeft": 0.0,
+          "LegFrontRight": 0.0,
+          "LegBackLeft": 0.0,
+          "LegBackRight": 0.0
+        },
+        "matrix_rotation_deg": {
+          "base": 0.0012687989876981904,
+          "tool0": 0.0017028133858801647,
+          "left_Camera": 0.001702813813953701,
+          "right_Camera": 0.001702813813953701,
+          "Top": 0.0,
+          "LegFrontLeft": 0.0,
+          "LegFrontRight": 0.0,
+          "LegBackLeft": 0.0,
+          "LegBackRight": 0.0
+        },
+        "exact_render_state_sync_verified": false
+      },
+      "base_before": {
+        "position_mm": 0.17869143165820203,
+        "rotation_deg": 0.029371770616094715
+      },
+      "base_after": {
+        "position_mm": 0.0,
+        "rotation_deg": 0.0
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "cameras": {
+        "left_Camera": {
+          "mask_audit": {
+            "classes": {
+              "background": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "robot": {
+                "isaac_pixels": 141124,
+                "mujoco_pixels": 141609,
+                "intersection_pixels": 141124,
+                "iou": 0.9965750764428815,
+                "rgb_mae_overlap": 0.10651885718107224,
+                "rgb_mae_overlap_channels": [
+                  0.11504494398832321,
+                  0.1016327291727066,
+                  0.10261285305023193
+                ]
+              },
+              "gripper": {
+                "isaac_pixels": 27287,
+                "mujoco_pixels": 27108,
+                "intersection_pixels": 27102,
+                "iou": 0.9930018686109991,
+                "rgb_mae_overlap": 0.12977235019207,
+                "rgb_mae_overlap_channels": [
+                  0.17302194237709045,
+                  0.10737377405166626,
+                  0.10894627869129181
+                ]
+              },
+              "table_top": {
+                "isaac_pixels": 721146,
+                "mujoco_pixels": 720945,
+                "intersection_pixels": 720943,
+                "iou": 0.9997157310288596,
+                "rgb_mae_overlap": 0.12222693860530853,
+                "rgb_mae_overlap_channels": [
+                  0.15226514637470245,
+                  0.13218417763710022,
+                  0.08266718685626984
+                ]
+              },
+              "table_legs": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "floor": {
+                "isaac_pixels": 11843,
+                "mujoco_pixels": 11862,
+                "intersection_pixels": 11843,
+                "iou": 0.9983982465014332,
+                "rgb_mae_overlap": 0.06418617814779282,
+                "rgb_mae_overlap_channels": [
+                  0.07043517380952835,
+                  0.017262868583202362,
+                  0.10487238317728043
+                ]
+              },
+              "red": {
+                "isaac_pixels": 7160,
+                "mujoco_pixels": 7143,
+                "intersection_pixels": 7143,
+                "iou": 0.9976256983240224,
+                "rgb_mae_overlap": 0.16492421925067902,
+                "rgb_mae_overlap_channels": [
+                  0.2520470917224884,
+                  0.14115577936172485,
+                  0.10157424956560135
+                ]
+              },
+              "yellow": {
+                "isaac_pixels": 4871,
+                "mujoco_pixels": 4804,
+                "intersection_pixels": 4804,
+                "iou": 0.9862451242044755,
+                "rgb_mae_overlap": 0.24974067509174347,
+                "rgb_mae_overlap_channels": [
+                  0.3991864323616028,
+                  0.2624884843826294,
+                  0.08755961060523987
+                ]
+              },
+              "blue": {
+                "isaac_pixels": 8169,
+                "mujoco_pixels": 8129,
+                "intersection_pixels": 8129,
+                "iou": 0.9951034398335169,
+                "rgb_mae_overlap": 0.19345200061798096,
+                "rgb_mae_overlap_channels": [
+                  0.17980234324932098,
+                  0.13425171375274658,
+                  0.26630493998527527
+                ]
+              },
+              "unknown": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              }
+            },
+            "isaac_id_mapping": {
+              "3": {
+                "label": "/World/Environment/Objects/YellowCube",
+                "class": "yellow",
+                "pixels": 4871
+              },
+              "7": {
+                "label": "/World/Environment/Objects/BlueCube",
+                "class": "blue",
+                "pixels": 8169
+              },
+              "10": {
+                "label": "/World/Cube_7cm",
+                "class": "red",
+                "pixels": 7160
+              },
+              "12": {
+                "label": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 14127
+              },
+              "13": {
+                "label": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 13160
+              },
+              "25": {
+                "label": "/World/Environment/Table/TopWoodSurface",
+                "class": "table_top",
+                "pixels": 721146
+              },
+              "26": {
+                "label": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh",
+                "class": "robot",
+                "pixels": 42443
+              },
+              "27": {
+                "label": "/World/GroundPlane/CollisionMesh",
+                "class": "floor",
+                "pixels": 11843
+              },
+              "28": {
+                "label": "/World/a0509/base/visuals/A0509_base/mesh",
+                "class": "robot",
+                "pixels": 98681
+              }
+            },
+            "known_fraction": 1.0,
+            "same_class_fraction": 0.9994444444444445,
+            "different_class_fraction": 0.0005555555555555556,
+            "mae_same_class": 0.12092073261737823,
+            "mae_different_class": 0.17442302405834198,
+            "mapping_review_required": true,
+            "exact_rgb_mask_sync_verified": false
+          },
+          "pose": {
+            "position_mm": 0.0004234926509202741,
+            "rotation_deg": 0.00010350751129710757
+          },
+          "rgb": {
+            "mae": 0.12095044140341332,
+            "mae_rgb": [
+              0.14821448205992907,
+              0.12587886369784212,
+              0.0887579784520696
+            ],
+            "rmse": 0.1777079958691203,
+            "psnr_db": 15.00586061849016,
+            "mean_rgb_isaac": [
+              0.8133632514695207,
+              0.6516095494632869,
+              0.5273436648947113
+            ],
+            "mean_rgb_mujoco": [
+              0.7623020492931868,
+              0.6231732664403867,
+              0.4896942529611324
+            ],
+            "exact_pixel_fraction": 0.0
+          },
+          "same_image_control": {
+            "mae": 0.0,
+            "mae_rgb": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rmse": 0.0,
+            "psnr_db": null,
+            "mean_rgb_isaac": [
+              0.8133632514695207,
+              0.6516095494632869,
+              0.5273436648947113
+            ],
+            "mean_rgb_mujoco": [
+              0.8133632514695207,
+              0.6516095494632869,
+              0.5273436648947113
+            ],
+            "exact_pixel_fraction": 1.0
+          },
+          "fovy_deg": 70.99350614434516
+        },
+        "right_Camera": {
+          "mask_audit": {
+            "classes": {
+              "background": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "robot": {
+                "isaac_pixels": 55305,
+                "mujoco_pixels": 55667,
+                "intersection_pixels": 55304,
+                "iou": 0.9934612344614501,
+                "rgb_mae_overlap": 0.09220332652330399,
+                "rgb_mae_overlap_channels": [
+                  0.12695544958114624,
+                  0.07560481876134872,
+                  0.07401594519615173
+                ]
+              },
+              "gripper": {
+                "isaac_pixels": 27126,
+                "mujoco_pixels": 26937,
+                "intersection_pixels": 26936,
+                "iou": 0.9929590444944152,
+                "rgb_mae_overlap": 0.13345111906528473,
+                "rgb_mae_overlap_channels": [
+                  0.18880686163902283,
+                  0.10788990557193756,
+                  0.1036926880478859
+                ]
+              },
+              "table_top": {
+                "isaac_pixels": 726689,
+                "mujoco_pixels": 726507,
+                "intersection_pixels": 726499,
+                "iou": 0.9997275343093477,
+                "rgb_mae_overlap": 0.1165095716714859,
+                "rgb_mae_overlap_channels": [
+                  0.15341068804264069,
+                  0.12073030322790146,
+                  0.07572672516107559
+                ]
+              },
+              "table_legs": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "floor": {
+                "isaac_pixels": 94459,
+                "mujoco_pixels": 94521,
+                "intersection_pixels": 94459,
+                "iou": 0.9993440611081136,
+                "rgb_mae_overlap": 0.05665472522377968,
+                "rgb_mae_overlap_channels": [
+                  0.060312505811452866,
+                  0.01688477024435997,
+                  0.09284692257642746
+                ]
+              },
+              "red": {
+                "isaac_pixels": 9649,
+                "mujoco_pixels": 9631,
+                "intersection_pixels": 9631,
+                "iou": 0.9981345217120945,
+                "rgb_mae_overlap": 0.20174084603786469,
+                "rgb_mae_overlap_channels": [
+                  0.3550329804420471,
+                  0.14298608899116516,
+                  0.10720285773277283
+                ]
+              },
+              "yellow": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              },
+              "blue": {
+                "isaac_pixels": 8372,
+                "mujoco_pixels": 8337,
+                "intersection_pixels": 8334,
+                "iou": 0.9951044776119403,
+                "rgb_mae_overlap": 0.19226087629795074,
+                "rgb_mae_overlap_channels": [
+                  0.17990230023860931,
+                  0.1334521770477295,
+                  0.2634304165840149
+                ]
+              },
+              "unknown": {
+                "isaac_pixels": 0,
+                "mujoco_pixels": 0,
+                "intersection_pixels": 0,
+                "iou": null,
+                "rgb_mae_overlap": null,
+                "rgb_mae_overlap_channels": null
+              }
+            },
+            "isaac_id_mapping": {
+              "7": {
+                "label": "/World/Environment/Objects/BlueCube",
+                "class": "blue",
+                "pixels": 8372
+              },
+              "10": {
+                "label": "/World/Cube_7cm",
+                "class": "red",
+                "pixels": 9649
+              },
+              "12": {
+                "label": "/World/a0509/tool1_2/visuals/right_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 13241
+              },
+              "13": {
+                "label": "/World/a0509/tool1_1/visuals/left_finger_v2/mesh",
+                "class": "gripper",
+                "pixels": 13885
+              },
+              "25": {
+                "label": "/World/Environment/Table/TopWoodSurface",
+                "class": "table_top",
+                "pixels": 726689
+              },
+              "26": {
+                "label": "/World/a0509/link_6/visuals/gripper_body_with_camera/mesh",
+                "class": "robot",
+                "pixels": 42388
+              },
+              "27": {
+                "label": "/World/GroundPlane/CollisionMesh",
+                "class": "floor",
+                "pixels": 94459
+              },
+              "28": {
+                "label": "/World/a0509/base/visuals/A0509_base/mesh",
+                "class": "robot",
+                "pixels": 12917
+              }
+            },
+            "known_fraction": 1.0,
+            "same_class_fraction": 0.9995258246527777,
+            "different_class_fraction": 0.00047417534722222224,
+            "mae_same_class": 0.1109844371676445,
+            "mae_different_class": 0.18454405665397644,
+            "mapping_review_required": true,
+            "exact_rgb_mask_sync_verified": false
+          },
+          "pose": {
+            "position_mm": 0.0006218584611268074,
+            "rotation_deg": 0.00010350751129710757
+          },
+          "rgb": {
+            "mae": 0.11101930998093679,
+            "mae_rgb": [
+              0.14545362285507404,
+              0.10720772058796893,
+              0.08039658649949712
+            ],
+            "rmse": 0.1610289948045811,
+            "psnr_db": 15.861918361364859,
+            "mean_rgb_isaac": [
+              0.7275263522971396,
+              0.5760680572581527,
+              0.4394036841299586
+            ],
+            "mean_rgb_mujoco": [
+              0.6604352022069263,
+              0.542591426673359,
+              0.38766239447103873
+            ],
+            "exact_pixel_fraction": 0.0
+          },
+          "same_image_control": {
+            "mae": 0.0,
+            "mae_rgb": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rmse": 0.0,
+            "psnr_db": null,
+            "mean_rgb_isaac": [
+              0.7275263522971396,
+              0.5760680572581527,
+              0.4394036841299586
+            ],
+            "mean_rgb_mujoco": [
+              0.7275263522971396,
+              0.5760680572581527,
+              0.4394036841299586
+            ],
+            "exact_pixel_fraction": 1.0
+          },
+          "fovy_deg": 70.99350614434516
+        }
+      },
+      "tool0": {
+        "position_mm": 0.0005240478892476617,
+        "rotation_deg": 0.00010397827388330422
+      }
+    }
+  ]
+}

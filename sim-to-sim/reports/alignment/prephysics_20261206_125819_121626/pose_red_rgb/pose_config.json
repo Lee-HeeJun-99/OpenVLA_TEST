@@ -1,0 +1,77 @@
+{
+  "task": "red",
+  "hdr_enabled": false,
+  "original_render_products": {
+    "primary": "/Render/OmniverseKit/HydraTextures/Replicator_04",
+    "secondary": "/Render/OmniverseKit/HydraTextures/Replicator_05"
+  },
+  "hdr_render_product": null,
+  "cameras": {
+    "primary": {
+      "K": [
+        [
+          504.7618713378906,
+          0.0,
+          640.0
+        ],
+        [
+          0.0,
+          504.76190185546875,
+          360.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "frequency": 10.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "clipping": [
+        0.05000000074505806,
+        100.0
+      ]
+    },
+    "secondary": {
+      "K": [
+        [
+          504.7618713378906,
+          0.0,
+          640.0
+        ],
+        [
+          0.0,
+          504.76190185546875,
+          360.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "frequency": 10.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "clipping": [
+        0.05000000074505806,
+        100.0
+      ]
+    }
+  },
+  "rtx": {
+    "/rtx/post/tonemap/op": 6,
+    "/rtx/post/tonemap/filmIso": 100.0,
+    "/rtx/post/tonemap/cameraShutter": 50.0,
+    "/rtx/post/tonemap/fNumber": 5.0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/histogram/enabled": false,
+    "/rtx/rendermode": "RaytracedLighting",
+    "/app/hydraEngine/waitIdle": true
+  }
+}

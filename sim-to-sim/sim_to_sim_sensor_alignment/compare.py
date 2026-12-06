@@ -1,0 +1,14 @@
+import json,sys,statistics,math
+from pathlib import Path
+p=Path(sys.argv[1]); a=json.loads((p/'isaac_frames.json').read_text()); b=json.loads((p/'mujoco_frames.json').read_text()); u=json.loads((p/'isaac_updates.json').read_text())
+def report(rows,kind):
+    t=[x['time'] for x in rows]; gaps=[y-x for x,y in zip(t,t[1:])]; expected=list(range(100)); ids=[x['frame_id'] for x in rows]; hashes=[x['sha256'] for x in rows]; mag=[x['center_magenta_fraction'] for x in rows]; phase_ok=[(v>.5)==(x['marker_phase']==0) for x,v in zip(rows,mag)]; result=dict(count=len(rows),missing_ids=sorted(set(expected)-set(ids)),duplicate_ids=len(ids)-len(set(ids)),mean_interval_s=statistics.mean(gaps) if gaps else None,max_interval_error_s=max([abs(x-.1) for x in gaps],default=None),max_schedule_error_s=max([abs(x['time']-x['target_time']) for x in rows],default=None),consecutive_identical_rgb=sum(x==y for x,y in zip(hashes,hashes[1:])),marker_phase_matches=sum(phase_ok),marker_threshold=.5,marker_center_medians={str(i):statistics.median([v for x,v in zip(rows,mag) if x['marker_phase']==i]) if any(x['marker_phase']==i for x in rows) else None for i in [0,1]})
+    if kind=='isaac':
+        result.update(fresh_metadata=sum(x['fresh_metadata'] for x in rows),max_relative_render_time_error_s=max([abs(x['rendering_elapsed']-x['target_time']) for x in rows if x['rendering_elapsed'] is not None],default=None),physics_ticks_after_origin=u[-1]['tick']-rows[0]['tick'] if rows else None)
+    else: result['warnings']=max([x['warnings'] for x in rows],default=None)
+    return result
+ra=report(a,'isaac'); rb=report(b,'mujoco'); pairs=[abs(x['time']-y['time']) for x,y in zip(a,b) if x['frame_id']==y['frame_id']]; err=max(pairs,default=None)
+clock_ok=len(a)==len(b)==100 and all(z['duplicate_ids']==0 and not z['missing_ids'] and z['max_interval_error_s']<=.001 and z['max_schedule_error_s']<=.001 for z in (ra,rb)) and len(pairs)==100 and err<=.001
+fresh_ok=clock_ok and ra['fresh_metadata']==100 and all(z['consecutive_identical_rgb']==0 and z['marker_phase_matches']==100 for z in (ra,rb)) and ra['max_relative_render_time_error_s'] is not None and ra['max_relative_render_time_error_s']<=.001
+result=dict(isaac=ra,mujoco=rb,paired_frames=len(pairs),max_relative_collection_time_difference_s=err,collection_clock_pass=clock_ok,freshness_diagnostic_pass=fresh_ok,exact_isaac_exposure_state_sync_verified=False,notes=['Time origins are first captured frame in each simulator; absolute exposure time is not established.','Isaac state before and after update recorded; marker checks coarse phase, not exact exposure timestamp.','MuJoCo renders current state after mj_forward; no controller tuning; constant initial target; independent physics may diverge.','Diagnostic images contain marker; do not use for VLA or native RGB comparison.'])
+(p/'comparison.json').write_text(json.dumps(result,indent=2,allow_nan=False)); print(json.dumps(result,indent=2))

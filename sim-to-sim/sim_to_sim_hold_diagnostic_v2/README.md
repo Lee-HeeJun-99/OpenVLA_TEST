@@ -1,0 +1,2 @@
+# Hold diagnostic v2
+Uses existing MuJoCo 3.15.0 native library and source headers, no Python packages or installation. Runs five 3600-step cases from home. Force snapshots are recomputed on separate mjData without modifying integration state. Camera displacement from initial is not identical to prior range metric. Contact CSV uses geom IDs. No tuning or model edits. Native build and runtime must be verified on Ubuntu; exit code is execution status, not physics approval.

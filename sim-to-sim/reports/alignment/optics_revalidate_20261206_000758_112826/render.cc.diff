@@ -1,0 +1,47 @@
+--- sample/render.cc
++++ sample/render.cc
+@@ -554,15 +554,18 @@
+     request.enable_reflections = rnd_flags[mjRND_REFLECTION];
+   }
+ 
+-  // prepare output buffer
+-  vector<unsigned char> rgb(width * height * 3);
++  // Diagnostic float output; do not run overlays or PNG encoding on this buffer.
++  const bool float_target = std::getenv("S2S_FLOAT_TARGET") != nullptr;
++  if (float_target) request.enable_post_processing = false;
++  if (float_target && std::getenv("S2S_PERSIST_DIR")) mju_error("Float diagnostic is single frame only");
++  vector<unsigned char> rgb(float_target ? size_t(width)*height*4*sizeof(float) : size_t(width)*height*3);
+ 
+   // prepare read pixels request
+   mjrfReadPixelsRequest read_request;
+   mjrf_defaultReadPixelsRequest(&read_request);
+   read_request.target    = render_target.get();
+   read_request.output    = rgb.data();
+-  read_request.num_bytes = width * height * 3;
++  read_request.num_bytes = rgb.size();
+ 
+   const char* batch_dir = std::getenv("S2S_PERSIST_DIR");
+   auto render_current = [&]() {
+@@ -574,7 +577,7 @@
+     request.camera = mjv_camera2GLCamera(m, d, &cam);
+     const auto frame = mjrf_render(ctx.get(), &request, 1, &read_request, 1);
+     mjrf_waitForFrame(ctx.get(), frame);
+-    DrawBitmapText(rgb, width, height, labels);
++    if (!float_target) DrawBitmapText(rgb, width, height, labels);
+   };
+   if (!batch_dir) {
+     render_current();
+@@ -824,6 +827,13 @@
+   }
+ 
+   if (std::getenv("S2S_PERSIST_DIR")) return EXIT_SUCCESS;
++  if (std::getenv("S2S_FLOAT_TARGET")) {
++    if (opt.backend != "filament") return EXIT_FAILURE;
++    std::ofstream f(output_file, std::ios::binary);
++    f.write(reinterpret_cast<const char*>(rgb.data()), rgb.size());
++    f.close();
++    return f ? EXIT_SUCCESS : EXIT_FAILURE;
++  }
+   // encode and write PNG
+   unsigned error_code =
+       lodepng_encode24_file(output_file.c_str(), rgb.data(), opt.width, opt.height);

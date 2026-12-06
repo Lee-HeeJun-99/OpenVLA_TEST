@@ -1,0 +1,226 @@
+{
+  "mode": "60",
+  "camera": {
+    "primary": {
+      "get_frequency_source": "    def get_frequency(self) -> float:\n        \"\"\"\n        Returns:\n            float: gets the frequency to acquire new data frames\n        \"\"\"\n        return self._frequency\n",
+      "get_frequency_before": "10.0",
+      "get_dt_source": "    def get_dt(self) -> float:\n        \"\"\"\n        Returns:\n            float:  gets the dt to acquire new data frames\n        \"\"\"\n        return 1.0 / self._frequency\n",
+      "get_dt_before": "0.1",
+      "set_frequency_source": "    def set_frequency(self, value: int) -> None:\n        \"\"\"\n        Args:\n            value (int): sets the frequency to acquire new data frames\n        \"\"\"\n        current_rendering_frequency = get_carb_setting(\n            carb.settings.get_settings(), \"/app/runLoops/main/rateLimitFrequency\"\n        )\n        if current_rendering_frequency is None:\n            # Target rendering frequency is not known, processing all frames\n            self._frequency = -1\n        else:\n            if current_rendering_frequency % value != 0:\n                raise Exception(\"frequency of the camera sensor needs to be a divisible by the rendering frequency.\")\n            self._frequency = value\n        return\n",
+      "set_dt_source": "    def set_dt(self, value: float) -> None:\n        \"\"\"\n        Args:\n            value (float):  sets the dt to acquire new data frames\n\n        \"\"\"\n        current_rendering_frequency = get_carb_setting(\n            carb.settings.get_settings(), \"/app/runLoops/main/rateLimitFrequency\"\n        )\n        if current_rendering_frequency is None:\n            # Target rendering frequency is not known, processing all frames\n            self._frequency = -1\n        else:\n            if value % (1.0 / current_rendering_frequency) != 0:\n                raise Exception(\"dt of the camera sensor needs to be a multiple of the rendering frequency.\")\n            self._frequency = 1.0 / value\n        return\n",
+      "get_current_frame_source": "    def get_current_frame(self, clone=False) -> dict:\n        \"\"\"\n        Args:\n            clone (bool, optional): if True, returns a deepcopy of the current frame. Defaults to False.\n        Returns:\n            dict: returns the current frame of data\n        \"\"\"\n        if clone:\n            return copy.deepcopy(self._current_frame)\n        else:\n            return self._current_frame\n",
+      "get_rgba_source": "    def get_rgba(self, device: str = None) -> np.ndarray | wp.types.array:\n        \"\"\"\n        Args:\n            device (str, optional): Device to hold data in. Select from `['cpu', 'cuda', 'cuda:<device_index>']`.\n                Defaults to None, which uses the device specified on annotator initialization (annotator_device)\n\n        Returns:\n            rgba (np.ndarray): (N x 4) RGBa color data for each point.\n            wp.types.array: (N x 4) RGBa color data for each point.\n        \"\"\"\n        if \"rgb\" in self._custom_annotators:\n            return self._custom_annotators[\"rgb\"].get_data(device=device)\n        else:\n            carb.log_warn(f\"Annotator 'rgb' not attached to {self._render_product_path}\")\n            return None\n",
+      "frequency_after": "60"
+    },
+    "secondary": {
+      "get_frequency_source": "    def get_frequency(self) -> float:\n        \"\"\"\n        Returns:\n            float: gets the frequency to acquire new data frames\n        \"\"\"\n        return self._frequency\n",
+      "get_frequency_before": "10.0",
+      "get_dt_source": "    def get_dt(self) -> float:\n        \"\"\"\n        Returns:\n            float:  gets the dt to acquire new data frames\n        \"\"\"\n        return 1.0 / self._frequency\n",
+      "get_dt_before": "0.1",
+      "set_frequency_source": "    def set_frequency(self, value: int) -> None:\n        \"\"\"\n        Args:\n            value (int): sets the frequency to acquire new data frames\n        \"\"\"\n        current_rendering_frequency = get_carb_setting(\n            carb.settings.get_settings(), \"/app/runLoops/main/rateLimitFrequency\"\n        )\n        if current_rendering_frequency is None:\n            # Target rendering frequency is not known, processing all frames\n            self._frequency = -1\n        else:\n            if current_rendering_frequency % value != 0:\n                raise Exception(\"frequency of the camera sensor needs to be a divisible by the rendering frequency.\")\n            self._frequency = value\n        return\n",
+      "set_dt_source": "    def set_dt(self, value: float) -> None:\n        \"\"\"\n        Args:\n            value (float):  sets the dt to acquire new data frames\n\n        \"\"\"\n        current_rendering_frequency = get_carb_setting(\n            carb.settings.get_settings(), \"/app/runLoops/main/rateLimitFrequency\"\n        )\n        if current_rendering_frequency is None:\n            # Target rendering frequency is not known, processing all frames\n            self._frequency = -1\n        else:\n            if value % (1.0 / current_rendering_frequency) != 0:\n                raise Exception(\"dt of the camera sensor needs to be a multiple of the rendering frequency.\")\n            self._frequency = 1.0 / value\n        return\n",
+      "get_current_frame_source": "    def get_current_frame(self, clone=False) -> dict:\n        \"\"\"\n        Args:\n            clone (bool, optional): if True, returns a deepcopy of the current frame. Defaults to False.\n        Returns:\n            dict: returns the current frame of data\n        \"\"\"\n        if clone:\n            return copy.deepcopy(self._current_frame)\n        else:\n            return self._current_frame\n",
+      "get_rgba_source": "    def get_rgba(self, device: str = None) -> np.ndarray | wp.types.array:\n        \"\"\"\n        Args:\n            device (str, optional): Device to hold data in. Select from `['cpu', 'cuda', 'cuda:<device_index>']`.\n                Defaults to None, which uses the device specified on annotator initialization (annotator_device)\n\n        Returns:\n            rgba (np.ndarray): (N x 4) RGBa color data for each point.\n            wp.types.array: (N x 4) RGBa color data for each point.\n        \"\"\"\n        if \"rgb\" in self._custom_annotators:\n            return self._custom_annotators[\"rgb\"].get_data(device=device)\n        else:\n            carb.log_warn(f\"Annotator 'rgb' not attached to {self._render_product_path}\")\n            return None\n",
+      "frequency_after": "60"
+    }
+  },
+  "settings": {
+    "/app/runLoops/main/rateLimitFrequency": "120",
+    "/app/runLoops/main/rateLimitEnabled": "False",
+    "/app/player/useFixedTimeStepping": "False",
+    "/app/player/targetFramerate": "None",
+    "/rtx/rendermode": "RaytracedLighting"
+  },
+  "source_matches": [
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      52,
+      "    def __init__(self, timeline, physics_dt: float) -> None:"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      54,
+      "        self._physics_dt = float(physics_dt)"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      57,
+      "    def get_physics_dt(self) -> float:"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      58,
+      "        return self._physics_dt"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      72,
+      "        self._manual_time += self._physics_dt"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      501,
+      "        frame = camera.get_rgba()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      688,
+      "    simulation_app.update()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      902,
+      "    physics_dt = 1.0 / float(args.physics_hz)"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      904,
+      "    stage_clock = ExistingStageClock(timeline, physics_dt)"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      920,
+      "        simulation_app.update()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1005,
+      "            frequency=float(args.record_hz),"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1018,
+      "                frequency=float(args.record_hz),"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1066,
+      "        physics_dt=physics_dt,"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1201,
+      "            int(round(max(0.0, args.scene_settle_seconds) / physics_dt)),"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1204,
+      "            simulation_app.update()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1209,
+      "                simulation_app.update()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1216,
+      "                simulation_app.update()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1221,
+      "                simulation_app.update()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1222,
+      "                time.sleep(min(physics_dt, 1.0 / 60.0))"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1429,
+      "                simulation_app.update()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1432,
+      "                    physics_dt,"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1446,
+      "                simulation_app.update()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1524,
+      "            simulation_app.update()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1597,
+      "    simulation_app.update()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control_app.py",
+      1609,
+      "        simulation_app.update()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      644,
+      "            \"record_frequency_hz\": 1.0"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      647,
+      "                * float(self.stage_clock.get_physics_dt())"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      740,
+      "                \"record_frequency_hz\": 1.0"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      743,
+      "                    * float(self.stage_clock.get_physics_dt())"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      1219,
+      "            * float(self.stage_clock.get_physics_dt()),"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      1431,
+      "            frame = camera.get_rgba()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      1524,
+      "                * float(self.stage_clock.get_physics_dt()),"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      1701,
+      "                * float(self.stage_clock.get_physics_dt()),"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      1777,
+      "            * float(self.stage_clock.get_physics_dt()),"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      1920,
+      "            rgba = camera.get_rgba()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      2138,
+      "        frame = camera.get_rgba()"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      2876,
+      "        physics_dt = float(self.runtime.stage_clock.get_physics_dt())"
+    ],
+    [
+      "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/a0509_control/isaac_runtime.py",
+      2885,
+      "                    / physics_dt"
+    ]
+  ]
+}

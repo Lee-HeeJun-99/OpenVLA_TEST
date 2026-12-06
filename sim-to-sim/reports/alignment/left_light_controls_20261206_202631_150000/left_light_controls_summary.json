@@ -1,0 +1,51 @@
+{
+  "scope": "left RGB only; no depth or right camera reads; zero and positive near-dark controls; not alignment candidates",
+  "variants": {
+    "baseline": {
+      "n": 9,
+      "mean_mae": 0.09905340025822322,
+      "mean_delta_from_baseline": 0.0,
+      "threshold_count": 4,
+      "unchanged_images": 9
+    },
+    "direct_off": {
+      "n": 9,
+      "mean_mae": 0.19125151303079393,
+      "mean_delta_from_baseline": 0.10256237205531862,
+      "threshold_count": 0,
+      "unchanged_images": 0
+    },
+    "dome_off": {
+      "n": 9,
+      "mean_mae": 0.4034402171770732,
+      "mean_delta_from_baseline": 0.36443738473786247,
+      "threshold_count": 0,
+      "unchanged_images": 0
+    },
+    "both_lights_off": {
+      "n": 9,
+      "mean_mae": 0.2726515796449449,
+      "mean_delta_from_baseline": 0.2772941026422713,
+      "threshold_count": 0,
+      "unchanged_images": 0
+    },
+    "near_dark_a": {
+      "n": 9,
+      "mean_mae": 0.6321697433789571,
+      "mean_delta_from_baseline": 0.5955968366728889,
+      "threshold_count": 0,
+      "unchanged_images": 0
+    },
+    "near_dark_b": {
+      "n": 9,
+      "mean_mae": 0.6321697433789571,
+      "mean_delta_from_baseline": 0.5955968366728889,
+      "threshold_count": 0,
+      "unchanged_images": 0
+    }
+  },
+  "baseline_all_pass": false,
+  "approved_for_physics_alignment": false,
+  "hdr_status": "not measured",
+  "physical_light_equivalence": "not established; actual light handling must be confirmed in renderer source"
+}

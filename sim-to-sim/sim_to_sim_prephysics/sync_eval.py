@@ -1,0 +1,28 @@
+"""Independent visual marker comparison on Isaac; do not infer exact exposure timing from metadata alone."""
+import json,sys,hashlib
+from pathlib import Path
+import numpy as np
+from scipy.ndimage import label
+from PIL import Image
+root=Path(sys.argv[1]); p=root/'sync_isaac'; cfg=json.loads((p/'isaac_config.json').read_text()); rows=json.loads((p/'isaac_frames.json').read_text()); hist={r['tick']:r for r in json.loads((p/'isaac_history.json').read_text())}; K=np.asarray(cfg['K'],float)
+def predict(r):
+    T=np.asarray(r['state']['camera_matrix']); R=T[:3,:3]/np.linalg.norm(T[:3,:3],axis=0); v=R.T@(np.asarray(r['marker_world'])-T[:3,3]); z=-v[2]
+    return np.array([K[0,0]*v[0]/z+K[0,2],-K[1,1]*v[1]/z+K[1,2]]) if z>.05 else None
+def find(a):
+    a=a.astype(np.int16); mask=(a[:,:,0]-a[:,:,1]>35)&(a[:,:,2]-a[:,:,1]>35); l,n=label(mask); count=np.bincount(l.ravel()); count[0]=0
+    if n==0 or count.max()<20: return None,int(mask.sum())
+    y,x=np.where(l==count.argmax()); return np.array([np.median(x),np.median(y)]),int(count.max())
+res=[]; lags={i:[] for i in range(13)}
+for row in rows:
+    a=np.asarray(Image.open(p/row['image']).convert('RGB')); assert hashlib.sha256(a.tobytes()).hexdigest()==row['sha256']; obs,n=find(a); pred=predict(row); err=float(np.linalg.norm(obs-pred)) if obs is not None and pred is not None else None
+    res.append(dict(frame=row['frame_id'],tick=row['tick'],marker_code=row['marker_code'],expected=pred.tolist() if pred is not None else None,observed=obs.tolist() if obs is not None else None,error_px=err,pixels=n))
+    if obs is not None:
+        for lag in lags:
+            h=hist.get(row['tick']-lag)
+            if h:
+                q=predict(h)
+                if q is not None: lags[lag].append(float(np.linalg.norm(obs-q)))
+err=[r['error_px'] for r in res if r['error_px'] is not None]; t=np.array([r['time'] for r in rows]); tick=np.array([r['tick'] for r in rows]); q=np.array([r['state']['qpos'] for r in rows]); scans=[dict(lag_ticks=i,count=len(v),rmse_px=float(np.sqrt(np.mean(np.square(v)))) if v else None) for i,v in lags.items()]; best=min((x for x in scans if x['rmse_px'] is not None and x['count']==len(err)),key=lambda x:x['rmse_px'],default=None)
+r=dict(frames=len(rows),fresh_metadata=sum(bool(x['fresh_metadata']) for x in rows),unique_metadata=len(set(x['stamp'] for x in rows)),visible=len(err),within_5px=sum(e<=5 for e in err),rmse_px=float(np.sqrt(np.mean(np.square(err)))) if err else None,max_error_px=max(err) if err else None,max_schedule_error_s=float(np.max(np.abs(t-np.arange(len(t))*.1))),max_interval_error_s=float(np.max(np.abs(np.diff(t)-.1))) if len(t)>1 else None,tick_spacing_6=bool(np.all(np.diff(tick)==6)),joint1_span_deg=float(np.ptp(q[:,0])*180/np.pi),lag_scan=scans,best_lag=best,scope='Per-physics-tick visual marker and camera pose projection check. Same-tick evidence is not an exact GPU exposure timestamp.')
+r['pass']=bool(r['frames']==100 and r['fresh_metadata']==100 and r['unique_metadata']==100 and r['visible']==100 and r['within_5px']==100 and r['rmse_px']<=3 and r['max_schedule_error_s']<=.001 and r['max_interval_error_s']<=.001 and r['tick_spacing_6'] and r['joint1_span_deg']>=1 and best is not None and best['lag_ticks']==0)
+(p/'projection.json').write_text(json.dumps(res,indent=2)); (p/'summary.json').write_text(json.dumps(r,indent=2)); print(r,flush=True); raise SystemExit(0 if r['pass'] else 2)

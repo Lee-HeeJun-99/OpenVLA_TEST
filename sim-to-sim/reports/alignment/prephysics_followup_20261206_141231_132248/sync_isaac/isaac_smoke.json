@@ -1,0 +1,297 @@
+{
+  "dof_names": [
+    "joint_1",
+    "joint_2",
+    "joint_3",
+    "joint_4",
+    "joint_5",
+    "joint_6",
+    "gripper_joint_1",
+    "gripper_joint_2"
+  ],
+  "arm_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "gripper_indices": [
+    6,
+    7
+  ],
+  "end_effector_pose": {
+    "position_m": [
+      0.9096269183238669,
+      -0.006844217213031242,
+      0.9767569671026346
+    ],
+    "quaternion_wxyz": [
+      0.5039629694991209,
+      -0.49219975593432613,
+      0.5094560317984831,
+      -0.4941814214394959
+    ]
+  },
+  "cube_pose": {
+    "position_m": [
+      0.5000002980232239,
+      0.1804882287979126,
+      0.8605288863182068
+    ],
+    "quaternion_wxyz": [
+      1.0,
+      -4.0083020280690107e-07,
+      3.3169610560435103e-06,
+      2.645066388140549e-07
+    ]
+  },
+  "target_cube_color": "red",
+  "target_cube_prim": "/World/Cube_7cm",
+  "target_cube_selection_checks": {
+    "red": {
+      "selection_success": true,
+      "prim_path": "/World/Cube_7cm",
+      "instruction": "Pick up the red cube.",
+      "position_m": [
+        0.5000002980232239,
+        0.1804882287979126,
+        0.8605288863182068
+      ],
+      "quaternion_wxyz": [
+        1.0,
+        -4.0083020280690107e-07,
+        3.3169610560435103e-06,
+        2.645066388140549e-07
+      ],
+      "ik_results": {
+        "pregrasp": true,
+        "grasp": true,
+        "lift": true
+      }
+    },
+    "yellow": {
+      "selection_success": true,
+      "prim_path": "/World/Environment/Objects/YellowCube",
+      "instruction": "Pick up the yellow cube.",
+      "position_m": [
+        0.5000002980232239,
+        -0.17951177060604095,
+        0.8605288863182068
+      ],
+      "quaternion_wxyz": [
+        1.0,
+        -3.8845959693389887e-07,
+        3.3009921480697813e-06,
+        3.087736217821657e-07
+      ],
+      "ik_results": {
+        "pregrasp": true,
+        "grasp": true,
+        "lift": true
+      }
+    },
+    "blue": {
+      "selection_success": true,
+      "prim_path": "/World/Environment/Objects/BlueCube",
+      "instruction": "Pick up the blue cube.",
+      "position_m": [
+        0.6200003027915955,
+        0.00048822848475538194,
+        0.8605288863182068
+      ],
+      "quaternion_wxyz": [
+        0.9999999403953552,
+        -3.7699751942454895e-07,
+        3.282138550275704e-06,
+        2.218679213683572e-07
+      ],
+      "ik_results": {
+        "pregrasp": true,
+        "grasp": true,
+        "lift": false
+      }
+    }
+  },
+  "target_cubes_same_height": true,
+  "auto_targets": {
+    "pregrasp": {
+      "position_m": [
+        0.5000002980232239,
+        0.2104882287979126,
+        1.2749288863182067
+      ],
+      "quaternion_wxyz": [
+        4.008302026994631e-07,
+        0.9999999999943837,
+        2.6450663881256904e-07,
+        -3.3169610560248815e-06
+      ],
+      "rpy_deg": [
+        179.9999540683427,
+        0.0003800957507888726,
+        3.0310075760949078e-05
+      ]
+    },
+    "grasp": {
+      "position_m": [
+        0.5000002980232239,
+        0.2104882287979126,
+        1.1249288863182068
+      ],
+      "quaternion_wxyz": [
+        4.008302026994631e-07,
+        0.9999999999943837,
+        2.6450663881256904e-07,
+        -3.3169610560248815e-06
+      ],
+      "rpy_deg": [
+        179.9999540683427,
+        0.0003800957507888726,
+        3.0310075760949078e-05
+      ]
+    },
+    "lift": {
+      "position_m": [
+        0.5000002980232239,
+        0.2104882287979126,
+        1.3249288863182067
+      ],
+      "quaternion_wxyz": [
+        4.008302026994631e-07,
+        0.9999999999943837,
+        2.6450663881256904e-07,
+        -3.3169610560248815e-06
+      ],
+      "rpy_deg": [
+        179.9999540683427,
+        0.0003800957507888726,
+        3.0310075760949078e-05
+      ]
+    }
+  },
+  "ik_results": {
+    "pregrasp": true,
+    "grasp": true,
+    "lift": true
+  },
+  "cameras": [
+    "primary",
+    "secondary"
+  ],
+  "camera_frames": {
+    "primary": {
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "dtype": "uint8",
+      "size": 3686400,
+      "mean": 136.31057644314237,
+      "std": 86.15662997770634,
+      "render_product_path": "/Render/OmniverseKit/HydraTextures/Replicator_04",
+      "is_paused": false,
+      "current_frame_keys": [
+        "rendering_time",
+        "rendering_frame",
+        "rgb"
+      ],
+      "current_rgb_shape": [
+        720,
+        1280,
+        4
+      ],
+      "rendering_frame": {
+        "referenceTimeDenominator": 30,
+        "referenceTimeNumerator": 1158
+      },
+      "rendering_time": 19.00000099092722,
+      "world_pose": {
+        "position_m": [
+          0.9756329655647278,
+          0.04981795325875282,
+          1.0868291854858398
+        ],
+        "quaternion_wxyz": [
+          0.9758517925387385,
+          0.01402577741336386,
+          0.21798088890195616,
+          -0.0009426772483561471
+        ]
+      }
+    },
+    "secondary": {
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "dtype": "uint8",
+      "size": 3686400,
+      "mean": 137.42126220703125,
+      "std": 85.82722577261545,
+      "render_product_path": "/Render/OmniverseKit/HydraTextures/Replicator_05",
+      "is_paused": false,
+      "current_frame_keys": [
+        "rendering_time",
+        "rendering_frame",
+        "rgb"
+      ],
+      "current_rgb_shape": [
+        720,
+        1280,
+        4
+      ],
+      "rendering_frame": {
+        "referenceTimeDenominator": 30,
+        "referenceTimeNumerator": 1158
+      },
+      "rendering_time": 19.00000099092722,
+      "world_pose": {
+        "position_m": [
+          0.9746783971786499,
+          -0.07013461738824844,
+          1.0835936069488525
+        ],
+        "quaternion_wxyz": [
+          0.9758517925387385,
+          0.01402577741336386,
+          0.21798088890195616,
+          -0.0009426772483561471
+        ]
+      }
+    }
+  },
+  "stereo_baseline_m": 0.1199999973920689,
+  "cube_dimensions_m": [
+    0.03500000014901161,
+    0.03500000014901161,
+    0.03500000014901161
+  ],
+  "cube_grasp_width_m": 0.03500000014901161,
+  "max_gripper_opening_m": 0.057999998331069946,
+  "grasp_geometry_compatible": true,
+  "motion_speed_scale": 0.42817409318054506,
+  "home_pose": {
+    "config_path": "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/app/config/a0509_home_pose.json",
+    "joint_names": [
+      "joint_1",
+      "joint_2",
+      "joint_3",
+      "joint_4",
+      "joint_5",
+      "joint_6"
+    ],
+    "joint_positions_rad": [
+      -3.185847520828247,
+      -0.018473811447620392,
+      -0.7153055667877197,
+      0.021886058151721954,
+      -1.9810477495193481,
+      -3.115417078133008
+    ],
+    "gripper_closedness": 0.0
+  }
+}

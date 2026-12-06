@@ -1,0 +1,51 @@
+{
+  "target": "Cube_7cm",
+  "mode": "linear",
+  "samples": 2897,
+  "warnings": 0,
+  "arm_rmse_deg": [
+    0.013069414718939227,
+    0.09216752065625286,
+    0.031695318353719984,
+    0.016465709951984833,
+    0.028353622730184137,
+    0.015684779182845287
+  ],
+  "finger_max_difference_mm": 2.5652139217448013,
+  "ee_rmse_mm": 1.651606254354979,
+  "cube_rmse_mm": 59.66919816863211,
+  "reference_lift_final_mm": 199.51486587524414,
+  "dynamic_lift_final_mm": -0.10770134306903323,
+  "dynamic_min_hold_lift_mm": -0.10770134306903323,
+  "bilateral_substeps": 775,
+  "peak_normal_N": 116.39048413037884,
+  "note": "Fixed dynamic base uses recorded initial base if available; reference uses per-step recorded base. Initial object velocities assumed zero. EE reference reconstructed from recorded joints in shared model. No rendering. Substep force/contact buffers correspond to the dynamics evaluation during mj_step; state is post-integration. Endpoint forces recomputed by mj_forward.",
+  "peak_finger_cube_penetration_mm": 11.881594415720892,
+  "solver_peak_iterations": 8,
+  "physics_hz": 600,
+  "solver_variant": "base",
+  "solver_settings": {
+    "hz": 600,
+    "integrator": 3,
+    "solver": 2,
+    "iterations": 100,
+    "tolerance": 1e-08
+  },
+  "grip_force_candidate_N": 0.0,
+  "force_mode_substeps": 0,
+  "finger_peak_speed_m_s": 0.062029634828587775,
+  "finger_limit_violation_mm": 0.09414525785423458,
+  "peak_actuator_force": [
+    59.402199604895486,
+    308.4251800797647,
+    132.84469390148297,
+    88.82140310866794,
+    88.83504445804283,
+    62.20343897285056,
+    57.86922408061411,
+    126.18334207740592
+  ],
+  "final_hold_bilateral_fraction": 0.0,
+  "final_hold_seconds": 1.0,
+  "task_pass": false
+}

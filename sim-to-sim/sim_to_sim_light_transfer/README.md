@@ -1,0 +1,3 @@
+# Light transfer holdout
+Run from the existing sim-to-sim workspace: bash sim_to_sim_light_transfer/run.sh
+Isaac source A0509 stays read-only. New synthetic panels (.03,.11,.29,.62,.91), angular/roughness/intensity holdout. MuJoCo encoded materials; hypothesis variant uses fixed prior ratios 4.0752 and 1.2862, not fitted here or applied to A0509. Checks: 0.5% convergence for five intervals, repeat <=3%, max relative holdout <=10%. These are diagnostic thresholds, not physical unit certification. Source USD light attribute audit may be empty if lights are created at runtime; inspect original runtime source separately. Prior validated patch and build reused, backup restored on normal exit/signals, not SIGKILL. Output light_transfer_*.tar.gz. No GPU execution locally.

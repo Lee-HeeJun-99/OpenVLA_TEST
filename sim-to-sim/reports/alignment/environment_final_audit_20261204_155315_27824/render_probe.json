@@ -1,0 +1,106 @@
+{
+  "version": "3.15.0",
+  "source_sha256": "2b80458a47a9f7ca4d4906cf0ec9cd029a6e6441ac72353abba1de672030745c",
+  "physics_steps": 0,
+  "source_modified": false,
+  "tests": {
+    "light_intensity": {
+      "probe_value": 0.0,
+      "mae": 0.0,
+      "changed_pixel_fraction": 0.0
+    },
+    "mat_roughness": {
+      "probe_value": 0.0,
+      "mae": 1.4183914306463325e-09,
+      "changed_pixel_fraction": 1.0850694444444444e-06
+    },
+    "mat_metallic": {
+      "probe_value": 1.0,
+      "mae": 0.0,
+      "changed_pixel_fraction": 0.0
+    },
+    "light_diffuse": {
+      "probe_value": 0.0,
+      "mae": 0.1100045728939724,
+      "changed_pixel_fraction": 0.34009765625
+    },
+    "light_ambient": {
+      "probe_value": 0.0,
+      "mae": 0.09626081239787582,
+      "changed_pixel_fraction": 0.5685622829861111
+    },
+    "mat_specular": {
+      "probe_value": 0.0,
+      "mae": 0.00015189553830791578,
+      "changed_pixel_fraction": 0.09919704861111112
+    },
+    "mat_rgba": {
+      "probe_value": 0.5,
+      "mae": 0.03469765142746914,
+      "changed_pixel_fraction": 0.28634874131944443
+    }
+  },
+  "static_geoms": [
+    {
+      "name": "Top",
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0
+    },
+    {
+      "name": "LegFrontLeft",
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0
+    },
+    {
+      "name": "LegFrontRight",
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0
+    },
+    {
+      "name": "LegBackLeft",
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0
+    },
+    {
+      "name": "LegBackRight",
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0
+    },
+    {
+      "name": "floor",
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "margin": 0.0,
+      "gap": 0.0
+    }
+  ],
+  "repeat_mae": 1.4183914306463325e-09
+}

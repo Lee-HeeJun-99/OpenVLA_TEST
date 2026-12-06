@@ -1,0 +1,42 @@
+--- /home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/tools/filament_persistent_v2_20261204_182714_51055/source/sample/render.cc
++++ diagnostic
+@@ -565,16 +565,26 @@
+   read_request.num_bytes = width * height * 3;
+ 
+   const char* batch_dir = std::getenv("S2S_PERSIST_DIR");
++  double profile_ms[4] = {};
+   auto render_current = [&]() {
++    const auto s2s_t0 = std::chrono::steady_clock::now();
+     labels.clear();
+     model_lights->Update(d);
+     model_renderables->Update(d);
+     cam_copy = cam;
+     model_decorations->Update(d, &opt, nullptr, &cam_copy, viewport, draw_text);
+     request.camera = mjv_camera2GLCamera(m, d, &cam);
++    const auto s2s_t1 = std::chrono::steady_clock::now();
+     const auto frame = mjrf_render(ctx.get(), &request, 1, &read_request, 1);
++    const auto s2s_t2 = std::chrono::steady_clock::now();
+     mjrf_waitForFrame(ctx.get(), frame);
++    const auto s2s_t3 = std::chrono::steady_clock::now();
+     DrawBitmapText(rgb, width, height, labels);
++    const auto s2s_t4 = std::chrono::steady_clock::now();
++    profile_ms[0] = std::chrono::duration<double, std::milli>(s2s_t1-s2s_t0).count();
++    profile_ms[1] = std::chrono::duration<double, std::milli>(s2s_t2-s2s_t1).count();
++    profile_ms[2] = std::chrono::duration<double, std::milli>(s2s_t3-s2s_t2).count();
++    profile_ms[3] = std::chrono::duration<double, std::milli>(s2s_t4-s2s_t3).count();
+   };
+   if (!batch_dir) {
+     render_current();
+@@ -613,6 +623,12 @@
+         f.precision(17); f << elapsed;
+         if (!f) mju_error("Timing write failed");
+       }
++      {
++        std::ofstream f(dir / (stem+".profile"));
++        f.precision(17);
++        for (double v : profile_ms) f << v << ' ';
++        if (!f) mju_error("Profile write failed");
++      }
+       std::filesystem::rename(dir / (stem+".tmp"), dir / (stem+".rgb"));
+     }
+   }

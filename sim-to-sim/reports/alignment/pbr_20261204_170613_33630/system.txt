@@ -1,0 +1,24 @@
+Linux scps1 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64 x86_64 x86_64 GNU/Linux
+Fri Dec  4 17:06:13 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3090        Off |   00000000:01:00.0  On |                  N/A |
+|  0%   43C    P8             27W /  350W |     686MiB /  24576MiB |     34%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1912      G   /usr/lib/xorg/Xorg                      248MiB |
+|    0   N/A  N/A            2104    C+G   ...c/gnome-remote-desktop-daemon        260MiB |
+|    0   N/A  N/A            2146      G   /usr/bin/gnome-shell                     54MiB |
+|    0   N/A  N/A            2811      G   .../teamviewer/tv_bin/TeamViewer         19MiB |
++-----------------------------------------------------------------------------------------+

@@ -1,0 +1,839 @@
+{
+  "cases": {
+    "A": {
+      "history_exact": 1,
+      "history_frames": 48,
+      "mean_mae": 0.0018125249400493225,
+      "max_channel_error": 76,
+      "warnings": {
+        "dither": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "uv_meshes": [],
+        "count": 1728,
+        "instances": [
+          11,
+          14,
+          15,
+          16,
+          17,
+          18,
+          22,
+          23,
+          27,
+          28,
+          29,
+          30,
+          33,
+          34,
+          37,
+          38,
+          41,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59,
+          61,
+          62,
+          63,
+          64
+        ],
+        "masks": [
+          [
+            "0xb",
+            "0x3"
+          ]
+        ]
+      },
+      "expected_uv_count": 0,
+      "deadline_misses": 0,
+      "mean_wall_ms": 23.47972941977787,
+      "p95_wall_ms": 29.68063820298994,
+      "max_completion_ms": 32.10118800052442,
+      "paced_warnings": {
+        "dither": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "uv_meshes": [],
+        "count": 3780,
+        "instances": [
+          11,
+          14,
+          15,
+          16,
+          17,
+          18,
+          22,
+          23,
+          27,
+          28,
+          29,
+          30,
+          33,
+          34,
+          37,
+          38,
+          41,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59,
+          61,
+          62,
+          63,
+          64
+        ],
+        "masks": [
+          [
+            "0xb",
+            "0x3"
+          ]
+        ]
+      },
+      "original_first": {
+        "mae": 0.0,
+        "max": 0,
+        "changed_fraction": 0.0,
+        "exact": true
+      },
+      "original_sequence": [
+        {
+          "mae": 0.0,
+          "max": 0,
+          "changed_fraction": 0.0,
+          "exact": true
+        },
+        {
+          "mae": 0.0,
+          "max": 0,
+          "changed_fraction": 0.0,
+          "exact": true
+        },
+        {
+          "mae": 0.0018506348720043573,
+          "max": 75,
+          "changed_fraction": 0.6709244791666666,
+          "exact": false
+        },
+        {
+          "mae": 0.0018492590323166305,
+          "max": 76,
+          "changed_fraction": 0.6705327690972223,
+          "exact": false
+        },
+        {
+          "mae": 0.001850908621550472,
+          "max": 75,
+          "changed_fraction": 0.6709266493055556,
+          "exact": false
+        },
+        {
+          "mae": 0.001848057654774873,
+          "max": 76,
+          "changed_fraction": 0.6706586371527777,
+          "exact": false
+        },
+        {
+          "mae": 0.0018528149396332607,
+          "max": 75,
+          "changed_fraction": 0.6707443576388888,
+          "exact": false
+        },
+        {
+          "mae": 0.0018518617805918663,
+          "max": 75,
+          "changed_fraction": 0.671240234375,
+          "exact": false
+        }
+      ]
+    },
+    "B": {
+      "history_exact": 48,
+      "history_frames": 48,
+      "mean_mae": 0.0,
+      "max_channel_error": 0,
+      "warnings": {
+        "dither": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "uv_meshes": [],
+        "count": 1728,
+        "instances": [
+          11,
+          14,
+          15,
+          16,
+          17,
+          18,
+          22,
+          23,
+          27,
+          28,
+          29,
+          30,
+          33,
+          34,
+          37,
+          38,
+          41,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59,
+          61,
+          62,
+          63,
+          64
+        ],
+        "masks": [
+          [
+            "0xb",
+            "0x3"
+          ]
+        ]
+      },
+      "expected_uv_count": 0,
+      "deadline_misses": 0,
+      "mean_wall_ms": 23.207216269802302,
+      "p95_wall_ms": 28.511984439683147,
+      "max_completion_ms": 30.790418008109555,
+      "paced_warnings": {
+        "dither": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "uv_meshes": [],
+        "count": 3780,
+        "instances": [
+          11,
+          14,
+          15,
+          16,
+          17,
+          18,
+          22,
+          23,
+          27,
+          28,
+          29,
+          30,
+          33,
+          34,
+          37,
+          38,
+          41,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59,
+          61,
+          62,
+          63,
+          64
+        ],
+        "masks": [
+          [
+            "0xb",
+            "0x3"
+          ]
+        ]
+      },
+      "original_first": {
+        "mae": 0.0013551056417937545,
+        "max": 75,
+        "changed_fraction": 0.5698882378472222,
+        "exact": false
+      },
+      "original_sequence": [
+        {
+          "mae": 0.0013551056417937545,
+          "max": 75,
+          "changed_fraction": 0.5698882378472222,
+          "exact": false
+        },
+        {
+          "mae": 0.0013564942470043573,
+          "max": 76,
+          "changed_fraction": 0.57076171875,
+          "exact": false
+        },
+        {
+          "mae": 0.001355071600399419,
+          "max": 75,
+          "changed_fraction": 0.5685568576388889,
+          "exact": false
+        },
+        {
+          "mae": 0.0013537340572803197,
+          "max": 75,
+          "changed_fraction": 0.5700347222222222,
+          "exact": false
+        },
+        {
+          "mae": 0.0013555226488743645,
+          "max": 74,
+          "changed_fraction": 0.5671375868055556,
+          "exact": false
+        },
+        {
+          "mae": 0.0013579821396151055,
+          "max": 76,
+          "changed_fraction": 0.570810546875,
+          "exact": false
+        },
+        {
+          "mae": 0.001358352339778504,
+          "max": 76,
+          "changed_fraction": 0.5693250868055556,
+          "exact": false
+        },
+        {
+          "mae": 0.0013544404162127814,
+          "max": 75,
+          "changed_fraction": 0.5700705295138889,
+          "exact": false
+        }
+      ]
+    },
+    "C": {
+      "history_exact": 1,
+      "history_frames": 48,
+      "mean_mae": 0.0018125249400493225,
+      "max_channel_error": 76,
+      "warnings": {
+        "dither": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "uv_meshes": [
+          "mesh_000_mat0",
+          "mesh_000_mat1",
+          "mesh_001",
+          "mesh_004",
+          "mesh_005",
+          "mesh_006",
+          "mesh_010",
+          "mesh_011_mat0",
+          "mesh_011_mat1",
+          "mesh_012",
+          "mesh_016",
+          "mesh_017",
+          "mesh_020",
+          "mesh_021",
+          "mesh_024",
+          "mesh_025",
+          "mesh_028",
+          "mesh_029_mat0",
+          "mesh_029_mat1",
+          "mesh_029_mat10",
+          "mesh_029_mat2",
+          "mesh_029_mat3",
+          "mesh_029_mat4",
+          "mesh_029_mat5",
+          "mesh_029_mat6",
+          "mesh_029_mat7",
+          "mesh_029_mat8",
+          "mesh_029_mat9",
+          "mesh_032_mat0",
+          "mesh_032_mat1",
+          "mesh_032_mat2",
+          "mesh_032_mat3",
+          "mesh_034_mat0",
+          "mesh_034_mat1",
+          "mesh_034_mat2",
+          "mesh_034_mat3"
+        ],
+        "count": 0,
+        "instances": [],
+        "masks": []
+      },
+      "expected_uv_count": 36,
+      "deadline_misses": 0,
+      "mean_wall_ms": 23.757950290164445,
+      "p95_wall_ms": 29.783258710085647,
+      "max_completion_ms": 31.87789699586574,
+      "paced_warnings": {
+        "dither": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "uv_meshes": [
+          "mesh_000_mat0",
+          "mesh_000_mat1",
+          "mesh_001",
+          "mesh_004",
+          "mesh_005",
+          "mesh_006",
+          "mesh_010",
+          "mesh_011_mat0",
+          "mesh_011_mat1",
+          "mesh_012",
+          "mesh_016",
+          "mesh_017",
+          "mesh_020",
+          "mesh_021",
+          "mesh_024",
+          "mesh_025",
+          "mesh_028",
+          "mesh_029_mat0",
+          "mesh_029_mat1",
+          "mesh_029_mat10",
+          "mesh_029_mat2",
+          "mesh_029_mat3",
+          "mesh_029_mat4",
+          "mesh_029_mat5",
+          "mesh_029_mat6",
+          "mesh_029_mat7",
+          "mesh_029_mat8",
+          "mesh_029_mat9",
+          "mesh_032_mat0",
+          "mesh_032_mat1",
+          "mesh_032_mat2",
+          "mesh_032_mat3",
+          "mesh_034_mat0",
+          "mesh_034_mat1",
+          "mesh_034_mat2",
+          "mesh_034_mat3"
+        ],
+        "count": 0,
+        "instances": [],
+        "masks": []
+      },
+      "original_first": {
+        "mae": 0.0,
+        "max": 0,
+        "changed_fraction": 0.0,
+        "exact": true
+      },
+      "original_sequence": [
+        {
+          "mae": 0.0,
+          "max": 0,
+          "changed_fraction": 0.0,
+          "exact": true
+        },
+        {
+          "mae": 0.0,
+          "max": 0,
+          "changed_fraction": 0.0,
+          "exact": true
+        },
+        {
+          "mae": 0.0018506348720043573,
+          "max": 75,
+          "changed_fraction": 0.6709244791666666,
+          "exact": false
+        },
+        {
+          "mae": 0.0018492590323166305,
+          "max": 76,
+          "changed_fraction": 0.6705327690972223,
+          "exact": false
+        },
+        {
+          "mae": 0.001850908621550472,
+          "max": 75,
+          "changed_fraction": 0.6709266493055556,
+          "exact": false
+        },
+        {
+          "mae": 0.001848057654774873,
+          "max": 76,
+          "changed_fraction": 0.6706586371527777,
+          "exact": false
+        },
+        {
+          "mae": 0.0018528149396332607,
+          "max": 75,
+          "changed_fraction": 0.6707443576388888,
+          "exact": false
+        },
+        {
+          "mae": 0.0018518617805918663,
+          "max": 75,
+          "changed_fraction": 0.671240234375,
+          "exact": false
+        }
+      ]
+    },
+    "D": {
+      "history_exact": 48,
+      "history_frames": 48,
+      "mean_mae": 0.0,
+      "max_channel_error": 0,
+      "warnings": {
+        "dither": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "uv_meshes": [
+          "mesh_000_mat0",
+          "mesh_000_mat1",
+          "mesh_001",
+          "mesh_004",
+          "mesh_005",
+          "mesh_006",
+          "mesh_010",
+          "mesh_011_mat0",
+          "mesh_011_mat1",
+          "mesh_012",
+          "mesh_016",
+          "mesh_017",
+          "mesh_020",
+          "mesh_021",
+          "mesh_024",
+          "mesh_025",
+          "mesh_028",
+          "mesh_029_mat0",
+          "mesh_029_mat1",
+          "mesh_029_mat10",
+          "mesh_029_mat2",
+          "mesh_029_mat3",
+          "mesh_029_mat4",
+          "mesh_029_mat5",
+          "mesh_029_mat6",
+          "mesh_029_mat7",
+          "mesh_029_mat8",
+          "mesh_029_mat9",
+          "mesh_032_mat0",
+          "mesh_032_mat1",
+          "mesh_032_mat2",
+          "mesh_032_mat3",
+          "mesh_034_mat0",
+          "mesh_034_mat1",
+          "mesh_034_mat2",
+          "mesh_034_mat3"
+        ],
+        "count": 0,
+        "instances": [],
+        "masks": []
+      },
+      "expected_uv_count": 36,
+      "deadline_misses": 0,
+      "mean_wall_ms": 22.406544689438306,
+      "p95_wall_ms": 29.555132459063316,
+      "max_completion_ms": 33.443346997955814,
+      "paced_warnings": {
+        "dither": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "uv_meshes": [
+          "mesh_000_mat0",
+          "mesh_000_mat1",
+          "mesh_001",
+          "mesh_004",
+          "mesh_005",
+          "mesh_006",
+          "mesh_010",
+          "mesh_011_mat0",
+          "mesh_011_mat1",
+          "mesh_012",
+          "mesh_016",
+          "mesh_017",
+          "mesh_020",
+          "mesh_021",
+          "mesh_024",
+          "mesh_025",
+          "mesh_028",
+          "mesh_029_mat0",
+          "mesh_029_mat1",
+          "mesh_029_mat10",
+          "mesh_029_mat2",
+          "mesh_029_mat3",
+          "mesh_029_mat4",
+          "mesh_029_mat5",
+          "mesh_029_mat6",
+          "mesh_029_mat7",
+          "mesh_029_mat8",
+          "mesh_029_mat9",
+          "mesh_032_mat0",
+          "mesh_032_mat1",
+          "mesh_032_mat2",
+          "mesh_032_mat3",
+          "mesh_034_mat0",
+          "mesh_034_mat1",
+          "mesh_034_mat2",
+          "mesh_034_mat3"
+        ],
+        "count": 0,
+        "instances": [],
+        "masks": []
+      },
+      "original_first": {
+        "mae": 0.0013551056417937545,
+        "max": 75,
+        "changed_fraction": 0.5698882378472222,
+        "exact": false
+      },
+      "original_sequence": [
+        {
+          "mae": 0.0013551056417937545,
+          "max": 75,
+          "changed_fraction": 0.5698882378472222,
+          "exact": false
+        },
+        {
+          "mae": 0.0013564942470043573,
+          "max": 76,
+          "changed_fraction": 0.57076171875,
+          "exact": false
+        },
+        {
+          "mae": 0.001355071600399419,
+          "max": 75,
+          "changed_fraction": 0.5685568576388889,
+          "exact": false
+        },
+        {
+          "mae": 0.0013537340572803197,
+          "max": 75,
+          "changed_fraction": 0.5700347222222222,
+          "exact": false
+        },
+        {
+          "mae": 0.0013555226488743645,
+          "max": 74,
+          "changed_fraction": 0.5671375868055556,
+          "exact": false
+        },
+        {
+          "mae": 0.0013579821396151055,
+          "max": 76,
+          "changed_fraction": 0.570810546875,
+          "exact": false
+        },
+        {
+          "mae": 0.001358352339778504,
+          "max": 76,
+          "changed_fraction": 0.5693250868055556,
+          "exact": false
+        },
+        {
+          "mae": 0.0013544404162127814,
+          "max": 75,
+          "changed_fraction": 0.5700705295138889,
+          "exact": false
+        }
+      ]
+    }
+  },
+  "original_warnings": {
+    "dither": [],
+    "uv_meshes": [],
+    "count": 288,
+    "instances": [
+      11,
+      14,
+      15,
+      16,
+      17,
+      18,
+      22,
+      23,
+      27,
+      28,
+      29,
+      30,
+      33,
+      34,
+      37,
+      38,
+      41,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      56,
+      57,
+      58,
+      59,
+      61,
+      62,
+      63,
+      64
+    ],
+    "masks": [
+      [
+        "0xb",
+        "0x3"
+      ]
+    ]
+  },
+  "cross_case_fresh": {
+    "A_B": {
+      "0": {
+        "mae": 0.0013551056417937545,
+        "max": 75,
+        "changed_fraction": 0.5698882378472222,
+        "exact": false
+      },
+      "25": {
+        "mae": 0.0013575169072258533,
+        "max": 76,
+        "changed_fraction": 0.5690939670138889,
+        "exact": false
+      },
+      "50": {
+        "mae": 0.0013557722857661584,
+        "max": 76,
+        "changed_fraction": 0.5677289496527778,
+        "exact": false
+      },
+      "99": {
+        "mae": 0.0013589097676107481,
+        "max": 75,
+        "changed_fraction": 0.5691764322916667,
+        "exact": false
+      }
+    },
+    "A_C": {
+      "0": {
+        "mae": 0.0,
+        "max": 0,
+        "changed_fraction": 0.0,
+        "exact": true
+      },
+      "25": {
+        "mae": 0.0,
+        "max": 0,
+        "changed_fraction": 0.0,
+        "exact": true
+      },
+      "50": {
+        "mae": 0.0,
+        "max": 0,
+        "changed_fraction": 0.0,
+        "exact": true
+      },
+      "99": {
+        "mae": 0.0,
+        "max": 0,
+        "changed_fraction": 0.0,
+        "exact": true
+      }
+    },
+    "B_D": {
+      "0": {
+        "mae": 0.0,
+        "max": 0,
+        "changed_fraction": 0.0,
+        "exact": true
+      },
+      "25": {
+        "mae": 0.0,
+        "max": 0,
+        "changed_fraction": 0.0,
+        "exact": true
+      },
+      "50": {
+        "mae": 0.0,
+        "max": 0,
+        "changed_fraction": 0.0,
+        "exact": true
+      },
+      "99": {
+        "mae": 0.0,
+        "max": 0,
+        "changed_fraction": 0.0,
+        "exact": true
+      }
+    },
+    "C_D": {
+      "0": {
+        "mae": 0.0013551056417937545,
+        "max": 75,
+        "changed_fraction": 0.5698882378472222,
+        "exact": false
+      },
+      "25": {
+        "mae": 0.0013575169072258533,
+        "max": 76,
+        "changed_fraction": 0.5690939670138889,
+        "exact": false
+      },
+      "50": {
+        "mae": 0.0013557722857661584,
+        "max": 76,
+        "changed_fraction": 0.5677289496527778,
+        "exact": false
+      },
+      "99": {
+        "mae": 0.0013589097676107481,
+        "max": 75,
+        "changed_fraction": 0.5691764322916667,
+        "exact": false
+      }
+    }
+  }
+}

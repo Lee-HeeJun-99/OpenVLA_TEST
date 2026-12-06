@@ -1,0 +1,3074 @@
+{
+  "dark_linear": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "panels": [
+        {
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.99999375
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            5.488802521953181e-05
+          ]
+        },
+        {
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999921875
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            6.126713727092971e-05
+          ]
+        },
+        {
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.999996875
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            3.893729935742832e-05
+          ]
+        },
+        {
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.99998515625
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            8.383070971085159e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "key_half_linear": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 2.384185791015625e-07,
+      "max": 1.0,
+      "panels": [
+        {
+          "mean": [
+            0.10758740234375,
+            0.10757294921875,
+            0.1075625,
+            0.9999953125
+          ],
+          "std": [
+            0.0034374706613849166,
+            0.003430001025630698,
+            0.003428749946930789,
+            4.761140307872692e-05
+          ]
+        },
+        {
+          "mean": [
+            0.164120703125,
+            0.1640923828125,
+            0.164077734375,
+            0.9999984375
+          ],
+          "std": [
+            0.0029940596959871675,
+            0.0029836962885790657,
+            0.0029784286360248075,
+            2.7577129054254093e-05
+          ]
+        },
+        {
+          "mean": [
+            0.287016796875,
+            0.286509375,
+            0.286323828125,
+            0.99999921875
+          ],
+          "std": [
+            0.003319811680979501,
+            0.0032295015839842916,
+            0.003178353240483051,
+            1.9515618744995116e-05
+          ]
+        },
+        {
+          "mean": [
+            0.537771875,
+            0.53647578125,
+            0.53621875,
+            0.99999765625
+          ],
+          "std": [
+            0.005240909284365939,
+            0.004923992228150916,
+            0.004883774905154688,
+            3.374782979133636e-05
+          ]
+        },
+        {
+          "mean": [
+            0.75082890625,
+            0.75017109375,
+            0.749934375,
+            0.99999921875
+          ],
+          "std": [
+            0.009239991550193992,
+            0.00905345096442432,
+            0.009077907968576035,
+            1.9515618744995028e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            92.2304,
+            92.2272,
+            92.2208,
+            255.0
+          ],
+          "std": [
+            1.4360069080613793,
+            1.4309368120221064,
+            1.4330552536451608,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            112.6688,
+            112.6528,
+            112.6528,
+            255.0
+          ],
+          "std": [
+            0.9435605756918847,
+            0.9462833402316699,
+            0.9394956945084983,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            145.8944,
+            145.7776,
+            145.7312,
+            255.0
+          ],
+          "std": [
+            0.8419314936501638,
+            0.8372205444206404,
+            0.8244674402303576,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            193.8832,
+            193.688,
+            193.656,
+            255.0
+          ],
+          "std": [
+            0.9212805001735381,
+            0.8636295502123628,
+            0.8662932528884216,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            224.7008,
+            224.6272,
+            224.6064,
+            255.0
+          ],
+          "std": [
+            1.261776271769286,
+            1.2355647129956404,
+            1.23882163365031,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "key_linear": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 5.364418029785156e-07,
+      "max": 1.3916015625,
+      "panels": [
+        {
+          "mean": [
+            0.19499140625,
+            0.195002734375,
+            0.19500234375,
+            0.999996875
+          ],
+          "std": [
+            0.005190862880999729,
+            0.00520507209339472,
+            0.005209581578122776,
+            3.893729935742833e-05
+          ]
+        },
+        {
+          "mean": [
+            0.272865234375,
+            0.272903125,
+            0.272906640625,
+            0.999996875
+          ],
+          "std": [
+            0.0068706779072217625,
+            0.0068579703635495695,
+            0.006878661067997097,
+            3.893729935742837e-05
+          ]
+        },
+        {
+          "mean": [
+            0.439756640625,
+            0.4395296875,
+            0.439415625,
+            0.99999765625
+          ],
+          "std": [
+            0.004468080628954208,
+            0.004456513136789676,
+            0.004468403136123023,
+            3.374782979133625e-05
+          ]
+        },
+        {
+          "mean": [
+            0.8078609375,
+            0.8070046875,
+            0.80676328125,
+            0.99999921875
+          ],
+          "std": [
+            0.007644139257642725,
+            0.007563022321838353,
+            0.007524312643804667,
+            1.9515618744995024e-05
+          ]
+        },
+        {
+          "mean": [
+            1.1787578125,
+            1.1781453125,
+            1.1777765625,
+            1.0
+          ],
+          "std": [
+            0.014438789343130965,
+            0.014647256702408483,
+            0.014644626254192999,
+            0.0
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            122.0864,
+            122.0912,
+            122.0896,
+            255.0
+          ],
+          "std": [
+            1.5764945416968668,
+            1.5838189795554285,
+            1.5854248137329001,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            142.5648,
+            142.5728,
+            142.5664,
+            255.0
+          ],
+          "std": [
+            1.6539047614660172,
+            1.6496969903591412,
+            1.6519052757346588,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            177.0032,
+            176.9456,
+            176.9136,
+            255.0
+          ],
+          "std": [
+            0.8504056443838998,
+            0.8728348297358417,
+            0.8793947009164852,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            232.1792,
+            232.0496,
+            232.0176,
+            255.0
+          ],
+          "std": [
+            1.0491364830182923,
+            1.0380461646766976,
+            1.0329037902922014,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            255.0,
+            255.0,
+            255.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "key_double_linear": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 1.1324882507324219e-06,
+      "max": 2.787109375,
+      "panels": [
+        {
+          "mean": [
+            0.3895625,
+            0.389606640625,
+            0.389604296875,
+            0.9999984375
+          ],
+          "std": [
+            0.008353991677091737,
+            0.008354312007207397,
+            0.008361077933289655,
+            2.7577129054254378e-05
+          ]
+        },
+        {
+          "mean": [
+            0.525162890625,
+            0.5253703125,
+            0.5254078125,
+            0.9999984375
+          ],
+          "std": [
+            0.015723345219764866,
+            0.015721660469242945,
+            0.015729645011179825,
+            2.7577129054254168e-05
+          ]
+        },
+        {
+          "mean": [
+            0.78705234375,
+            0.787125,
+            0.7869,
+            0.9999984375
+          ],
+          "std": [
+            0.013051646909894044,
+            0.013053793309815749,
+            0.012980085548624459,
+            2.7577129054254317e-05
+          ]
+        },
+        {
+          "mean": [
+            1.4344390625,
+            1.433928125,
+            1.433353125,
+            0.99999921875
+          ],
+          "std": [
+            0.024020188753909433,
+            0.023702110640787324,
+            0.023621028001913624,
+            1.9515618744995017e-05
+          ]
+        },
+        {
+          "mean": [
+            2.18810625,
+            2.18696875,
+            2.1858375,
+            0.999996875
+          ],
+          "std": [
+            0.05904646888918299,
+            0.059441664877739574,
+            0.05977022866256244,
+            3.893729935742832e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            167.6064,
+            167.6112,
+            167.6128,
+            255.0
+          ],
+          "std": [
+            1.6342212334931951,
+            1.632922092446549,
+            1.6328123468420928,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            191.6432,
+            191.68,
+            191.6832,
+            255.0
+          ],
+          "std": [
+            2.5847038050809603,
+            2.580542578606298,
+            2.577215117137105,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            229.4272,
+            229.44,
+            229.4048,
+            255.0
+          ],
+          "std": [
+            1.7522271998802015,
+            1.7545369759569005,
+            1.7346287672006373,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            255.0,
+            255.0,
+            255.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            255.0,
+            255.0,
+            255.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "dome_half_linear": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.01155853271484375,
+      "max": 1.0,
+      "panels": [
+        {
+          "mean": [
+            0.0132695068359375,
+            0.013271044921875,
+            0.0132643310546875,
+            0.99999765625
+          ],
+          "std": [
+            8.858538034722928e-05,
+            8.978049829834227e-05,
+            9.591068725662672e-05,
+            3.3747829791336345e-05
+          ]
+        },
+        {
+          "mean": [
+            0.0202016845703125,
+            0.020211474609375,
+            0.020228173828125,
+            0.99999765625
+          ],
+          "std": [
+            9.615035832021424e-05,
+            9.82956545512521e-05,
+            0.00011173170854867346,
+            3.3747829791336264e-05
+          ]
+        },
+        {
+          "mean": [
+            0.049513818359375,
+            0.049529248046875,
+            0.049596435546875,
+            0.999996875
+          ],
+          "std": [
+            0.00024034414373238364,
+            0.00023906962066218239,
+            0.0002480120296483224,
+            3.89372993574284e-05
+          ]
+        },
+        {
+          "mean": [
+            0.1232986328125,
+            0.12325732421875,
+            0.12327529296875,
+            1.0
+          ],
+          "std": [
+            0.0005906198491270529,
+            0.0005665249404198153,
+            0.0005766554346626133,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.1913451171875,
+            0.19128671875,
+            0.1915146484375,
+            0.9999953125
+          ],
+          "std": [
+            0.001090040724807234,
+            0.0010776172448469835,
+            0.001150108730317588,
+            4.761140307872722e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 28.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            30.1616,
+            30.1696,
+            30.1712,
+            255.0
+          ],
+          "std": [
+            0.3680834687947827,
+            0.3752810147076435,
+            0.37668363383614356,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            39.0,
+            39.0,
+            39.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            63.0,
+            63.0,
+            63.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            98.3472,
+            98.3424,
+            98.336,
+            255.0
+          ],
+          "std": [
+            0.4760799932784404,
+            0.4745126341837465,
+            0.47233886141201403,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            121.0784,
+            121.0832,
+            121.1296,
+            255.0
+          ],
+          "std": [
+            0.32780091519091187,
+            0.298458975405332,
+            0.37630285675237624,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "dome_linear": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.022796630859375,
+      "max": 1.0,
+      "panels": [
+        {
+          "mean": [
+            0.02486806640625,
+            0.0248572998046875,
+            0.0248399658203125,
+            0.99999609375
+          ],
+          "std": [
+            0.00016892305613425888,
+            0.00016709655712559938,
+            0.00016102429984322033,
+            4.3498159084609577e-05
+          ]
+        },
+        {
+          "mean": [
+            0.03830029296875,
+            0.038276708984375,
+            0.0382603515625,
+            0.999996875
+          ],
+          "std": [
+            0.0002448252120604599,
+            0.00023512897523382062,
+            0.00022715348609568384,
+            3.893729935742832e-05
+          ]
+        },
+        {
+          "mean": [
+            0.09414501953125,
+            0.094093359375,
+            0.09413681640625,
+            0.9999984375
+          ],
+          "std": [
+            0.000528550413443014,
+            0.0005049191158974207,
+            0.0005049390419909205,
+            2.7577129054254286e-05
+          ]
+        },
+        {
+          "mean": [
+            0.231858203125,
+            0.2316416015625,
+            0.2316876953125,
+            0.9999984375
+          ],
+          "std": [
+            0.0009288337236457538,
+            0.0008915507541314649,
+            0.0008874485914358156,
+            2.757712905425418e-05
+          ]
+        },
+        {
+          "mean": [
+            0.35844765625,
+            0.358287890625,
+            0.358615625,
+            0.99999765625
+          ],
+          "std": [
+            0.0032052471057297696,
+            0.0031816288990345557,
+            0.003186069876786394,
+            3.374782979133625e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 42.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            43.8768,
+            43.8496,
+            43.8224,
+            255.0
+          ],
+          "std": [
+            0.3286666396213628,
+            0.35746306102869196,
+            0.38217566641532463,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            55.0016,
+            55.0,
+            55.0,
+            255.0
+          ],
+          "std": [
+            0.03996798718974943,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            86.4912,
+            86.408,
+            86.4576,
+            255.0
+          ],
+          "std": [
+            0.499922554002116,
+            0.49146312170904527,
+            0.4981989963859839,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            132.1824,
+            132.0816,
+            132.0848,
+            255.0
+          ],
+          "std": [
+            0.38617384686174455,
+            0.2737543424313085,
+            0.27858384734223346,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            161.328,
+            161.3056,
+            161.3696,
+            255.0
+          ],
+          "std": [
+            0.7175067943929114,
+            0.7360765177615703,
+            0.7151194585522037,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "dome_double_linear": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.037811279296875,
+      "max": 1.0,
+      "panels": [
+        {
+          "mean": [
+            0.04956552734375,
+            0.04954140625,
+            0.04950537109375,
+            0.99999609375
+          ],
+          "std": [
+            0.0003372839483391569,
+            0.000339873515612331,
+            0.0003406592045680284,
+            4.3498159084609787e-05
+          ]
+        },
+        {
+          "mean": [
+            0.0762427734375,
+            0.076184765625,
+            0.0761505859375,
+            1.0
+          ],
+          "std": [
+            0.0004775098446135757,
+            0.0004731047313788225,
+            0.00046685127739340795,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.190026953125,
+            0.189858203125,
+            0.189890625,
+            0.99999921875
+          ],
+          "std": [
+            0.001349398160932685,
+            0.0013042652876902895,
+            0.0013118676978603643,
+            1.951561874499515e-05
+          ]
+        },
+        {
+          "mean": [
+            0.46618359375,
+            0.46568203125,
+            0.465807421875,
+            0.99999765625
+          ],
+          "std": [
+            0.0028011203704214256,
+            0.002813305114797417,
+            0.0027897787180007957,
+            3.374782979133626e-05
+          ]
+        },
+        {
+          "mean": [
+            0.71951953125,
+            0.71931875,
+            0.72008515625,
+            0.999996875
+          ],
+          "std": [
+            0.00632862652333624,
+            0.006252746759706148,
+            0.006228965776791315,
+            3.893729935742834e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 55.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            63.0144,
+            63.0128,
+            63.0128,
+            255.0
+          ],
+          "std": [
+            0.1191328670015124,
+            0.11241067564960168,
+            0.11241067564960168,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            78.024,
+            78.0112,
+            78.0064,
+            255.0
+          ],
+          "std": [
+            0.16316862443496927,
+            0.1194761900966046,
+            0.09777034315169408,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            120.6896,
+            120.6592,
+            120.664,
+            255.0
+          ],
+          "std": [
+            0.469522991982289,
+            0.48399933884252166,
+            0.47906575749055347,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            181.6784,
+            181.5808,
+            181.6032,
+            255.0
+          ],
+          "std": [
+            0.543114573547793,
+            0.5030619842524356,
+            0.5116148551400759,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            220.5472,
+            220.5296,
+            220.6432,
+            255.0
+          ],
+          "std": [
+            0.9388142308252491,
+            0.9171280390436193,
+            0.9238472601030961,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "both_linear": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.208984375,
+      "max": 2.1015625,
+      "panels": [
+        {
+          "mean": [
+            0.2440974609375,
+            0.243866015625,
+            0.2439693359375,
+            0.99999765625
+          ],
+          "std": [
+            0.00585575012874632,
+            0.005837967612510933,
+            0.005878943547431519,
+            3.3747829791336345e-05
+          ]
+        },
+        {
+          "mean": [
+            0.36148046875,
+            0.361276171875,
+            0.36149609375,
+            0.999996875
+          ],
+          "std": [
+            0.007245979509712661,
+            0.007301793126440111,
+            0.007173382768897883,
+            3.8937299357428335e-05
+          ]
+        },
+        {
+          "mean": [
+            0.66287890625,
+            0.66228515625,
+            0.662896875,
+            0.999996875
+          ],
+          "std": [
+            0.005802478970839215,
+            0.0056379381369031515,
+            0.005546954004719062,
+            3.8937299357428335e-05
+          ]
+        },
+        {
+          "mean": [
+            1.269059375,
+            1.2676625,
+            1.268553125,
+            0.99999765625
+          ],
+          "std": [
+            0.008753842069432282,
+            0.009124027934097289,
+            0.009213534541640344,
+            3.3747829791336325e-05
+          ]
+        },
+        {
+          "mean": [
+            1.796209375,
+            1.7976265625,
+            1.8009734375,
+            0.999996875
+          ],
+          "std": [
+            0.014522828036566618,
+            0.014405899534782602,
+            0.014313983615790709,
+            3.893729935742832e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 126.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            135.4304,
+            135.3776,
+            135.3984,
+            255.0
+          ],
+          "std": [
+            1.5206432323197985,
+            1.519413781693457,
+            1.5480560196582054,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            162.008,
+            161.952,
+            162.0,
+            255.0
+          ],
+          "std": [
+            1.4886020287504598,
+            1.5076126823557892,
+            1.4977316181479243,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            212.6432,
+            212.5312,
+            212.6064,
+            255.0
+          ],
+          "std": [
+            0.8592402225222006,
+            0.8310394455138673,
+            0.8496346508941311,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            255.0,
+            255.0,
+            255.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            255.0,
+            255.0,
+            255.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "emission_linear": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 2.384185791015625e-07,
+      "max": 1.0,
+      "panels": [
+        {
+          "mean": [
+            0.0199432373046875,
+            0.0199432373046875,
+            0.0199434326171875,
+            0.9999953125
+          ],
+          "std": [
+            0.0,
+            0.0,
+            3.4471411317817926e-06,
+            4.761140307872715e-05
+          ]
+        },
+        {
+          "mean": [
+            0.050090576171875,
+            0.050091796875,
+            0.050092041015625,
+            0.99999921875
+          ],
+          "std": [
+            3.984357048443013e-05,
+            4.1771597661027816e-05,
+            4.21423776705532e-05,
+            1.951561874499515e-05
+          ]
+        },
+        {
+          "mean": [
+            0.18055078125,
+            0.1806640625,
+            0.18066328125,
+            0.99999765625
+          ],
+          "std": [
+            0.00020610790559801316,
+            0.0,
+            1.9515618744994977e-05,
+            3.374782979133626e-05
+          ]
+        },
+        {
+          "mean": [
+            0.49944375,
+            0.499267578125,
+            0.499405078125,
+            0.99999921875
+          ],
+          "std": [
+            0.0006648919452272859,
+            0.0,
+            0.000591909152921712,
+            1.9515618744995183e-05
+          ]
+        },
+        {
+          "mean": [
+            0.8019453125,
+            0.8021875,
+            0.8022578125,
+            0.99999921875
+          ],
+          "std": [
+            0.0017972825624745167,
+            0.0015398752612833647,
+            0.0014490871318264555,
+            1.9515618744995194e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            39.0,
+            39.0,
+            39.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            63.0,
+            63.0,
+            63.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            118.0,
+            118.0,
+            118.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            187.0656,
+            187.0,
+            187.0512,
+            255.0
+          ],
+          "std": [
+            0.2475815825137245,
+            0.0,
+            0.22040544457884725,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            231.0,
+            231.0,
+            231.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "key_aces": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 5.960464477539062e-07,
+      "max": 1.521484375,
+      "panels": [
+        {
+          "mean": [
+            0.21539296875,
+            0.2158029296875,
+            0.2162244140625,
+            0.99999765625
+          ],
+          "std": [
+            0.007283110957238949,
+            0.007272565789684079,
+            0.0071768935891488445,
+            3.374782979133622e-05
+          ]
+        },
+        {
+          "mean": [
+            0.298931640625,
+            0.298871875,
+            0.29914921875,
+            1.0
+          ],
+          "std": [
+            0.006951936015792706,
+            0.006889438584795705,
+            0.006818818587282511,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.509428125,
+            0.509837890625,
+            0.51061484375,
+            1.0
+          ],
+          "std": [
+            0.011658706882282967,
+            0.011706399090373002,
+            0.011839095430100545,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.85465390625,
+            0.8544578125,
+            0.855171875,
+            0.9999984375
+          ],
+          "std": [
+            0.009945347051687821,
+            0.010046524585646525,
+            0.009870780719462811,
+            2.7577129054254286e-05
+          ]
+        },
+        {
+          "mean": [
+            1.238634375,
+            1.2394640625,
+            1.2404296875,
+            0.99999921875
+          ],
+          "std": [
+            0.013015158304958321,
+            0.013242482574146064,
+            0.013251114708416991,
+            1.951561874499505e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            154.0672,
+            154.1936,
+            154.3248,
+            255.0
+          ],
+          "std": [
+            2.42690835426474,
+            2.401191171064891,
+            2.3715195466198464,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            176.5136,
+            176.5008,
+            176.5952,
+            255.0
+          ],
+          "std": [
+            1.569781844716011,
+            1.5565344069438356,
+            1.5266096292110864,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            206.7424,
+            206.7856,
+            206.8576,
+            255.0
+          ],
+          "std": [
+            1.087769387324355,
+            1.0682849058186659,
+            1.0720644756729873,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            226.9936,
+            226.9808,
+            227.0128,
+            255.0
+          ],
+          "std": [
+            0.4270351741952903,
+            0.4228845705390546,
+            0.4037773643977576,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            236.9728,
+            236.984,
+            236.984,
+            255.0
+          ],
+          "std": [
+            0.1626657923473776,
+            0.12547509713086533,
+            0.12547509713086533,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "emission_aces": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 2.384185791015625e-07,
+      "max": 1.044921875,
+      "panels": [
+        {
+          "mean": [
+            0.0200612548828125,
+            0.0200624267578125,
+            0.0200626708984375,
+            0.99999921875
+          ],
+          "std": [
+            7.575717032208476e-05,
+            7.512959568736987e-05,
+            7.498470786279725e-05,
+            1.9515618744995136e-05
+          ]
+        },
+        {
+          "mean": [
+            0.051142333984375,
+            0.051142919921875,
+            0.051144384765625,
+            0.99999921875
+          ],
+          "std": [
+            0.0001838338377811056,
+            0.00018383303368625528,
+            0.00018382285250370903,
+            1.9515618744995214e-05
+          ]
+        },
+        {
+          "mean": [
+            0.1842474609375,
+            0.1842703125,
+            0.1842876953125,
+            1.0
+          ],
+          "std": [
+            0.001567170948005815,
+            0.0015624170388132152,
+            0.0015640777678606682,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.52235234375,
+            0.52235,
+            0.52229140625,
+            1.0
+          ],
+          "std": [
+            0.003365846238085984,
+            0.0033039427352265283,
+            0.0033625335805130643,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.83075,
+            0.8307828125,
+            0.83075078125,
+            0.9999984375
+          ],
+          "std": [
+            0.005991181568922524,
+            0.006062250619065456,
+            0.006021167495412531,
+            2.757712905425421e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            26.0,
+            26.0,
+            26.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            60.4128,
+            60.4144,
+            60.4176,
+            255.0
+          ],
+          "std": [
+            0.4923374452547747,
+            0.4926181482649645,
+            0.49316350229918526,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            142.7136,
+            142.7296,
+            142.7504,
+            255.0
+          ],
+          "std": [
+            0.7712165973317798,
+            0.7686896903172253,
+            0.7642642474955947,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            207.912,
+            207.9184,
+            207.9104,
+            255.0
+          ],
+          "std": [
+            0.3922448215082035,
+            0.3770164983127403,
+            0.38983565768153866,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            226.0304,
+            226.0368,
+            226.0352,
+            255.0
+          ],
+          "std": [
+            0.19767609870695177,
+            0.21223986430451927,
+            0.20871262539674185,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "key_linear_ev-1": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 2.384185791015625e-07,
+      "max": 1.0,
+      "panels": [
+        {
+          "mean": [
+            0.1066208984375,
+            0.10677392578125,
+            0.1070388671875,
+            0.99999765625
+          ],
+          "std": [
+            0.003045189722599359,
+            0.0029704659572333592,
+            0.0029117642926461164,
+            3.3747829791336406e-05
+          ]
+        },
+        {
+          "mean": [
+            0.14967265625,
+            0.1497658203125,
+            0.1499712890625,
+            0.99999921875
+          ],
+          "std": [
+            0.0035046188613081894,
+            0.0035230540755033695,
+            0.0034746679243415892,
+            1.951561874499519e-05
+          ]
+        },
+        {
+          "mean": [
+            0.250626171875,
+            0.25064375,
+            0.250921875,
+            0.99999921875
+          ],
+          "std": [
+            0.0046633709786899616,
+            0.004569086975111415,
+            0.004708121550981709,
+            1.9515618744995194e-05
+          ]
+        },
+        {
+          "mean": [
+            0.43266796875,
+            0.432682421875,
+            0.43279609375,
+            1.0
+          ],
+          "std": [
+            0.003412648761566918,
+            0.003374110035294267,
+            0.0033758337276787805,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.61724375,
+            0.617684375,
+            0.61808203125,
+            1.0
+          ],
+          "std": [
+            0.0055078023049551,
+            0.005728712612215708,
+            0.0055699810341421335,
+            0.0
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            91.8368,
+            91.9024,
+            92.0032,
+            255.0
+          ],
+          "std": [
+            1.27959593622362,
+            1.2503096576448491,
+            1.2276765697853846,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            107.92,
+            107.9552,
+            107.9984,
+            255.0
+          ],
+          "std": [
+            1.2158947322856533,
+            1.2203249403335164,
+            1.1966609544896116,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            137.1056,
+            137.1136,
+            137.1968,
+            255.0
+          ],
+          "std": [
+            1.2515784593863866,
+            1.251517095368657,
+            1.304020613333997,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            175.6368,
+            175.6512,
+            175.6704,
+            255.0
+          ],
+          "std": [
+            0.6888292676708828,
+            0.6764159666950486,
+            0.6742134973433882,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            205.9968,
+            206.0432,
+            206.096,
+            255.0
+          ],
+          "std": [
+            0.8079540580998378,
+            0.8445908832091473,
+            0.8160784276036187,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "key_linear_ev+1": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 1.1920928955078125e-06,
+      "max": 3.236328125,
+      "panels": [
+        {
+          "mean": [
+            0.4311359375,
+            0.43214921875,
+            0.43320078125,
+            0.99999921875
+          ],
+          "std": [
+            0.01460139313413344,
+            0.014426944171918336,
+            0.014246934870288499,
+            1.951561874499521e-05
+          ]
+        },
+        {
+          "mean": [
+            0.6289734375,
+            0.62947734375,
+            0.63034140625,
+            0.99999921875
+          ],
+          "std": [
+            0.0123439997996876,
+            0.012245985072284932,
+            0.012023664816727057,
+            1.9515618744995095e-05
+          ]
+        },
+        {
+          "mean": [
+            1.08679375,
+            1.0875640625,
+            1.08874375,
+            0.99999921875
+          ],
+          "std": [
+            0.013078969320117028,
+            0.01296799169469775,
+            0.013106211812951055,
+            1.9515618744995075e-05
+          ]
+        },
+        {
+          "mean": [
+            1.9882609375,
+            1.990728125,
+            1.9917140625,
+            0.99999921875
+          ],
+          "std": [
+            0.018154724145220763,
+            0.01907787187588021,
+            0.019266966067477048,
+            1.9515618744995143e-05
+          ]
+        },
+        {
+          "mean": [
+            2.834509375,
+            2.838575,
+            2.841728125,
+            0.99999921875
+          ],
+          "std": [
+            0.025553544809747062,
+            0.026237704337579767,
+            0.02656355990532415,
+            1.9515618744995122e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            175.4096,
+            175.6,
+            175.776,
+            255.0
+          ],
+          "std": [
+            2.694926314391541,
+            2.657517638699694,
+            2.6323039338191965,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            207.7216,
+            207.8112,
+            207.9248,
+            255.0
+          ],
+          "std": [
+            1.8037997228073828,
+            1.7985423431212233,
+            1.7805462532604923,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            255.0,
+            255.0,
+            255.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            255.0,
+            255.0,
+            255.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            255.0,
+            255.0,
+            255.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "emission_linear_ev-1": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 1.1920928955078125e-07,
+      "max": 1.0,
+      "panels": [
+        {
+          "mean": [
+            0.00998211669921875,
+            0.00998262939453125,
+            0.00998270263671875,
+            0.9999984375
+          ],
+          "std": [
+            1.8634823864513145e-05,
+            1.9272602275043248e-05,
+            1.9533294570719587e-05,
+            2.7577129054254168e-05
+          ]
+        },
+        {
+          "mean": [
+            0.02548984375,
+            0.0254902099609375,
+            0.0254909423828125,
+            0.9999984375
+          ],
+          "std": [
+            0.00013423328911545593,
+            0.00013473130825816736,
+            0.00013475477534309502,
+            2.757712905425431e-05
+          ]
+        },
+        {
+          "mean": [
+            0.09006845703125,
+            0.09007802734375,
+            0.09008232421875,
+            0.9999984375
+          ],
+          "std": [
+            0.0001808559475073436,
+            0.00018886890430320954,
+            0.00018904433990778852,
+            2.75771290542545e-05
+          ]
+        },
+        {
+          "mean": [
+            0.259491796875,
+            0.259489453125,
+            0.259497265625,
+            0.9999984375
+          ],
+          "std": [
+            0.002692741754104331,
+            0.002697527282972843,
+            0.0027021300779214554,
+            2.757712905425426e-05
+          ]
+        },
+        {
+          "mean": [
+            0.40354921875,
+            0.40345390625,
+            0.40340703125,
+            0.999996875
+          ],
+          "std": [
+            0.002459048878472871,
+            0.002518222346541522,
+            0.0024782983245463545,
+            3.89372993574284e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            25.0,
+            25.0,
+            25.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            44.0512,
+            44.0528,
+            44.0528,
+            255.0
+          ],
+          "std": [
+            0.22040544457884706,
+            0.22363398668359885,
+            0.22363398668359885,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            85.0,
+            85.0,
+            85.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            139.2736,
+            139.272,
+            139.272,
+            255.0
+          ],
+          "std": [
+            0.6743463798375449,
+            0.6808935305905032,
+            0.6832393431294779,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            170.3904,
+            170.3664,
+            170.36,
+            255.0
+          ],
+          "std": [
+            0.5071369045928352,
+            0.5292929623563897,
+            0.5215361924162126,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "emission_linear_ev+1": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 4.76837158203125e-07,
+      "max": 1.9794921875,
+      "panels": [
+        {
+          "mean": [
+            0.039858544921875,
+            0.039853466796875,
+            0.039852099609375,
+            0.99999921875
+          ],
+          "std": [
+            5.1276878193827915e-05,
+            5.421953799859657e-05,
+            5.490470259629383e-05,
+            1.9515618744995153e-05
+          ]
+        },
+        {
+          "mean": [
+            0.1007267578125,
+            0.10072529296875,
+            0.10072431640625,
+            1.0
+          ],
+          "std": [
+            0.0001518589541903054,
+            0.000156381048559704,
+            0.00015837892913159678,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.362165625,
+            0.36218125,
+            0.362181640625,
+            0.9999984375
+          ],
+          "std": [
+            0.00036996415248114557,
+            0.0003854924527826014,
+            0.00038549364025841756,
+            2.757712905425432e-05
+          ]
+        },
+        {
+          "mean": [
+            1.0172125,
+            1.01716875,
+            1.017103125,
+            1.0
+          ],
+          "std": [
+            0.007658879331676878,
+            0.007661048560025091,
+            0.007628110597589839,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            1.6045546875,
+            1.6044140625,
+            1.6043828125,
+            0.99999921875
+          ],
+          "std": [
+            0.000954788507340759,
+            0.0015108655942041955,
+            0.0014041651211663005,
+            1.95156187449952e-05
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            56.0,
+            56.0,
+            56.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            89.0272,
+            89.0288,
+            89.0288,
+            255.0
+          ],
+          "std": [
+            0.16266579234737924,
+            0.16724401334577,
+            0.16724401334577,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            162.0128,
+            162.0128,
+            162.0128,
+            255.0
+          ],
+          "std": [
+            0.11241067564960178,
+            0.11241067564960178,
+            0.11241067564960178,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            255.0,
+            255.0,
+            255.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            255.0,
+            255.0,
+            255.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  },
+  "emission_linear_gamma_off": {
+    "HdrColor": {
+      "dtype": "float16",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 2.384185791015625e-07,
+      "max": 1.0,
+      "panels": [
+        {
+          "mean": [
+            0.0199199951171875,
+            0.0199170654296875,
+            0.0199211669921875,
+            1.0
+          ],
+          "std": [
+            2.963766633642289e-05,
+            3.0206579398615344e-05,
+            2.932518163756512e-05,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.050236083984375,
+            0.050236328125,
+            0.050236328125,
+            0.9999984375
+          ],
+          "std": [
+            2.482083013113035e-05,
+            2.5519411216090328e-05,
+            2.5519411216090328e-05,
+            2.7577129054254188e-05
+          ]
+        },
+        {
+          "mean": [
+            0.1813251953125,
+            0.1813330078125,
+            0.1813353515625,
+            1.0
+          ],
+          "std": [
+            0.00017549890518933642,
+            0.0001837391379123692,
+            0.00018607613660349265,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            0.5025078125,
+            0.5024984375,
+            0.50247109375,
+            0.9999984375
+          ],
+          "std": [
+            0.0013840257742361484,
+            0.001354358560121716,
+            0.0013303763088114782,
+            2.757712905425419e-05
+          ]
+        },
+        {
+          "mean": [
+            0.8027265625,
+            0.80265625,
+            0.80265625,
+            1.0
+          ],
+          "std": [
+            0.00019515618744995287,
+            0.0006126713727093068,
+            0.0006126713727093068,
+            0.0
+          ]
+        }
+      ]
+    },
+    "LdrColor": {
+      "dtype": "uint8",
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "finite_fraction": 1.0,
+      "min": 0.0,
+      "max": 255.0,
+      "panels": [
+        {
+          "mean": [
+            5.0,
+            5.0,
+            5.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            13.0,
+            13.0,
+            13.0,
+            255.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            46.0128,
+            46.0128,
+            46.0128,
+            255.0
+          ],
+          "std": [
+            0.11241067564960178,
+            0.11241067564960178,
+            0.11241067564960178,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            128.1648,
+            128.1616,
+            128.1536,
+            255.0
+          ],
+          "std": [
+            0.41574145812030633,
+            0.40532140333320543,
+            0.3985060099923197,
+            0.0
+          ]
+        },
+        {
+          "mean": [
+            204.9968,
+            204.968,
+            204.968,
+            255.0
+          ],
+          "std": [
+            0.07993597437949942,
+            0.2509501942617306,
+            0.2509501942617306,
+            0.0
+          ]
+        }
+      ]
+    },
+    "DiffuseAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "SpecularAlbedo": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "DirectSpecular": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "IndirectDiffuse": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Reflections": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "EmissionAndForegroundMask": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    },
+    "Roughness": {
+      "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/sim_to_sim_hdr_capture/isaac.py\", line 65, in <module>\n    if arr.ndim!=3 or arr.shape[:2]!=(HEIGHT,WIDTH): raise ValueError(f'unexpected shape {arr.shape}')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unexpected shape (360, 640, 4)\n"
+    }
+  }
+}

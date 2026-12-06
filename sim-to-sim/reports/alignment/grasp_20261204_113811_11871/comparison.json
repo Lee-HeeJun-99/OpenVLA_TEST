@@ -1,0 +1,64 @@
+{
+  "isaac_lift_final_m": 0.19951486587524414,
+  "isaac_lift_min_final_hold_m": 0.1995084285736084,
+  "lift_threshold_m": 0.1,
+  "isaac_lift_pass": true,
+  "results": [
+    {
+      "mode": "hold",
+      "warnings": 0,
+      "arm_rmse_deg": [
+        0.014487712169690406,
+        0.09985314958687581,
+        0.017494891320784044,
+        0.01646405833827379,
+        0.0050496824710131736,
+        0.0025712313123656917
+      ],
+      "finger_paired_max_mm": 2.5606009642909195,
+      "finger_limit_mm": 0.003719627096703676,
+      "finger_max_speed_m_s": 1.51118145260032,
+      "cube_lift_final_m": -0.014608655479800281,
+      "cube_lift_min_final_hold_m": -0.014608655479800281,
+      "cube_xyz_rmse_mm": 189.8075330346898,
+      "cube_contact_counts": {
+        "world": 97271,
+        "tool1_2": 1652,
+        "tool1_1": 1687,
+        "base": 17206
+      },
+      "bilateral_physics_steps": 791,
+      "bilateral_final_hold_steps": 0,
+      "max_finger_cube_normal_force_N": 280.31891126979275,
+      "threshold_lift_pass": false
+    },
+    {
+      "mode": "linear",
+      "warnings": 0,
+      "arm_rmse_deg": [
+        0.013069851293278069,
+        0.09215888275590411,
+        0.0316970133697721,
+        0.01646560402598747,
+        0.02835399556068653,
+        0.015684779071151768
+      ],
+      "finger_paired_max_mm": 2.565203742509456,
+      "finger_limit_mm": 0.045713185618755786,
+      "finger_max_speed_m_s": 0.06744939485020979,
+      "cube_lift_final_m": -0.00010770134306814505,
+      "cube_lift_min_final_hold_m": -0.00010770134306814505,
+      "cube_xyz_rmse_mm": 74.18024470012044,
+      "cube_contact_counts": {
+        "world": 115211,
+        "tool1_2": 1638,
+        "tool1_1": 1746
+      },
+      "bilateral_physics_steps": 782,
+      "bilateral_final_hold_steps": 0,
+      "max_finger_cube_normal_force_N": 70.07994141740232,
+      "threshold_lift_pass": false
+    }
+  ],
+  "note": "No Isaac contact force captured. Contact counts are geom contacts, not unique steps. No force or friction tuning; initial cube velocities assumed zero. Linear changes substep targets; hold uses exact Isaac commands."
+}

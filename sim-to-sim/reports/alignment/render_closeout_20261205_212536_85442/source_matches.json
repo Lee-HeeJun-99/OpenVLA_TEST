@@ -1,0 +1,1022 @@
+[
+  {
+    "file": "mujoco/src/render/filament/assets/pbr.mat",
+    "sha256": "8cf415f218b9a6fbbfccccc4c0b5887355e353335a5172d5d2b2e549ae20c554",
+    "matches": [
+      {
+        "line": 34,
+        "text": "    requires : ["
+      },
+      {
+        "line": 35,
+        "text": "        uv0"
+      },
+      {
+        "line": 41,
+        "text": "    vec2 uv = getUV0() * materialParams.UvScale.xy + materialParams.UvOffset.xy;"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/assets/pbr_packed.mat",
+    "sha256": "f673aebcd68d869ffe097eedcef1767cc8608a87d71696ea8c5f67e4823793b9",
+    "matches": [
+      {
+        "line": 31,
+        "text": "    requires : ["
+      },
+      {
+        "line": 32,
+        "text": "        uv0"
+      },
+      {
+        "line": 38,
+        "text": "    vec2 uv = getUV0() * materialParams.UvScale.xy + materialParams.UvOffset.xy;"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/assets/pbr_packed_reflect.mat",
+    "sha256": "1fe49e66f334c8f4c4ace55da79976e05de21d50868c6179a8b1b10f6c02fe24",
+    "matches": [
+      {
+        "line": 36,
+        "text": "    requires : ["
+      },
+      {
+        "line": 37,
+        "text": "        uv0"
+      },
+      {
+        "line": 61,
+        "text": "    vec2 uv = getUV0() * materialParams.UvScale.xy + materialParams.UvOffset.xy;"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/assets/pbr_packed_transparent.mat",
+    "sha256": "e212a044ec1ea906be604d6b62cbabeeb61e54a4bb90b6b8b2f8376f3797adf8",
+    "matches": [
+      {
+        "line": 31,
+        "text": "    requires : ["
+      },
+      {
+        "line": 32,
+        "text": "        uv0"
+      },
+      {
+        "line": 38,
+        "text": "    vec2 uv = getUV0();"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/assets/pbr_reflect.mat",
+    "sha256": "26f851d14713a8b39b2d1e813b7c664bae62c5909f9086654604b7beb9c22d6c",
+    "matches": [
+      {
+        "line": 39,
+        "text": "    requires : ["
+      },
+      {
+        "line": 40,
+        "text": "        uv0"
+      },
+      {
+        "line": 64,
+        "text": "    vec2 uv = getUV0() * materialParams.UvScale.xy + materialParams.UvOffset.xy;"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/assets/pbr_transparent.mat",
+    "sha256": "24a0e695453105dfbc19502009bcb645304763ac9bc11c5c9fd667b329b79776",
+    "matches": [
+      {
+        "line": 34,
+        "text": "    requires : ["
+      },
+      {
+        "line": 35,
+        "text": "        uv0"
+      },
+      {
+        "line": 41,
+        "text": "    vec2 uv = getUV0();"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/assets/phong_2d_uv.mat",
+    "sha256": "86cfd2b51a63f2b4d5ed6279dd1c2012c7ec5d152e73495d782e14877c4224a0",
+    "matches": [
+      {
+        "line": 28,
+        "text": "    requires : ["
+      },
+      {
+        "line": 29,
+        "text": "        uv0"
+      },
+      {
+        "line": 35,
+        "text": "    vec2 uv = getUV0() * materialParams.UvScale.xy + materialParams.UvOffset.xy;"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/assets/phong_2d_uv_fade.mat",
+    "sha256": "64e2709d2bbc89fc4327eabdfcefbb6d9e2429268270ddd14c7c77638cc8d384",
+    "matches": [
+      {
+        "line": 29,
+        "text": "    requires : ["
+      },
+      {
+        "line": 30,
+        "text": "        uv0"
+      },
+      {
+        "line": 36,
+        "text": "    vec2 uv = getUV0() * materialParams.UvScale.xy + materialParams.UvOffset.xy;"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/assets/phong_2d_uv_reflect.mat",
+    "sha256": "3f70c8b464e7ce6b31044c20f77c4b1093786c5c092c54b5251d7e528410282d",
+    "matches": [
+      {
+        "line": 33,
+        "text": "    requires : ["
+      },
+      {
+        "line": 34,
+        "text": "        uv0"
+      },
+      {
+        "line": 40,
+        "text": "    vec2 uv = getUV0() * materialParams.UvScale.xy + materialParams.UvOffset.xy;"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/assets/unlit_ui.mat",
+    "sha256": "da74780f918016d86111129fb72857dafb4a62e870076724283c9295d6872c18",
+    "matches": [
+      {
+        "line": 23,
+        "text": "    requires : ["
+      },
+      {
+        "line": 24,
+        "text": "        uv0,"
+      },
+      {
+        "line": 36,
+        "text": "        vec2 uv = getUV0();"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/core/builtins.cc",
+    "sha256": "2ddd2586645efea3af078f7577cb192dea532bf8c79432d6e662b8f5d78adb73",
+    "matches": [
+      {
+        "line": 79,
+        "text": "    config.num_attributes = builder->texcoords_.empty() ? 2 : 3;"
+      },
+      {
+        "line": 84,
+        "text": "    if (!builder->texcoords_.empty()) {"
+      },
+      {
+        "line": 94,
+        "text": "    if (!builder->texcoords_.empty()) {"
+      },
+      {
+        "line": 95,
+        "text": "      data.vertices[2] = builder->texcoords_.data();"
+      },
+      {
+        "line": 124,
+        "text": "  std::vector<float2> texcoords_;"
+      },
+      {
+        "line": 154,
+        "text": "    texcoords_.reserve(num_vertices);"
+      },
+      {
+        "line": 162,
+        "text": "        texcoords_.emplace_back(0.5f * dx, 1.0f - (0.5f * dy));"
+      },
+      {
+        "line": 193,
+        "text": "    texcoords_.reserve(3);"
+      },
+      {
+        "line": 194,
+        "text": "    texcoords_.emplace_back(0, 1);"
+      },
+      {
+        "line": 195,
+        "text": "    texcoords_.emplace_back(1, 1);"
+      },
+      {
+        "line": 196,
+        "text": "    texcoords_.emplace_back(0, 0);"
+      },
+      {
+        "line": 273,
+        "text": "    texcoords_.reserve(num_vertices);"
+      },
+      {
+        "line": 323,
+        "text": "        texcoords_.emplace_back(u, v);"
+      },
+      {
+        "line": 339,
+        "text": "    texcoords_.reserve(num_vertices);"
+      },
+      {
+        "line": 354,
+        "text": "        texcoords_.emplace_back(u, v);"
+      },
+      {
+        "line": 386,
+        "text": "    texcoords_.reserve(num_vertices);"
+      },
+      {
+        "line": 407,
+        "text": "      texcoords_.emplace_back(u_mid, 0.f);"
+      },
+      {
+        "line": 461,
+        "text": "    texcoords_.emplace_back(u, v);"
+      },
+      {
+        "line": 470,
+        "text": "    texcoords_.reserve(num_vertices);"
+      },
+      {
+        "line": 475,
+        "text": "    texcoords_.emplace_back(0.5f, 0.5f);"
+      },
+      {
+        "line": 481,
+        "text": "      texcoords_.emplace_back(0.5f + 0.5f * x, 0.5f + 0.5f * y);"
+      },
+      {
+        "line": 517,
+        "text": "    texcoords_.reserve(num_vertices);"
+      },
+      {
+        "line": 601,
+        "text": "    texcoords_.emplace_back(u, v);"
+      },
+      {
+        "line": 618,
+        "text": "    texcoords_.reserve(num_vertices);"
+      },
+      {
+        "line": 690,
+        "text": "    texcoords_.emplace_back(u, v);"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/core/imgui_editor.cc",
+    "sha256": "df51c19f3a70270bb2090b093f6f878e3a4663e5011c46f3e5a6fb2b0f1a5c6d",
+    "matches": [
+      {
+        "line": 92,
+        "text": "NameList EnumNames(filament::TemporalAntiAliasingOptions::BoxType v) {"
+      },
+      {
+        "line": 97,
+        "text": "NameList EnumNames(filament::TemporalAntiAliasingOptions::BoxClipping v) {"
+      },
+      {
+        "line": 102,
+        "text": "NameList EnumNames(filament::TemporalAntiAliasingOptions::JitterPattern v) {"
+      },
+      {
+        "line": 278,
+        "text": "    view->setScreenSpaceReflectionsOptions(reflection);"
+      },
+      {
+        "line": 332,
+        "text": "    view->setPostProcessingEnabled(enabled);"
+      },
+      {
+        "line": 340,
+        "text": "    view->setAntiAliasing(enabled ? filament::AntiAliasing::FXAA"
+      },
+      {
+        "line": 360,
+        "text": "  auto opts = view->getTemporalAntiAliasingOptions();"
+      },
+      {
+        "line": 374,
+        "text": "  changed |= Ui(\"Jitter Pattern\", &opts.jitterPattern);"
+      },
+      {
+        "line": 381,
+        "text": "    view->setTemporalAntiAliasingOptions(opts);"
+      },
+      {
+        "line": 496,
+        "text": "void DrawDitheringGui(SceneView* scene_view) {"
+      },
+      {
+        "line": 498,
+        "text": "  bool enabled = view->getDithering() != filament::Dithering::NONE;"
+      },
+      {
+        "line": 500,
+        "text": "    view->setDithering(enabled ? filament::Dithering::TEMPORAL"
+      },
+      {
+        "line": 501,
+        "text": "                               : filament::Dithering::NONE);"
+      },
+      {
+        "line": 705,
+        "text": "    if (ImGui::TreeNodeEx(\"Dithering\")) {"
+      },
+      {
+        "line": 706,
+        "text": "      mujoco::DrawDitheringGui(scene_view);"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/core/material_manager.cc",
+    "sha256": "96daaedd71bc72a04268f9cc8e6a40ff0e486b2ded9cc509a3b5aa8fd442b7a8",
+    "matches": [
+      {
+        "line": 178,
+        "text": "  // geometry) and `mesh_texcoordadr` stores the address of the mesh uvs if"
+      },
+      {
+        "line": 181,
+        "text": "  const bool has_texcoords ="
+      },
+      {
+        "line": 200,
+        "text": "  } else if (has_texcoords) {"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/core/mesh.cc",
+    "sha256": "287dc408099a3b941c40776ccd9efd5b2bb076465f821299c8732b112e24bd55",
+    "matches": [
+      {
+        "line": 52,
+        "text": "      return filament::VertexAttribute::UV0;"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/core/outliner.cc",
+    "sha256": "f2390de1cd329e3571c60c07db43a11313ddb77faba34b3447d57bc316bedaac",
+    "matches": [
+      {
+        "line": 129,
+        "text": "    view->setPostProcessingEnabled(false);"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/core/scene_view.cc",
+    "sha256": "1fe867f7371b44e56bd46dc76f267e32d97978b777803f8621fa53164fea4b7a",
+    "matches": [
+      {
+        "line": 139,
+        "text": "  depth_segment_view_->setPostProcessingEnabled(false);"
+      },
+      {
+        "line": 145,
+        "text": "  reflect_view_->setPostProcessingEnabled(false);"
+      },
+      {
+        "line": 279,
+        "text": "  view->setPostProcessingEnabled(request.enable_post_processing);"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/support/mesh_util.cc",
+    "sha256": "84bd57d294f66c0e1c7afa31a8d562ae7fde3728963ada2839211fd9eaf9db48",
+    "matches": [
+      {
+        "line": 157,
+        "text": "      model->flex_elemtexcoord + model->flex_elemdataadr[flex_id];"
+      },
+      {
+        "line": 165,
+        "text": "  if (model->flex_texcoordadr[flex_id] >= 0) {"
+      },
+      {
+        "line": 166,
+        "text": "    src_uvs = model->flex_texcoord + 2 * model->flex_texcoordadr[flex_id];"
+      },
+      {
+        "line": 334,
+        "text": "  if (model->skin_texcoordadr[skin_id] >= 0) {"
+      },
+      {
+        "line": 335,
+        "text": "    const int uaddr = model->skin_texcoordadr[skin_id];"
+      },
+      {
+        "line": 336,
+        "text": "    uvs = model->skin_texcoord + (2 * uaddr);"
+      },
+      {
+        "line": 366,
+        "text": "                            int num_vertices, bool has_uvs) {"
+      },
+      {
+        "line": 369,
+        "text": "  config->num_attributes = has_uvs ? 3 : 2;"
+      },
+      {
+        "line": 378,
+        "text": "  if (has_uvs) {"
+      },
+      {
+        "line": 384,
+        "text": "  if (has_uvs) {"
+      },
+      {
+        "line": 401,
+        "text": "  if (has_uvs) {"
+      },
+      {
+        "line": 434,
+        "text": "  const bool has_uvs = model->flex_texcoordadr[flex_id] >= 0;"
+      },
+      {
+        "line": 438,
+        "text": "  PrepareMeshData(&mesh_config, &mesh_data, num_vertices, has_uvs);"
+      },
+      {
+        "line": 442,
+        "text": "  if (has_uvs) {"
+      },
+      {
+        "line": 459,
+        "text": "  const bool has_uvs = model->skin_texcoordadr[skin_id] >= 0;"
+      },
+      {
+        "line": 464,
+        "text": "  PrepareMeshData(&mesh_config, &mesh_data, num_vertices, has_uvs);"
+      },
+      {
+        "line": 468,
+        "text": "  if (has_uvs) {"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/support/model_decorations.cc",
+    "sha256": "fa6d7c5ce43bd43b958f9214d835719ad6468c62807e153f4fe076113cfa77ae",
+    "matches": [
+      {
+        "line": 238,
+        "text": "        const bool has_uvs = geom.texcoord && geom.matid >= 0;"
+      },
+      {
+        "line": 243,
+        "text": "            has_uvs ? mjv_scene_.flextexcoord + (6 * addr) : nullptr;"
+      },
+      {
+        "line": 247,
+        "text": "        config.num_attributes = has_uvs ? 3 : 2;"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/support/model_objects.cc",
+    "sha256": "c900cab59a1e7e5c1f669dee308051a5b2c3667d9ae803aa6083f1c30a82ffc2",
+    "matches": [
+      {
+        "line": 91,
+        "text": "  const int texcoordadr = model->mesh_texcoordadr[meshid];"
+      },
+      {
+        "line": 92,
+        "text": "  const float* texcoords = texcoordadr >= 0 ? model->mesh_texcoord + (2 * texcoordadr) : nullptr;"
+      },
+      {
+        "line": 100,
+        "text": "    const float2 uv1 = texcoords ? ReadFloat2(texcoords, model->mesh_graph[j + 0]) : float2(0, 0);"
+      },
+      {
+        "line": 101,
+        "text": "    const float2 uv2 = texcoords ? ReadFloat2(texcoords, model->mesh_graph[j + 1]) : float2(0, 0);"
+      },
+      {
+        "line": 102,
+        "text": "    const float2 uv3 = texcoords ? ReadFloat2(texcoords, model->mesh_graph[j + 2]) : float2(0, 0);"
+      },
+      {
+        "line": 121,
+        "text": "  const int texcoordadr = model->mesh_texcoordadr[meshid];"
+      },
+      {
+        "line": 122,
+        "text": "  const float* texcoords = texcoordadr >= 0 ? model->mesh_texcoord + (2 * texcoordadr) : nullptr;"
+      },
+      {
+        "line": 134,
+        "text": "    const float2 uv1 = texcoords ? ReadFloat2(texcoords, model->mesh_facetexcoord[face + 0]) : float2(0, 0);"
+      },
+      {
+        "line": 135,
+        "text": "    const float2 uv2 = texcoords ? ReadFloat2(texcoords, model->mesh_facetexcoord[face + 1]) : float2(0, 0);"
+      },
+      {
+        "line": 136,
+        "text": "    const float2 uv3 = texcoords ? ReadFloat2(texcoords, model->mesh_facetexcoord[face + 2]) : float2(0, 0);"
+      },
+      {
+        "line": 299,
+        "text": "      const float2 uv0 = {(col + 0) / (2.f * base_width),"
+      },
+      {
+        "line": 304,
+        "text": "                  {x1, y0, -sz[3]}, {uv0.x, uv0.y}, {uv0.x, uv1.y},"
+      },
+      {
+        "line": 305,
+        "text": "                  {uv1.x, uv1.y}, {uv1.x, uv0.y});"
+      },
+      {
+        "line": 331,
+        "text": "static bool HasUvs(const mjModel* model, int id, MeshType mesh_type) {"
+      },
+      {
+        "line": 333,
+        "text": "         model->mesh_texcoordadr[id] >= 0;"
+      },
+      {
+        "line": 366,
+        "text": "  const bool has_uvs = HasUvs(model, id, mesh_type);"
+      },
+      {
+        "line": 392,
+        "text": "  config->num_attributes = has_uvs ? 3 : 2;"
+      },
+      {
+        "line": 397,
+        "text": "  if (has_uvs) {"
+      },
+      {
+        "line": 407,
+        "text": "  if (has_uvs) {"
+      }
+    ]
+  },
+  {
+    "file": "mujoco/src/render/filament/support/model_renderables.cc",
+    "sha256": "dadaac1a23a36e56f396712fee09c15e4facdf22eec9d6c11523cb7e6ef5bf28",
+    "matches": [
+      {
+        "line": 865,
+        "text": "        // The shader computes: uv = uv0 * UvScale + UvOffset"
+      }
+    ]
+  },
+  {
+    "file": "filament/filament/include/filament/View.h",
+    "sha256": "2949633ee732ac9957c758e4127644e9b0c6918a8822b6125e8c346fe65f6985",
+    "matches": [
+      {
+        "line": 77,
+        "text": "    using Dithering = filament::Dithering;"
+      },
+      {
+        "line": 87,
+        "text": "    using TemporalAntiAliasingOptions = filament::TemporalAntiAliasingOptions;"
+      },
+      {
+        "line": 332,
+        "text": "     *       cost. See setAntiAliasing."
+      },
+      {
+        "line": 334,
+        "text": "     * @see setAntiAliasing"
+      },
+      {
+        "line": 360,
+        "text": "    void setAntiAliasing(AntiAliasing type) noexcept;"
+      },
+      {
+        "line": 375,
+        "text": "    void setTemporalAntiAliasingOptions(TemporalAntiAliasingOptions options) noexcept;"
+      },
+      {
+        "line": 382,
+        "text": "    TemporalAntiAliasingOptions const& getTemporalAntiAliasingOptions() const noexcept;"
+      },
+      {
+        "line": 389,
+        "text": "    void setScreenSpaceReflectionsOptions(ScreenSpaceReflectionsOptions options) noexcept;"
+      },
+      {
+        "line": 522,
+        "text": "     * Enables or disables dithering in the post-processing stage. Enabled by default."
+      },
+      {
+        "line": 524,
+        "text": "     * @param dithering dithering type"
+      },
+      {
+        "line": 526,
+        "text": "    void setDithering(Dithering dithering) noexcept;"
+      },
+      {
+        "line": 529,
+        "text": "     * Queries whether dithering is enabled during the post-processing stage."
+      },
+      {
+        "line": 531,
+        "text": "     * @return the current dithering type for this view."
+      },
+      {
+        "line": 533,
+        "text": "    Dithering getDithering() const noexcept;"
+      },
+      {
+        "line": 695,
+        "text": "     *  - Dithering"
+      },
+      {
+        "line": 705,
+        "text": "     * @see setBloomOptions, setColorGrading, setAntiAliasing, setDithering, setSampleCount"
+      },
+      {
+        "line": 707,
+        "text": "    void setPostProcessingEnabled(bool enabled) noexcept;"
+      },
+      {
+        "line": 709,
+        "text": "    //! Returns true if post-processing is enabled. See setPostProcessingEnabled() for more info."
+      },
+      {
+        "line": 1022,
+        "text": "    void clearFrameHistory(Engine& engine) noexcept;"
+      }
+    ]
+  },
+  {
+    "file": "filament/filament/src/details/View.cpp",
+    "sha256": "0f3750940b690e2d80823884e1963345498f80c5a2dba36fedf09b78aabdde59",
+    "matches": [
+      {
+        "line": 23,
+        "text": "#include \"FrameHistory.h\""
+      },
+      {
+        "line": 148,
+        "text": "    // Dead-band, 1% for scaling down, 5% for scaling up. This stabilizes all the jitters."
+      },
+      {
+        "line": 163,
+        "text": "                assert_invariant(!state->debugFrameHistory);"
+      },
+      {
+        "line": 165,
+        "text": "                state->debugFrameHistory ="
+      },
+      {
+        "line": 166,
+        "text": "                        std::make_unique<std::array<DebugRegistry::FrameHistory, 5 * 60>>();"
+      },
+      {
+        "line": 167,
+        "text": "                return { state->debugFrameHistory->data(), state->debugFrameHistory->size() };"
+      },
+      {
+        "line": 238,
+        "text": "    clearFrameHistory(engine);"
+      },
+      {
+        "line": 404,
+        "text": "    if (UTILS_UNLIKELY(mDebugState->active && mDebugState->debugFrameHistory)) {"
+      },
+      {
+        "line": 405,
+        "text": "        auto* const debugFrameHistory = mDebugState->debugFrameHistory.get();"
+      },
+      {
+        "line": 410,
+        "text": "        std::move(debugFrameHistory->begin() + 1,"
+      },
+      {
+        "line": 411,
+        "text": "                debugFrameHistory->end(), debugFrameHistory->begin());"
+      },
+      {
+        "line": 412,
+        "text": "        debugFrameHistory->back() = {"
+      },
+      {
+        "line": 1043,
+        "text": "    colorPassDescriptorSet.prepareTemporalNoise(engine, mTemporalAntiAliasingOptions);"
+      },
+      {
+        "line": 1228,
+        "text": "    auto const& ssr = getFrameHistory().getPrevious().ssr;"
+      },
+      {
+        "line": 1516,
+        "text": "void FView::commitFrameHistory(FEngine& engine) noexcept {"
+      },
+      {
+        "line": 1517,
+        "text": "    // Here we need to destroy resources in mFrameHistory.back()"
+      },
+      {
+        "line": 1519,
+        "text": "    auto& frameHistory = mFrameHistory;"
+      },
+      {
+        "line": 1521,
+        "text": "    FrameHistoryEntry& last = frameHistory.back();"
+      },
+      {
+        "line": 1526,
+        "text": "    frameHistory.commit();"
+      },
+      {
+        "line": 1529,
+        "text": "void FView::clearFrameHistory(FEngine& engine) noexcept {"
+      },
+      {
+        "line": 1532,
+        "text": "    auto& frameHistory = mFrameHistory;"
+      },
+      {
+        "line": 1533,
+        "text": "    for (size_t i = 0; i < frameHistory.size(); ++i) {"
+      },
+      {
+        "line": 1534,
+        "text": "        FrameHistoryEntry& last = frameHistory[i];"
+      },
+      {
+        "line": 1599,
+        "text": "void FView::setTemporalAntiAliasingOptions(TemporalAntiAliasingOptions options) noexcept {"
+      },
+      {
+        "line": 1602,
+        "text": "    mTemporalAntiAliasingOptions = options;"
+      },
+      {
+        "line": 1614,
+        "text": "void FView::setScreenSpaceReflectionsOptions(ScreenSpaceReflectionsOptions options) noexcept {"
+      }
+    ]
+  },
+  {
+    "file": "filament/filament/src/details/Renderer.cpp",
+    "sha256": "cf8551dde765135555aba913eaf793b43e3fbc470c7d3d7d3a69ee72df76a24d",
+    "matches": [
+      {
+        "line": 21,
+        "text": "#include \"FrameHistory.h\""
+      },
+      {
+        "line": 46,
+        "text": "#include <filament/FrameHistoryStream.h>"
+      },
+      {
+        "line": 100,
+        "text": "        mFrameHistoryStream(this),"
+      },
+      {
+        "line": 304,
+        "text": "        TemporalAntiAliasingOptions const& taaOptions,"
+      },
+      {
+        "line": 391,
+        "text": "    for (auto fi : mFrameHistoryStream.getNewFrames()) {"
+      },
+      {
+        "line": 762,
+        "text": "    bool hasDithering = view.getDithering() == Dithering::TEMPORAL;"
+      },
+      {
+        "line": 770,
+        "text": "    auto taaOptions = view.getTemporalAntiAliasingOptions();"
+      },
+      {
+        "line": 795,
+        "text": "        hasDithering = false;"
+      },
+      {
+        "line": 801,
+        "text": "            ppm.configureTemporalAntiAliasingMaterial(driver, taaOptions);"
+      },
+      {
+        "line": 846,
+        "text": "            .dithering = hasDithering,"
+      },
+      {
+        "line": 938,
+        "text": "    // The taaCameraInfo is the taa-jittered cameraInfo. It must be used for the color pass."
+      },
+      {
+        "line": 943,
+        "text": "        // Apply the TAA jitter to everything after the structure pass, starting with the color pass."
+      },
+      {
+        "line": 944,
+        "text": "        ppm.TaaJitterCamera(svp, taaOptions, view.getFrameHistory(),"
+      },
+      {
+        "line": 945,
+        "text": "                &FrameHistoryEntry::taa, &taaCameraInfo);"
+      },
+      {
+        "line": 1203,
+        "text": "                view.getFrameHistory(), structure,"
+      },
+      {
+        "line": 1417,
+        "text": "                    auto& history = view.getFrameHistory();"
+      },
+      {
+        "line": 1453,
+        "text": "                view.getFrameHistory(), &FrameHistoryEntry::taa,"
+      },
+      {
+        "line": 1641,
+        "text": "    view.commitFrameHistory(engine);"
+      }
+    ]
+  },
+  {
+    "file": "filament/filament/src/PostProcessManager.cpp",
+    "sha256": "e7388d54059da104946725c7ba5bb0cfc1204d38d1b7db271e91df2ca279c975",
+    "matches": [
+      {
+        "line": 27,
+        "text": "#include \"FrameHistory.h\""
+      },
+      {
+        "line": 197,
+        "text": "const PostProcessManager::JitterSequence<4> PostProcessManager::sRGSS4 = {{{"
+      },
+      {
+        "line": 204,
+        "text": "const PostProcessManager::JitterSequence<4> PostProcessManager::sUniformHelix4 = {{{"
+      },
+      {
+        "line": 222,
+        "text": "const PostProcessManager::JitterSequence<32>"
+      },
+      {
+        "line": 747,
+        "text": "        FrameHistory const& frameHistory,"
+      },
+      {
+        "line": 762,
+        "text": "    auto const& previous = frameHistory.getPrevious().ssr;"
+      },
+      {
+        "line": 2265,
+        "text": "        TemporalAntiAliasingOptions const& taaOptions,"
+      },
+      {
+        "line": 2908,
+        "text": "void PostProcessManager::TaaJitterCamera("
+      },
+      {
+        "line": 2910,
+        "text": "        TemporalAntiAliasingOptions const& taaOptions,"
+      },
+      {
+        "line": 2911,
+        "text": "        FrameHistory& frameHistory,"
+      },
+      {
+        "line": 2912,
+        "text": "        FrameHistoryEntry::TemporalAA FrameHistoryEntry::*pTaa,"
+      },
+      {
+        "line": 2914,
+        "text": "    auto const& previous = frameHistory.getPrevious().*pTaa;"
+      },
+      {
+        "line": 2915,
+        "text": "    auto& current = frameHistory.getCurrent().*pTaa;"
+      },
+      {
+        "line": 2921,
+        "text": "    auto jitterPosition = [pattern = taaOptions.jitterPattern](size_t const frameIndex) -> float2 {"
+      },
+      {
+        "line": 2922,
+        "text": "        using JitterPattern = TemporalAntiAliasingOptions::JitterPattern;"
+      },
+      {
+        "line": 2924,
+        "text": "            case JitterPattern::RGSS_X4:"
+      },
+      {
+        "line": 2926,
+        "text": "            case JitterPattern::UNIFORM_HELIX_X4:"
+      },
+      {
+        "line": 2928,
+        "text": "            case JitterPattern::HALTON_23_X8:"
+      },
+      {
+        "line": 2930,
+        "text": "            case JitterPattern::HALTON_23_X16:"
+      },
+      {
+        "line": 2932,
+        "text": "            case JitterPattern::HALTON_23_X32:"
+      },
+      {
+        "line": 2940,
+        "text": "    current.jitter = jitterPosition(previous.frameId);"
+      },
+      {
+        "line": 2941,
+        "text": "    float2 jitter = current.jitter;"
+      },
+      {
+        "line": 2946,
+        "text": "            jitter.y = -jitter.y;"
+      },
+      {
+        "line": 2953,
+        "text": "    float2 const jitterInClipSpace = jitter * (2.0f / float2{ svp.width, svp.height });"
+      },
+      {
+        "line": 2956,
+        "text": "    inoutCameraInfo->projection[2].xy -= jitterInClipSpace;"
+      },
+      {
+        "line": 2959,
+        "text": "    inoutCameraInfo->clipTransform.zw -= jitterInClipSpace;"
+      },
+      {
+        "line": 2962,
+        "text": "void PostProcessManager::configureTemporalAntiAliasingMaterial(backend::DriverApi& driver,"
+      },
+      {
+        "line": 2963,
+        "text": "        TemporalAntiAliasingOptions const& taaOptions) noexcept {"
+      },
+      {
+        "line": 3013,
+        "text": "    const float temporalNoise = mUniformDistribution(mEngine.getRandomEngine());"
+      },
+      {
+        "line": 3018,
+        "text": "    mi->setParameter(\"dithering\", colorGradingConfig.dithering);"
+      },
+      {
+        "line": 3020,
+        "text": "    mi->setParameter(\"temporalNoise\", temporalNoise);"
+      },
+      {
+        "line": 3030,
+        "text": "        FrameHistory& frameHistory,"
+      },
+      {
+        "line": 3031,
+        "text": "        FrameHistoryEntry::TemporalAA FrameHistoryEntry::*pTaa,"
+      },
+      {
+        "line": 3032,
+        "text": "        TemporalAntiAliasingOptions const& taaOptions,"
+      },
+      {
+        "line": 3036,
+        "text": "    auto const& previous = frameHistory.getPrevious().*pTaa;"
+      },
+      {
+        "line": 3037,
+        "text": "    auto& current = frameHistory.getCurrent().*pTaa;"
+      },
+      {
+        "line": 3118,
+        "text": "                // jitter is negated here because the material wants the sample jitter offset"
+      },
+      {
+        "line": 3120,
+        "text": "                mi->setParameter(\"jitter\",  -current.jitter);"
+      }
+    ]
+  }
+]

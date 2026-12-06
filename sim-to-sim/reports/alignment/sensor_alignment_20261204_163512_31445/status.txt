@@ -1,0 +1,49 @@
+isaac 0
+mujoco 0
+{
+  "isaac": {
+    "count": 100,
+    "missing_ids": [],
+    "duplicate_ids": 0,
+    "mean_interval_s": 0.10000000521540642,
+    "max_interval_error_s": 5.2154064122955646e-09,
+    "max_schedule_error_s": 5.163252350115499e-07,
+    "consecutive_identical_rgb": 0,
+    "marker_phase_matches": 2,
+    "marker_threshold": 0.5,
+    "marker_center_medians": {
+      "0": 0.0,
+      "1": 0.996953125
+    },
+    "fresh_metadata": 99,
+    "max_relative_render_time_error_s": 5.163252350115499e-07,
+    "physics_ticks_after_origin": 600
+  },
+  "mujoco": {
+    "count": 100,
+    "missing_ids": [],
+    "duplicate_ids": 0,
+    "mean_interval_s": 0.10000000000000742,
+    "max_interval_error_s": 1.5626389071599078e-14,
+    "max_schedule_error_s": 7.336353746723034e-13,
+    "consecutive_identical_rgb": 0,
+    "marker_phase_matches": 100,
+    "marker_threshold": 0.5,
+    "marker_center_medians": {
+      "0": 0.99921875,
+      "1": 0.0
+    },
+    "warnings": 0
+  },
+  "paired_frames": 100,
+  "max_relative_collection_time_difference_s": 5.163245013761752e-07,
+  "collection_clock_pass": true,
+  "freshness_diagnostic_pass": false,
+  "exact_isaac_exposure_state_sync_verified": false,
+  "notes": [
+    "Time origins are first captured frame in each simulator; absolute exposure time is not established.",
+    "Isaac state before and after update recorded; marker checks coarse phase, not exact exposure timestamp.",
+    "MuJoCo renders current state after mj_forward; no controller tuning; constant initial target; independent physics may diverge.",
+    "Diagnostic images contain marker; do not use for VLA or native RGB comparison."
+  ]
+}

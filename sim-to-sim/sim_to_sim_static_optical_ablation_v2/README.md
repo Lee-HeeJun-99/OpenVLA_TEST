@@ -1,0 +1,3 @@
+# Static optical ablation V2
+Run `bash sim_to_sim_static_optical_ablation_v2/run.sh` from sim-to-sim.
+Same SHA-verified inputs and executable as V1. Run 72 RGB renders with four switch combinations. Baseline exact equality and original thresholds remain mandatory. No float readback attempted: V1 .raw output was actually PNG. HDR remains BLOCKED; read-only executable/source inventory is recorded in hdr_path_inventory.log. No Isaac launch, no build, no model/physics/controller changes, no automatic variant selection. Reports retain each RGB result and log. A failed run still produces a tar.gz. Shell and Python syntax checked; real renderer execution not tested here.

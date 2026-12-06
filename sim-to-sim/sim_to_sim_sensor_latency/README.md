@@ -1,0 +1,1 @@
+Isaac-only diagnostic: 720 physics ticks, seeded nonperiodic binary marker, compare current RGB phase with previous commanded phases at lags 0–24 ticks. Original 10Hz camera and 60Hz physics unchanged. Statistical lag estimate only; not proof of exact exposure or state sync. MuJoCo schedule already passed. No source edits or controller tuning. Runtime untested.

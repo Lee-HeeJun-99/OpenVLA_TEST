@@ -1,0 +1,84 @@
+{
+  "pass_reference": true,
+  "tint_sha256": "2aa6f4798cb28e46c8da37a8ac8385d737134ae582bcbb43a8918117a7ec426b",
+  "changed_rgba_by_class": {
+    "floor": 2,
+    "table": 2,
+    "robot": 36,
+    "legs": 4,
+    "cube": 3
+  },
+  "stable_poses": [
+    {
+      "task": "red",
+      "phase": "pregrasp"
+    },
+    {
+      "task": "red",
+      "phase": "approach"
+    },
+    {
+      "task": "red",
+      "phase": "lift"
+    },
+    {
+      "task": "yellow",
+      "phase": "pregrasp"
+    },
+    {
+      "task": "yellow",
+      "phase": "approach"
+    },
+    {
+      "task": "yellow",
+      "phase": "lift"
+    },
+    {
+      "task": "blue",
+      "phase": "pregrasp"
+    },
+    {
+      "task": "blue",
+      "phase": "approach"
+    }
+  ],
+  "excluded_poses": [
+    {
+      "task": "red",
+      "phase": "settle"
+    },
+    {
+      "task": "red",
+      "phase": "close"
+    },
+    {
+      "task": "yellow",
+      "phase": "settle"
+    },
+    {
+      "task": "yellow",
+      "phase": "close"
+    },
+    {
+      "task": "blue",
+      "phase": "settle"
+    },
+    {
+      "task": "blue",
+      "phase": "close"
+    }
+  ],
+  "checked_reference_images": 32,
+  "previous_state_sequences": {
+    "hold": {
+      "frames": 600,
+      "original_deadline_misses": 370,
+      "original_internal_over_100": 32
+    },
+    "moving": {
+      "frames": 600,
+      "original_deadline_misses": 0,
+      "original_internal_over_100": 0
+    }
+  }
+}

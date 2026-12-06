@@ -1,0 +1,98 @@
+# Current A0509 OpenVLA/OFT GUI rollout settings.
+# The launcher uses these same values as defaults; environment variables can override them.
+
+openvla:
+  root: /home/ubuntu/robot_ws/src/A0509_OFT_selected_training_kit_20260805/openvla-oft
+  checkpoint: /home/ubuntu/robot_ws/src/A0509_OFT_selected_training_kit_20260805/openvla-oft/runs/oftplus_h5_proprio_bounded_9000--7500_chkpt
+  variant: oftplus_h5_proprio
+  server_url: http://127.0.0.1:8765
+  port: 8765
+  gpu: 0
+  gripper_mode: continuous
+
+model_contract:
+  action_dim: 7
+  action_chunk_size: 5
+  proprio_dim: 7
+  action_head_type: l1
+  use_l1_regression: true
+  use_diffusion: false
+  use_film: true
+  use_proprio: true
+  bounded_gripper: true
+  gripper_loss_weight: 3.0
+  center_crop: true
+  dataset_key: a0509_sim_cube_pick
+  action_proprio_normalization_type: bounds_q99
+
+isaac_sim:
+  scene: /home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/a0509_version_1_scaled_85x60.usda
+  urdf: /home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/urdf/a0509.urdf
+  robot_prim: /World/a0509/base
+  end_effector_frame: tool0
+  primary_camera: /World/a0509/link_6/tool0/left_Camera
+  secondary_camera: /World/a0509/link_6/tool0/right_Camera
+  camera_width: 1280
+  camera_height: 720
+  camera_preview_hz: 2
+  camera_preview_width: 384
+  physics_hz: 60
+  render_hz: 30
+  motion_speed_scale: 0.42817409318054506
+  grasp_dz_m: 0.2644
+  instruction: Pick up the orange cube.
+  internal_target_color: red
+  red_cube_label: orange
+  red_cube_display_color_rgb: [1.0, 0.42, 0.0]
+
+validation:
+  episodes: 5
+  seed: 3026
+  max_policy_steps: 90
+  stagnation_policy_steps: 12
+  actions_per_inference: 1
+  continuous_gripper: true
+  geometry_gate:
+    enabled: false
+    xy_aligned_m: 0.06
+    descent_xy_m: 0.10
+    max_xy_step_m: 0.018
+    min_xy_step_m: 0.003
+    max_descent_m: 0.006
+    close_xy_m: 0.05
+    close_z_m: 0.11
+  target_color: red
+  output_path: /home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/output/vla_validation/oftplus_h5_proprio_gui_seed3026.json
+  server_log: /home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/output/vla_validation/oft_server_gui_8765.log
+  isaac_log: /home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/output/vla_validation/isaac_gui_oftplus_h5_proprio_seed3026.log
+
+action_bounds_from_dataset_statistics:
+  source: /home/ubuntu/robot_ws/src/A0509_OFT_selected_training_kit_20260805/openvla-oft/runs/oftplus_h5_proprio_bounded_9000--7500_chkpt/dataset_statistics.json
+  clipping_low_q01:
+    - -0.002074610246345401
+    - -0.003388899201527238
+    - -0.005061596501618624
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+  clipping_high_q99:
+    - 0.0025843238830566407
+    - 0.004318286813795566
+    - 0.005024827625602484
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+
+environment_overrides:
+  A0509_OFT_CHECKPOINT: Override openvla.checkpoint.
+  A0509_OFT_VARIANT: Override openvla.variant.
+  A0509_OFT_GPU: Override openvla.gpu.
+  A0509_OFT_PORT: Override openvla.port.
+  A0509_VLA_EPISODES: Override validation.episodes.
+  A0509_VLA_SEED: Override validation.seed.
+  A0509_VLA_MAX_POLICY_STEPS: Override validation.max_policy_steps.
+  A0509_VLA_STAGNATION_POLICY_STEPS: Override validation.stagnation_policy_steps.
+  A0509_VLA_ACTIONS_PER_INFERENCE: Override validation.actions_per_inference.
+  A0509_VLA_OUTPUT: Override validation.output_path.

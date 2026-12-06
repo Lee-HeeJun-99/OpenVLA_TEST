@@ -1,0 +1,67 @@
+{
+  "results": [
+    {
+      "hz": 60,
+      "mode": "step",
+      "warnings": 0,
+      "finger_tracking_mm": 34.54492584447745,
+      "finger_limit_violation_mm": 5.54492667897745,
+      "finger_max_speed": 2.0729243847747676,
+      "peak_speed_time": 1.016666666666668,
+      "peak_arm_actuator_force_Nm": 34468.046786801424,
+      "peak_finger_actuator_force_N": 3109.272160109091,
+      "arm_rmse_deg_vs_original_step_reference": [
+        0.025062503925757495,
+        0.058853223209785734,
+        0.03376392363763946,
+        0.0326528542241965,
+        0.01585763021977947,
+        0.01585683966669897
+      ]
+    },
+    {
+      "hz": 60,
+      "mode": "ramp_200ms",
+      "warnings": 0,
+      "finger_tracking_mm": 2.875250659887039,
+      "finger_limit_violation_mm": 0.01247641310548738,
+      "finger_max_speed": 0.17274387369934296,
+      "peak_speed_time": 1.016666666666668,
+      "peak_arm_actuator_force_Nm": 2955.368395307567,
+      "peak_finger_actuator_force_N": 259.0013934959542,
+      "arm_rmse_deg_vs_original_step_reference": null
+    },
+    {
+      "hz": 600,
+      "mode": "step",
+      "warnings": 0,
+      "finger_tracking_mm": 3.0626292883752795,
+      "finger_limit_violation_mm": 0.21627509623954053,
+      "finger_max_speed": 1.5439881040396928,
+      "peak_speed_time": 1.0016666666666763,
+      "peak_arm_actuator_force_Nm": 34468.04680439364,
+      "peak_finger_actuator_force_N": 1621.0930652111979,
+      "arm_rmse_deg_vs_original_step_reference": [
+        0.019438484907674903,
+        0.05652296095365478,
+        0.029759149931911387,
+        0.02858022350152757,
+        0.0017244253243679755,
+        0.0017091241152274604
+      ]
+    },
+    {
+      "hz": 600,
+      "mode": "ramp_200ms",
+      "warnings": 0,
+      "finger_tracking_mm": 0.02076713927406982,
+      "finger_limit_violation_mm": 0.007579561305985268,
+      "finger_max_speed": 0.012866567533849658,
+      "peak_speed_time": 1.0016666666666763,
+      "peak_arm_actuator_force_Nm": 381.48776971455663,
+      "peak_finger_actuator_force_N": 13.415451880062555,
+      "arm_rmse_deg_vs_original_step_reference": null
+    }
+  ],
+  "note": "Pre-step forward audit adds mj_forward before mj_step. Ramp is diagnostic only, not paired with Isaac. Free acceleration excludes constraints and damping implicit integration; not actual next-step response."
+}

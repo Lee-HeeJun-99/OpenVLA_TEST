@@ -1,0 +1,232 @@
+{
+  "standard": {
+    "key_ref": {
+      "converged": [
+        false,
+        false
+      ],
+      "repeat_max_relative": 0.00012417745301054984,
+      "pass": false
+    },
+    "dome_ref": {
+      "converged": [
+        true,
+        true
+      ],
+      "repeat_max_relative": 4.1520053530349365e-05,
+      "pass": true
+    }
+  },
+  "pair": {
+    "baseline": {
+      "count": 4,
+      "rgb_mae": 0.1152607741013072,
+      "hdr_mae": 0.07077386602759361,
+      "max_cam_position_m": 0.00149294468919843,
+      "max_cam_rotation_deg": 0.019943598722663592
+    },
+    "constant": {
+      "count": 4,
+      "rgb_mae": 0.12037380004084967,
+      "hdr_mae": 0.06776348128914833,
+      "max_cam_position_m": 0.00149294468919843,
+      "max_cam_rotation_deg": 0.019943598722663592
+    },
+    "tint": {
+      "count": 4,
+      "rgb_mae": 0.2124116569081336,
+      "hdr_mae": 0.0493735671043396,
+      "max_cam_position_m": 0.00149294468919843,
+      "max_cam_rotation_deg": 0.019943598722663592
+    },
+    "light": {
+      "count": 4,
+      "rgb_mae": 0.40890654644380897,
+      "hdr_mae": 0.07117538526654243,
+      "max_cam_position_m": 0.00149294468919843,
+      "max_cam_rotation_deg": 0.019943598722663592
+    }
+  },
+  "live": {
+    "baseline": {
+      "hold": {
+        "frames": 100,
+        "physics_steps": 600,
+        "sim_time": 10.000000000000076,
+        "max_sim_time_error": 7.638334409421077e-14,
+        "max_state_error": 0.0,
+        "max_physics_warning": 0,
+        "deadline_misses": 0,
+        "max_completion_ms": 36.43892999389209,
+        "mean_physics_ms": 1.3279530277941376,
+        "p95_completion_ms": 33.25514388125157,
+        "mean_render_ipc_ms": 24.38727766100783,
+        "unique_rgb": 100,
+        "attribute_warnings": 0,
+        "dither_taa": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "uv_count": 36,
+        "fresh": {
+          "0": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "25": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "50": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "99": {
+            "exact": true,
+            "mae": 0.0
+          }
+        },
+        "camera_translation_range_m": 0.5954320431556281,
+        "pass": true
+      },
+      "moving": {
+        "frames": 100,
+        "physics_steps": 600,
+        "sim_time": 10.000000000000076,
+        "max_sim_time_error": 7.638334409421077e-14,
+        "max_state_error": 0.0,
+        "max_physics_warning": 0,
+        "deadline_misses": 0,
+        "max_completion_ms": 35.79321299912408,
+        "mean_physics_ms": 1.8429740515421145,
+        "p95_completion_ms": 33.650647473405115,
+        "mean_render_ipc_ms": 23.828614000231028,
+        "unique_rgb": 100,
+        "attribute_warnings": 0,
+        "dither_taa": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "uv_count": 36,
+        "fresh": {
+          "0": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "25": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "50": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "99": {
+            "exact": true,
+            "mae": 0.0
+          }
+        },
+        "camera_translation_range_m": 0.5956126090718014,
+        "pass": true
+      }
+    },
+    "light": {
+      "hold": {
+        "frames": 100,
+        "physics_steps": 600,
+        "sim_time": 10.000000000000076,
+        "max_sim_time_error": 7.638334409421077e-14,
+        "max_state_error": 0.0,
+        "max_physics_warning": 0,
+        "deadline_misses": 0,
+        "max_completion_ms": 33.492464979644865,
+        "mean_physics_ms": 1.3066698802867904,
+        "p95_completion_ms": 33.005807650624774,
+        "mean_render_ipc_ms": 23.520184022199828,
+        "unique_rgb": 100,
+        "attribute_warnings": 0,
+        "dither_taa": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "uv_count": 36,
+        "fresh": {
+          "0": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "25": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "50": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "99": {
+            "exact": true,
+            "mae": 0.0
+          }
+        },
+        "camera_translation_range_m": 0.5954320431556281,
+        "pass": true
+      },
+      "moving": {
+        "frames": 100,
+        "physics_steps": 600,
+        "sim_time": 10.000000000000076,
+        "max_sim_time_error": 7.638334409421077e-14,
+        "max_state_error": 0.0,
+        "max_physics_warning": 0,
+        "deadline_misses": 0,
+        "max_completion_ms": 35.56688397657126,
+        "mean_physics_ms": 1.828798537608236,
+        "p95_completion_ms": 33.80900959309656,
+        "mean_render_ipc_ms": 24.077017369272653,
+        "unique_rgb": 100,
+        "attribute_warnings": 0,
+        "dither_taa": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "uv_count": 36,
+        "fresh": {
+          "0": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "25": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "50": {
+            "exact": true,
+            "mae": 0.0
+          },
+          "99": {
+            "exact": true,
+            "mae": 0.0
+          }
+        },
+        "camera_translation_range_m": 0.5956126090718014,
+        "pass": true
+      }
+    }
+  },
+  "physical_unit_equivalence": false,
+  "approved_for_production": false,
+  "cross_variant_physics_max_error": {
+    "hold": 0.0,
+    "moving": 0.0
+  },
+  "diagnostic_collection_pass": true,
+  "reference_repeat_pass": false
+}

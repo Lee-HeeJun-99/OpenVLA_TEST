@@ -1,0 +1,815 @@
+{
+  "physics_steps": 0,
+  "controller_unchanged": true,
+  "existing_collision_parameters_unchanged": true,
+  "uv": [
+    {
+      "name": "Top",
+      "world_top_vertices": [
+        [
+          0.32048811349658374,
+          -0.5995118618011475,
+          0.8430789709091187
+        ],
+        [
+          0.9204880777337968,
+          -0.5995118618011475,
+          0.8430789709091187
+        ],
+        [
+          0.9204880777337968,
+          0.6004881858825684,
+          0.8430789709091187
+        ],
+        [
+          0.32048811349658374,
+          0.6004881858825684,
+          0.8430789709091187
+        ]
+      ],
+      "source_uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "repeat": [
+        1,
+        1
+      ],
+      "obj_uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "auxiliary_thickness_m": 1e-05,
+      "status": "EXPLICIT_UV_CANDIDATE_NOT_RENDER_VERIFIED",
+      "compiled_texcoord_count": 8
+    },
+    {
+      "name": "floor",
+      "world_top_vertices": [
+        [
+          -25.0,
+          -25.0,
+          0.0
+        ],
+        [
+          25.0,
+          -25.0,
+          0.0
+        ],
+        [
+          25.0,
+          25.0,
+          0.0
+        ],
+        [
+          -25.0,
+          25.0,
+          0.0
+        ]
+      ],
+      "source_uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "repeat": [
+        100.0,
+        100.0
+      ],
+      "obj_uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          100.0,
+          0.0
+        ],
+        [
+          100.0,
+          100.0
+        ],
+        [
+          0.0,
+          100.0
+        ]
+      ],
+      "auxiliary_thickness_m": 1e-05,
+      "status": "EXPLICIT_UV_CANDIDATE_NOT_RENDER_VERIFIED",
+      "compiled_texcoord_count": 8
+    }
+  ],
+  "collision_source_comparison": [
+    {
+      "name": "mesh_002",
+      "path": "/World/a0509/base/collisions/A0509_base/mesh",
+      "owner": "/World/a0509/base",
+      "valid": true,
+      "vertices": 1671930,
+      "bounds": [
+        [
+          -0.29950450956006897,
+          -0.38081588178615283,
+          1.8166013393550173e-07
+        ],
+        [
+          0.30048811984308726,
+          0.4691841182138472,
+          0.8285280740251803
+        ]
+      ],
+      "instance_proxy": false,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 1671930,
+      "compiled_body_bounds": [
+        [
+          -0.29950453293361523,
+          -0.38081590374115826,
+          1.675540977630341e-07
+        ],
+        [
+          0.3004881081096146,
+          0.4691841277715798,
+          0.8285280615562516
+        ]
+      ],
+      "bounds_error_mm": 2.3373546265137435e-05
+    },
+    {
+      "name": "mesh_003",
+      "path": "/World/a0509/base/collisions/A0509_0_0/mesh",
+      "owner": "/World/a0509/base",
+      "valid": true,
+      "vertices": 23256,
+      "bounds": [
+        [
+          -0.08820541186429348,
+          -0.08158561126860961,
+          0.8235271650674143
+        ],
+        [
+          0.08820541186429348,
+          0.08158577117222898,
+          0.9180285263838754
+        ]
+      ],
+      "instance_proxy": false,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 23256,
+      "compiled_body_bounds": [
+        [
+          -0.0882054138497179,
+          -0.08158561166445748,
+          0.82352715555713
+        ],
+        [
+          0.08820541505286492,
+          0.08158577374386405,
+          0.9180285349211971
+        ]
+      ],
+      "bounds_error_mm": 9.510284337821417e-06
+    },
+    {
+      "name": "mesh_007",
+      "path": "/World/a0509/link_1/collisions/A0509_1_0/mesh",
+      "owner": "/World/a0509/link_1",
+      "valid": true,
+      "vertices": 3576,
+      "bounds": [
+        [
+          -0.0587156018488999,
+          0.0640085746948769,
+          -0.05870933004695607
+        ],
+        [
+          0.0587156018488999,
+          0.0805005340307282,
+          0.058707404056509316
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 3576,
+      "compiled_body_bounds": [
+        [
+          -0.05871560005975993,
+          0.06400857150820587,
+          -0.05870933229240216
+        ],
+        [
+          0.05871559995475098,
+          0.08050053610936522,
+          0.05870740460199342
+        ]
+      ],
+      "bounds_error_mm": 3.18667103815784e-06
+    },
+    {
+      "name": "mesh_008",
+      "path": "/World/a0509/link_1/collisions/A0509_1_1/mesh",
+      "owner": "/World/a0509/link_1",
+      "valid": true,
+      "vertices": 27033,
+      "bounds": [
+        [
+          -0.061071703950554834,
+          -0.060736529654575315,
+          -0.0610005346793586
+        ],
+        [
+          0.061071703950554834,
+          0.06400963662711238,
+          0.10938581561704293
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 27033,
+      "compiled_body_bounds": [
+        [
+          -0.06107170629223202,
+          -0.06073652746839717,
+          -0.06100053181872467
+        ],
+        [
+          0.061071705254391324,
+          0.06400963844673024,
+          0.10938581558782945
+        ]
+      ],
+      "bounds_error_mm": 2.8606339311232354e-06
+    },
+    {
+      "name": "mesh_009",
+      "path": "/World/a0509/link_1/collisions/A0509_1_2/mesh",
+      "owner": "/World/a0509/link_1",
+      "valid": true,
+      "vertices": 8058,
+      "bounds": [
+        [
+          -0.049498201813928944,
+          -0.054104160078494695,
+          0.07039750396180296
+        ],
+        [
+          0.049498201813928944,
+          0.03683761426457639,
+          0.10745074807541717
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 8058,
+      "compiled_body_bounds": [
+        [
+          -0.04949819877937851,
+          -0.0541041609274282,
+          0.07039750398049216
+        ],
+        [
+          0.04949820015360476,
+          0.03683761416877246,
+          0.107450746676239
+        ]
+      ],
+      "bounds_error_mm": 3.0345504303808113e-06
+    },
+    {
+      "name": "mesh_013",
+      "path": "/World/a0509/link_2/collisions/A0509_2_0/mesh",
+      "owner": "/World/a0509/link_2",
+      "valid": true,
+      "vertices": 25113,
+      "bounds": [
+        [
+          -0.06074570372144761,
+          -0.06107025079019045,
+          0.08049947387380905
+        ],
+        [
+          0.06400000303983688,
+          0.061073157105857236,
+          0.2508860134951139
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 25113,
+      "compiled_body_bounds": [
+        [
+          -0.06074570716745041,
+          -0.06107025272593615,
+          0.08049947046862939
+        ],
+        [
+          0.06400000490584735,
+          0.061073156944594156,
+          0.25088602548015904
+        ]
+      ],
+      "bounds_error_mm": 1.1985045123008575e-05
+    },
+    {
+      "name": "mesh_014",
+      "path": "/World/a0509/link_2/collisions/A0509_2_1/mesh",
+      "owner": "/World/a0509/link_2",
+      "valid": true,
+      "vertices": 53538,
+      "bounds": [
+        [
+          0.06400000303983688,
+          -0.0587590144179379,
+          0.08273980342601235
+        ],
+        [
+          0.3450000163866207,
+          0.05876159071550766,
+          0.20026000401041416
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 53538,
+      "compiled_body_bounds": [
+        [
+          0.06399999577784686,
+          -0.058759015685457834,
+          0.08273979866436008
+        ],
+        [
+          0.3450000359682612,
+          0.05876159083509094,
+          0.20025999987771706
+        ]
+      ],
+      "bounds_error_mm": 1.9581640475774265e-05
+    },
+    {
+      "name": "mesh_015",
+      "path": "/World/a0509/link_2/collisions/A0509_2_2/mesh",
+      "owner": "/World/a0509/link_2",
+      "valid": true,
+      "vertices": 23238,
+      "bounds": [
+        [
+          0.3450000163866207,
+          -0.06107025079019045,
+          0.08049947333028817
+        ],
+        [
+          0.4697460245090035,
+          0.06107315710585723,
+          0.2508860134951139
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 23238,
+      "compiled_body_bounds": [
+        [
+          0.34500002682075065,
+          -0.061070250378297504,
+          0.08049946761537193
+        ],
+        [
+          0.46974602130884724,
+          0.06107315705969613,
+          0.25088602474420363
+        ]
+      ],
+      "bounds_error_mm": 1.1249089715281713e-05
+    },
+    {
+      "name": "mesh_018",
+      "path": "/World/a0509/link_3/collisions/A0509_3_0/mesh",
+      "owner": "/World/a0509/link_3",
+      "valid": true,
+      "vertices": 2832,
+      "bounds": [
+        [
+          -0.058732703137553965,
+          -0.05873224571727295,
+          0.0640003813709842
+        ],
+        [
+          0.058732703137553965,
+          0.05873373275758384,
+          0.0805005341488094
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 2832,
+      "compiled_body_bounds": [
+        [
+          -0.05873270444708464,
+          -0.05873224452037674,
+          0.06400038273599203
+        ],
+        [
+          0.05873270455397749,
+          0.058733730733964394,
+          0.0805005353872532
+        ]
+      ],
+      "bounds_error_mm": 2.02361944562357e-06
+    },
+    {
+      "name": "mesh_019",
+      "path": "/World/a0509/link_3/collisions/A0509_3_1/mesh",
+      "owner": "/World/a0509/link_3",
+      "valid": true,
+      "vertices": 20058,
+      "bounds": [
+        [
+          -0.05777700317150636,
+          -0.05816142127487295,
+          -0.04990353773259173
+        ],
+        [
+          0.05777700317150636,
+          0.09837811550754748,
+          0.06400142496746475
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 20058,
+      "compiled_body_bounds": [
+        [
+          -0.0577770012506786,
+          -0.05816142467743052,
+          -0.04990353918783094
+        ],
+        [
+          0.057777000947008855,
+          0.09837811803013566,
+          0.06400142659016958
+        ]
+      ],
+      "bounds_error_mm": 3.402557569032183e-06
+    },
+    {
+      "name": "mesh_022",
+      "path": "/World/a0509/link_4/collisions/A0509_4_0/mesh",
+      "owner": "/World/a0509/link_4",
+      "valid": true,
+      "vertices": 17526,
+      "bounds": [
+        [
+          -0.04519450211610598,
+          -0.04519491147012831,
+          -0.3088394110429925
+        ],
+        [
+          0.04519450211610598,
+          0.16719354094201144,
+          -0.05100070601744328
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 17526,
+      "compiled_body_bounds": [
+        [
+          -0.045194501216228804,
+          -0.045194910058875354,
+          -0.3088394120024256
+        ],
+        [
+          0.04519450367161687,
+          0.16719354849700288,
+          -0.05100070085142692
+        ]
+      ],
+      "bounds_error_mm": 7.554991438007974e-06
+    },
+    {
+      "name": "mesh_023",
+      "path": "/World/a0509/link_4/collisions/A0509_4_1/mesh",
+      "owner": "/World/a0509/link_4",
+      "valid": true,
+      "vertices": 19020,
+      "bounds": [
+        [
+          -0.050353701122141103,
+          0.06399961076476192,
+          -0.05100152187485612
+        ],
+        [
+          0.050353701122141103,
+          0.21903888150570683,
+          0.05020477000868143
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 19020,
+      "compiled_body_bounds": [
+        [
+          -0.050353701332498856,
+          0.06399961107057772,
+          -0.05100152399921293
+        ],
+        [
+          0.05035370156614358,
+          0.21903889071595037,
+          0.050204767490263244
+        ]
+      ],
+      "bounds_error_mm": 9.210243540058727e-06
+    },
+    {
+      "name": "mesh_026",
+      "path": "/World/a0509/link_5/collisions/A0509_5_0/mesh",
+      "owner": "/World/a0509/link_5",
+      "valid": true,
+      "vertices": 3696,
+      "bounds": [
+        [
+          -0.04511380219161865,
+          -0.04511250396629505,
+          0.05099959595422893
+        ],
+        [
+          0.04511380219161865,
+          0.0451144786175191,
+          0.06400039447220293
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 3696,
+      "compiled_body_bounds": [
+        [
+          -0.04511380185159615,
+          -0.04511250646765192,
+          0.05099959659102014
+        ],
+        [
+          0.04511380079850867,
+          0.04511447911334796,
+          0.06400039789997669
+        ]
+      ],
+      "bounds_error_mm": 3.4277737592791624e-06
+    },
+    {
+      "name": "mesh_027",
+      "path": "/World/a0509/link_5/collisions/A0509_5_1/mesh",
+      "owner": "/World/a0509/link_5",
+      "valid": true,
+      "vertices": 27186,
+      "bounds": [
+        [
+          -0.05035370112214112,
+          -0.058000394908595675,
+          -0.05020681325318327
+        ],
+        [
+          0.05035370112214112,
+          0.09785206894168688,
+          0.05100041088011991
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 27186,
+      "compiled_body_bounds": [
+        [
+          -0.05035370116755266,
+          -0.05800039589858466,
+          -0.05020681570446811
+        ],
+        [
+          0.0503537003228706,
+          0.0978520696608319,
+          0.05100041436049932
+        ]
+      ],
+      "bounds_error_mm": 3.480379408282719e-06
+    },
+    {
+      "name": "mesh_030",
+      "path": "/World/a0509/link_6/collisions/A0509_6_0/mesh",
+      "owner": "/World/a0509/link_6",
+      "valid": true,
+      "vertices": 15756,
+      "bounds": [
+        [
+          -0.043448103107375236,
+          -0.043448800187692635,
+          -0.0660003943769
+        ],
+        [
+          0.043448103107375236,
+          0.043447505205590195,
+          2.769206395765696e-07
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 15756,
+      "compiled_body_bounds": [
+        [
+          -0.0434481029261509,
+          -0.043448799846063944,
+          -0.06600039621328375
+        ],
+        [
+          0.043448101211912546,
+          0.043447504541142525,
+          2.7569395270253637e-07
+        ]
+      ],
+      "bounds_error_mm": 1.8954626895828497e-06
+    },
+    {
+      "name": "mesh_031",
+      "path": "/World/a0509/link_6/collisions/gripper_body_with_camera/mesh",
+      "owner": "/World/a0509/link_6",
+      "valid": true,
+      "vertices": 108129,
+      "bounds": [
+        [
+          -0.1414818486242289,
+          -0.08739509490540932,
+          -5.027279257885375e-06
+        ],
+        [
+          0.06500021359614944,
+          0.08787885686788405,
+          0.1750000063329934
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 108129,
+      "compiled_body_bounds": [
+        [
+          -0.14148184368887032,
+          -0.08739509265609001,
+          -5.028631242737227e-06
+        ],
+        [
+          0.06500021574571187,
+          0.08787886207432251,
+          0.17500001661121528
+        ]
+      ],
+      "bounds_error_mm": 1.0278221884707506e-05
+    },
+    {
+      "name": "mesh_033",
+      "path": "/World/a0509/tool1_1/collisions/left_finger_v2/mesh",
+      "owner": "/World/a0509/tool1_1",
+      "valid": true,
+      "vertices": 13893,
+      "bounds": [
+        [
+          -0.050946541130542755,
+          0.015006001107394694,
+          0.1464270055294037
+        ],
+        [
+          -0.0009189918637275662,
+          0.04500599950551986,
+          0.26692700386047363
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 13893,
+      "compiled_body_bounds": [
+        [
+          -0.05094654189470755,
+          0.015006001236765322,
+          0.1464270048652236
+        ],
+        [
+          -0.0009189909367408413,
+          0.045005999634890576,
+          0.2669270021531295
+        ]
+      ],
+      "bounds_error_mm": 1.7073441549442236e-06
+    },
+    {
+      "name": "mesh_035",
+      "path": "/World/a0509/tool1_2/collisions/right_finger_v2/mesh",
+      "owner": "/World/a0509/tool1_2",
+      "valid": true,
+      "vertices": 13893,
+      "bounds": [
+        [
+          0.000931005924940109,
+          0.015006001107394694,
+          0.1464270055294037
+        ],
+        [
+          0.050911303609609604,
+          0.04500599950551986,
+          0.26692700386047363
+        ]
+      ],
+      "instance_proxy": true,
+      "collision_api": true,
+      "approximation": "convexHull",
+      "enabled": "True",
+      "compiled_vertices": 13893,
+      "compiled_body_bounds": [
+        [
+          0.0009310050634865069,
+          0.015006001458565794,
+          0.14642700402475772
+        ],
+        [
+          0.050911304103869216,
+          0.04500599985669105,
+          0.2669270060651536
+        ]
+      ],
+      "bounds_error_mm": 2.204679994122216e-06
+    }
+  ],
+  "static_friction": "UNRESOLVED_NO_VERIFIED_RUNTIME_VALUE",
+  "environment_approved": false,
+  "model": "/home/ubuntu/a0509_vla_linux_field_bundle_20260903/lhj/sim-to-sim/reports/alignment/environment_uv_20261204_154441_27128/environment_uv_candidate.xml",
+  "sha256": "2b80458a47a9f7ca4d4906cf0ec9cd029a6e6441ac72353abba1de672030745c"
+}
