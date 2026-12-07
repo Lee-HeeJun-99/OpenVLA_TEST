@@ -1,0 +1,25 @@
+class ExistingStageClock:
+    """Expose timing only; physics and prims remain owned by the opened USD stage."""
+
+    def __init__(self, timeline, physics_dt: float) -> None:
+        self._timeline = timeline
+        self._physics_dt = float(physics_dt)
+        self._manual_time: float | None = None
+
+    def get_physics_dt(self) -> float:
+        return self._physics_dt
+
+    @property
+    def current_time(self) -> float:
+        if self._manual_time is not None:
+            return self._manual_time
+        return float(self._timeline.get_current_time())
+
+    def enable_manual_time(self) -> None:
+        self._manual_time = float(self._timeline.get_current_time())
+
+    def advance(self) -> None:
+        if self._manual_time is None:
+            raise RuntimeError("Manual simulation time is not enabled")
+        self._manual_time += self._physics_dt
+{'primary': '/World/a0509/link_6/tool0/left_Camera'}
