@@ -1,0 +1,464 @@
+[
+  {
+    "file": "source_evidence/mujoco/core/imgui_editor.cc",
+    "sha256": "df51c19f3a70270bb2090b093f6f878e3a4663e5011c46f3e5a6fb2b0f1a5c6d",
+    "matches": [
+      {
+        "line": 603,
+        "text": "    lm.setIntensityCandela(li, intensity);"
+      },
+      {
+        "line": 643,
+        "text": "    changed |= Ui(\"Bulb Radius\", &opts.shadowBulbRadius);"
+      },
+      {
+        "line": 645,
+        "text": "    changed |= Ui(\"# Cascades\", &opts.shadowCascades);"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/mujoco/core/light.cc",
+    "sha256": "91bea5618dd42352a1b69d8356251dbc32546623b28a9401a833ae904dbbddc2",
+    "matches": [
+      {
+        "line": 41,
+        "text": "  // illuminance follows E = I/d^2, and falls to zero over the outer"
+      },
+      {
+        "line": 91,
+        "text": "  builder.intensityCandela(params.intensity);"
+      },
+      {
+        "line": 103,
+        "text": "  opts.shadowCascades ="
+      },
+      {
+        "line": 105,
+        "text": "  opts.shadowBulbRadius = params.bulb_radius;"
+      },
+      {
+        "line": 176,
+        "text": "    lm.setIntensityCandela(li, intensity);"
+      },
+      {
+        "line": 215,
+        "text": "    opts.shadowBulbRadius = radius;"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/mujoco/mjrfilament.cc",
+    "sha256": "cd9af634335be4402a0a16087feae9df7511002c0eb3fec8bb965f51e7718fbe",
+    "matches": [
+      {
+        "line": 238,
+        "text": "void mjrf_setLightColor(mjrfLight* light, const float color[3]) {"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/mujoco/support/model_lights.cc",
+    "sha256": "51bd5f438a0c8b25ff999bf2ce5ee5a35e22f8c798a862ea271a4d0cfbf4ae2f",
+    "matches": [
+      {
+        "line": 168,
+        "text": "      params.color[0] = model->light_diffuse[0];"
+      },
+      {
+        "line": 169,
+        "text": "      params.color[1] = model->light_diffuse[1];"
+      },
+      {
+        "line": 170,
+        "text": "      params.color[2] = model->light_diffuse[2];"
+      },
+      {
+        "line": 174,
+        "text": "      // Filament's DPCF/PCSS internally scale shadowBulbRadius from meters"
+      },
+      {
+        "line": 256,
+        "text": "void ModelLights::UpdateShadowMapSize() {"
+      },
+      {
+        "line": 267,
+        "text": "void ModelLights::Update(const mjData* data) {"
+      },
+      {
+        "line": 281,
+        "text": "    const float3 dir = ReadFloat3(data->light_xdir, i);"
+      },
+      {
+        "line": 284,
+        "text": "    const float3 color = ReadFloat3(model->light_diffuse, i);"
+      },
+      {
+        "line": 286,
+        "text": "    mjrf_setLightColor(light, color.v);"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/filament/android/filament-android/src/main/cpp/LightManager.cpp",
+    "sha256": "2096d95c25f58b0cbd2e86f9419b020c694b5d2958cf3ec69535946a16522bb1",
+    "matches": [
+      {
+        "line": 177,
+        "text": "Java_com_google_android_filament_LightManager_nSetIntensityCandela(JNIEnv *env, jclass clazz, jlong nativeLightManager, jint i, jfloat intensity) {"
+      },
+      {
+        "line": 179,
+        "text": "    that->setIntensityCandela(EntityInstance<LightManager>(i), intensity);"
+      },
+      {
+        "line": 219,
+        "text": "Java_com_google_android_filament_LightManager_nSetSunAngularRadius(JNIEnv *env, jclass clazz, jlong nativeLightManager, jint i, jfloat angularRadius) {"
+      },
+      {
+        "line": 221,
+        "text": "    that->setSunAngularRadius(EntityInstance<LightManager>(i), angularRadius);"
+      },
+      {
+        "line": 225,
+        "text": "Java_com_google_android_filament_LightManager_nGetSunAngularRadius(JNIEnv *env, jclass clazz, jlong nativeLightManager, jint i) {"
+      },
+      {
+        "line": 227,
+        "text": "    return (jfloat)that->getSunAngularRadius(EntityInstance<LightManager>(i));"
+      },
+      {
+        "line": 259,
+        "text": "        jfieldID shadowCascades;"
+      },
+      {
+        "line": 277,
+        "text": "        jfieldID shadowBulbRadius;"
+      },
+      {
+        "line": 289,
+        "text": "            shadowCascades = env->GetFieldID(clazz, \"shadowCascades\", \"I\");"
+      },
+      {
+        "line": 307,
+        "text": "            shadowBulbRadius = env->GetFieldID(clazz, \"shadowBulbRadius\", \"F\");"
+      },
+      {
+        "line": 321,
+        "text": "    env->SetIntField(out_, jniState.shadowCascades, static_cast<jint>(res.shadowCascades));"
+      },
+      {
+        "line": 339,
+        "text": "    env->SetFloatField(out_, jniState.shadowBulbRadius, (jfloat) res.shadowBulbRadius);"
+      },
+      {
+        "line": 351,
+        "text": "Java_com_google_android_filament_LightManager_nSetShadowOptions(JNIEnv *env, jclass clazz, jlong nativeLightManager, jint i, jint optionsMapSize, jint optionsShadowCascades, jfloat optionsCascadeSplitPositions0, jfloat optionsCascadeSplitPositions1, jfloat optionsCascadeSplitPositions2, jfloat optionsConstantBias, jfloat optionsNormalBias, jfloat optionsShadowFar, jfloat optionsShadowNearHint, jfloat optionsShadowFarHint, jboolean optionsStable, jboolean optionsLispsm, jfloat optionsPolygonOffsetConstant, jfloat optionsPolygonOffsetSlope, jboolean optionsScreenSpaceContactShadows, jint optionsStepCount, jfloat optionsMaxShadowDistance, jboolean optionsVsmElvsm, jfloat optionsVsmBlurWidth, jfloat optionsShadowBulbRadius, jfloat optionsTransformX, jfloat optionsTransformY, jfloat optionsTransformZ, jfloat optionsTransformW, jfloat optionsPenumbraScale, jfloat optionsPenumbraRatioScale, jfloat optionsMaxPenumbraRatio, jfloat optionsMaxSearchRadius) {"
+      },
+      {
+        "line": 355,
+        "text": "    options.shadowCascades = optionsShadowCascades;"
+      },
+      {
+        "line": 373,
+        "text": "    options.shadowBulbRadius = optionsShadowBulbRadius;"
+      },
+      {
+        "line": 418,
+        "text": "Java_com_google_android_filament_LightManager_nBuilderShadowOptions(JNIEnv *env, jclass clazz, jlong nativeBuilder, jint mapSize, jint shadowCascades, jfloat cascadeSplitPositions0, jfloat cascadeSplitPositions1, jfloat cascadeSplitPositions2, jfloat constantBias, jfloat normalBias, jfloat shadowFar, jfloat shadowNearHint, jfloat shadowFarHint, jboolean stable, jboolean lispsm, jfloat polygonOffsetConstant, jfloat polygonOffsetSlope, jboolean screenSpaceContactShadows, jint stepCount, jfloat maxShadowDistance, jboolean vsmElvsm, jfloat vsmBlurWidth, jfloat shadowBulbRadius, jfloat transformX, jfloat transformY, jfloat transformZ, jfloat transformW, jfloat penumbraScale, jfloat penumbraRatioScale, jfloat maxPenumbraRatio, jfloat maxSearchRadius) {"
+      },
+      {
+        "line": 422,
+        "text": "    optionsCpp.shadowCascades = shadowCascades;"
+      },
+      {
+        "line": 440,
+        "text": "    optionsCpp.shadowBulbRadius = shadowBulbRadius;"
+      },
+      {
+        "line": 480,
+        "text": "Java_com_google_android_filament_LightManager_nBuilderIntensityCandela(JNIEnv *env, jclass clazz, jlong nativeBuilder, jfloat intensity) {"
+      },
+      {
+        "line": 482,
+        "text": "    builder->intensityCandela(intensity);"
+      },
+      {
+        "line": 504,
+        "text": "Java_com_google_android_filament_LightManager_nBuilderSunAngularRadius(JNIEnv *env, jclass clazz, jlong nativeBuilder, jfloat angularRadiusDeg) {"
+      },
+      {
+        "line": 506,
+        "text": "    builder->sunAngularRadius(angularRadiusDeg);"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/filament/filament/include/filament/LightManager.h",
+    "sha256": "04992e1c64a6e746e2528d15a50d9cbbc9db762bbecf062e27e0c069869af051",
+    "matches": [
+      {
+        "line": 97,
+        "text": " * @see Builder.direction(), Builder.sunAngularRadius()"
+      },
+      {
+        "line": 233,
+        "text": "        uint8_t shadowCascades = 1;"
+      },
+      {
+        "line": 247,
+        "text": "         * Filament provides utility methods inside LightManager::ShadowCascades to help set these"
+      },
+      {
+        "line": 251,
+        "text": "         *   LightManager::ShadowCascades::computeUniformSplits(options.splitPositions, 4);"
+      },
+      {
+        "line": 254,
+        "text": "         * @see ShadowCascades::computeUniformSplits"
+      },
+      {
+        "line": 255,
+        "text": "         * @see ShadowCascades::computeLogSplits"
+      },
+      {
+        "line": 256,
+        "text": "         * @see ShadowCascades::computePracticalSplits"
+      },
+      {
+        "line": 396,
+        "text": "         * SUN: getSunAngularRadius() * getSunHaloSize()"
+      },
+      {
+        "line": 400,
+        "text": "        float shadowBulbRadius = -1.0f;"
+      },
+      {
+        "line": 486,
+        "text": "    struct ShadowCascades {"
+      },
+      {
+        "line": 623,
+        "text": "         *                  - For directional lights, it specifies the illuminance in *lux*"
+      },
+      {
+        "line": 630,
+        "text": "         * For example, the sun's illuminance is about 100,000 lux."
+      },
+      {
+        "line": 632,
+        "text": "         * This method overrides any prior calls to intensity or intensityCandela."
+      },
+      {
+        "line": 648,
+        "text": "         * This method overrides any prior calls to intensity or intensityCandela."
+      },
+      {
+        "line": 650,
+        "text": "        Builder& intensityCandela(float intensity) noexcept;"
+      },
+      {
+        "line": 675,
+        "text": "         * This method overrides any prior calls to intensity or intensityCandela."
+      },
+      {
+        "line": 730,
+        "text": "        Builder& sunAngularRadius(float angularRadiusDeg) noexcept;"
+      },
+      {
+        "line": 884,
+        "text": "     *                  - For directional lights, it specifies the illuminance in *lux*"
+      },
+      {
+        "line": 926,
+        "text": "     * @see Builder.intensityCandela(float intensity)"
+      },
+      {
+        "line": 928,
+        "text": "    void setIntensityCandela(Instance i, float intensity) noexcept;"
+      },
+      {
+        "line": 995,
+        "text": "    void setSunAngularRadius(Instance i, float angularRadius) noexcept;"
+      },
+      {
+        "line": 1002,
+        "text": "    float getSunAngularRadius(Instance i) const noexcept;"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/filament/filament/src/LightManager.cpp",
+    "sha256": "89b1d4245c8fbfde4647f839fd505480283abc7adadffee057ede23f3070028e",
+    "matches": [
+      {
+        "line": 93,
+        "text": "void LightManager::setIntensityCandela(Instance const i, float const intensity) noexcept {"
+      },
+      {
+        "line": 121,
+        "text": "void LightManager::setSunAngularRadius(Instance const i, float const angularRadius) noexcept {"
+      },
+      {
+        "line": 122,
+        "text": "    downcast(this)->setSunAngularRadiusRad(i, angularRadius * f::DEG_TO_RAD);"
+      },
+      {
+        "line": 125,
+        "text": "float LightManager::getSunAngularRadius(Instance const i) const noexcept {"
+      },
+      {
+        "line": 126,
+        "text": "    float const angularRadiusRad = downcast(this)->getSunAngularRadiusRad(i);"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/filament/filament/src/ShadowMapManager.cpp",
+    "sha256": "f4461f4e2573043856769eaccac90f398e8dafdb59338e2446a539a853177b20",
+    "matches": [
+      {
+        "line": 300,
+        "text": "    assert_invariant(options->shadowCascades <= CONFIG_MAX_SHADOW_CASCADES);"
+      },
+      {
+        "line": 302,
+        "text": "    mDirectionalShadowMapCount = options->shadowCascades;"
+      },
+      {
+        "line": 303,
+        "text": "    for (size_t c = 0; c < options->shadowCascades; c++) {"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/filament/filament/src/components/LightManager.cpp",
+    "sha256": "0029ef75ff87ecdbb21f902cc71cae7f7a6f93cfaedb35c724e233dbcc9fc34f",
+    "matches": [
+      {
+        "line": 61,
+        "text": "    float mSunAngularRadiusRad = 0.545f * f::DEG_TO_RAD;"
+      },
+      {
+        "line": 115,
+        "text": "LightManager::Builder& LightManager::Builder::intensityCandela(float const intensity) noexcept {"
+      },
+      {
+        "line": 137,
+        "text": "LightManager::Builder& LightManager::Builder::sunAngularRadius(float const angularRadiusDeg) noexcept {"
+      },
+      {
+        "line": 138,
+        "text": "    mImpl->mSunAngularRadiusRad = angularRadiusDeg * f::DEG_TO_RAD;"
+      },
+      {
+        "line": 217,
+        "text": "        setSunAngularRadiusRad(i, builder->mSunAngularRadiusRad);"
+      },
+      {
+        "line": 256,
+        "text": "    params.options.shadowCascades = clamp<uint8_t>(options.shadowCascades, 1, CONFIG_MAX_SHADOW_CASCADES);"
+      },
+      {
+        "line": 274,
+        "text": "    if (options.shadowBulbRadius < 0.0f) {"
+      },
+      {
+        "line": 277,
+        "text": "                float const sunAngularRadius = getSunAngularRadiusRad(li);"
+      },
+      {
+        "line": 279,
+        "text": "                return clamp(sunAngularRadius * sunHaloRatio, 0.0f, f::PI_2);"
+      },
+      {
+        "line": 289,
+        "text": "    return options.shadowBulbRadius;"
+      },
+      {
+        "line": 472,
+        "text": "void FLightManager::setSunAngularRadiusRad(Instance const i, float angularRadiusRad) noexcept {"
+      },
+      {
+        "line": 475,
+        "text": "        if (mManager[i].sunAngularRadiusRad != angularRadiusRad) {"
+      },
+      {
+        "line": 476,
+        "text": "            mManager[i].sunAngularRadiusRad = angularRadiusRad;"
+      },
+      {
+        "line": 521,
+        "text": "// ShadowCascades utility methods"
+      },
+      {
+        "line": 524,
+        "text": "void LightManager::ShadowCascades::computeUniformSplits(float splitPositions[3], uint8_t cascades) {"
+      },
+      {
+        "line": 532,
+        "text": "void LightManager::ShadowCascades::computeLogSplits(float splitPositions[3], uint8_t cascades,"
+      },
+      {
+        "line": 542,
+        "text": "void LightManager::ShadowCascades::computePracticalSplits(float splitPositions[3], uint8_t cascades,"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/filament/filament/src/components/LightManager.h",
+    "sha256": "a4f92778c29f7af2a9178bd5000872ae3128cab8e4c7b88f88719cc712953932",
+    "matches": [
+      {
+        "line": 121,
+        "text": "        LUMEN_LUX,  // intensity specified in lumens (for punctual lights) or lux (for directional)"
+      },
+      {
+        "line": 137,
+        "text": "    UTILS_NOINLINE void setSunAngularRadiusRad(Instance i, float angularRadiusRad) noexcept;"
+      },
+      {
+        "line": 209,
+        "text": "    float getSunAngularRadiusRad(Instance const i) const noexcept {"
+      },
+      {
+        "line": 210,
+        "text": "        return mManager[i].sunAngularRadiusRad;"
+      },
+      {
+        "line": 319,
+        "text": "                Field<SUN_ANGULAR_RADIUS>   sunAngularRadiusRad;"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/filament/filament/src/materials/debugShadowCascades.mat",
+    "sha256": "a0fdae2f25ac4d9a5dd02ffc129e1ea98eae1f0dcab0e24231e10436593095b8",
+    "matches": [
+      {
+        "line": 2,
+        "text": "    name : debugShadowCascades,"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/filament/samples/lightbulb.cpp",
+    "sha256": "76227f5e0e1ae2400adc91308becde9c3d670a6d8ef68c29763a84381cd4193c",
+    "matches": [
+      {
+        "line": 185,
+        "text": "                .sunAngularRadius(1.9f)"
+      }
+    ]
+  },
+  {
+    "file": "source_evidence/filament/samples/shadowtest.cpp",
+    "sha256": "3d59cf838ff5064d1c3065fac5b1a3a03cd1446737855521df8b8b5d6d7d18b5",
+    "matches": [
+      {
+        "line": 168,
+        "text": "                .sunAngularRadius(1.9f)"
+      }
+    ]
+  }
+]

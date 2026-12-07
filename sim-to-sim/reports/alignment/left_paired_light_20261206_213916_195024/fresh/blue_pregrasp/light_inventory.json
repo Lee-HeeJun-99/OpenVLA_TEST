@@ -1,0 +1,63 @@
+[
+  {
+    "path": "/World/Environment/Lighting/FillLight",
+    "type": "DomeLight",
+    "attributes": {
+      "collection:lightLink": "None",
+      "collection:lightLink:expansionRule": "expandPrims",
+      "collection:lightLink:includeRoot": "True",
+      "collection:lightLink:membershipExpression": "None",
+      "collection:shadowLink": "None",
+      "collection:shadowLink:expansionRule": "expandPrims",
+      "collection:shadowLink:includeRoot": "True",
+      "collection:shadowLink:membershipExpression": "None",
+      "guideRadius": "100000.0",
+      "inputs:color": "(0.82, 0.88, 1)",
+      "inputs:colorTemperature": "6500.0",
+      "inputs:diffuse": "1.0",
+      "inputs:enableColorTemperature": "False",
+      "inputs:exposure": "0.0",
+      "inputs:intensity": "555.0",
+      "inputs:normalize": "False",
+      "inputs:specular": "1.0",
+      "inputs:texture:file": "None",
+      "inputs:texture:format": "automatic",
+      "light:materialSyncMode": "noMaterialResponse",
+      "light:shaderId": "DomeLight",
+      "purpose": "default",
+      "visibility": "inherited",
+      "xformOpOrder": "None"
+    },
+    "intensity": 555.0
+  },
+  {
+    "path": "/World/Environment/Lighting/KeyLight",
+    "type": "DistantLight",
+    "attributes": {
+      "collection:lightLink": "None",
+      "collection:lightLink:expansionRule": "expandPrims",
+      "collection:lightLink:includeRoot": "True",
+      "collection:lightLink:membershipExpression": "None",
+      "collection:shadowLink": "None",
+      "collection:shadowLink:expansionRule": "expandPrims",
+      "collection:shadowLink:includeRoot": "True",
+      "collection:shadowLink:membershipExpression": "None",
+      "inputs:angle": "2.0",
+      "inputs:color": "(1, 0.94, 0.84)",
+      "inputs:colorTemperature": "6500.0",
+      "inputs:diffuse": "1.0",
+      "inputs:enableColorTemperature": "False",
+      "inputs:exposure": "0.0",
+      "inputs:intensity": "1985.0",
+      "inputs:normalize": "False",
+      "inputs:specular": "1.0",
+      "light:materialSyncMode": "noMaterialResponse",
+      "light:shaderId": "DistantLight",
+      "purpose": "default",
+      "visibility": "inherited",
+      "xformOp:rotateXYZ": "(35, -25, -35)",
+      "xformOpOrder": "[xformOp:rotateXYZ]"
+    },
+    "intensity": 1985.0
+  }
+]

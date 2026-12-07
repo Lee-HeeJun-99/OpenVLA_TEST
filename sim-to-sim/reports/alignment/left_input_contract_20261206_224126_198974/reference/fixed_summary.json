@@ -1,0 +1,2361 @@
+{
+  "rows": [
+    {
+      "task": "red",
+      "phase": "pregrasp",
+      "views": {
+        "left_Camera": {
+          "metrics": {
+            "pixels": 921600,
+            "rgb_mae": 0.10636880164052925,
+            "isaac_luma": 164.53584131662328,
+            "mj_luma": 155.3458014335937,
+            "relative_luma_error": -0.05585433428662392,
+            "isaac_mean_rgb": [
+              184.7401885986328,
+              160.75730895996094,
+              140.6507568359375
+            ],
+            "mj_mean_rgb": [
+              177.6949462890625,
+              149.6742401123047,
+              142.289794921875
+            ]
+          },
+          "regions": {
+            "red": {
+              "pixels": 3776,
+              "rgb_mae": 0.0919024149576823,
+              "isaac_luma": 100.07856996822034,
+              "mj_luma": 74.4499370762712,
+              "relative_luma_error": -0.2560851229197963,
+              "isaac_mean_rgb": [
+                192.471923828125,
+                77.05799865722656,
+                56.0548210144043
+              ],
+              "mj_mean_rgb": [
+                176.5948028564453,
+                48.31117630004883,
+                32.60010528564453
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                693,
+                300,
+                752,
+                364
+              ],
+              "matching_color_pixels": 3776,
+              "matching_color_fraction": 1.0,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "yellow": {
+              "pixels": 2240,
+              "rgb_mae": 0.18807364071116728,
+              "isaac_luma": 102.40736071428572,
+              "mj_luma": 149.96209357142857,
+              "relative_luma_error": 0.46436830834669696,
+              "isaac_mean_rgb": [
+                103.61116027832031,
+                101.67633819580078,
+                106.10401916503906
+              ],
+              "mj_mean_rgb": [
+                146.52902221679688,
+                150.1080322265625,
+                158.6254425048828
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                678,
+                624,
+                718,
+                680
+              ],
+              "matching_color_pixels": 0,
+              "matching_color_fraction": 0.0,
+              "visible_color_evidence": false,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "blue": {
+              "pixels": 3782,
+              "rgb_mae": 0.13353310379327513,
+              "isaac_luma": 137.31454531993654,
+              "mj_luma": 96.60420015864621,
+              "relative_luma_error": -0.29647511169655855,
+              "isaac_mean_rgb": [
+                118.24987030029297,
+                138.0727081298828,
+                185.9420928955078
+              ],
+              "mj_mean_rgb": [
+                77.58831024169922,
+                93.30883026123047,
+                185.24166870117188
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                812,
+                489,
+                874,
+                550
+              ],
+              "matching_color_pixels": 2880,
+              "matching_color_fraction": 0.7615018508725542,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "table_projected_roi": {
+              "pixels": 507805,
+              "rgb_mae": 0.0687762316535501,
+              "isaac_luma": 146.59172202912535,
+              "mj_luma": 144.42216523980667,
+              "relative_luma_error": -0.01479999524725974,
+              "isaac_mean_rgb": [
+                186.40725708007812,
+                138.75306701660156,
+                107.82208251953125
+              ],
+              "mj_mean_rgb": [
+                191.63726806640625,
+                132.72683715820312,
+                120.38533782958984
+              ],
+              "note": "Projected tabletop ROI, may contain occluders; not object segmentation."
+            }
+          },
+          "rgb_pass": false,
+          "source_K": [
+            [
+              504.7618713378906,
+              0.0,
+              640.0
+            ],
+            [
+              0.0,
+              504.76190185546875,
+              360.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source_clipping": [
+            0.05000000074505806,
+            100.0
+          ]
+        }
+      },
+      "physics_ticks": 0,
+      "poses": {
+        "base": {
+          "position_mm": 1.2425619231768072,
+          "rotation_deg": 0.016746724928434275,
+          "base_relative": {
+            "position_mm": 0.0,
+            "rotation_deg": 0.0
+          }
+        },
+        "link_1": {
+          "position_mm": 1.4648064021417941,
+          "rotation_deg": 0.01675019647477925,
+          "base_relative": {
+            "position_mm": 0.0002805341720299451,
+            "rotation_deg": 5.399738656763834e-06
+          }
+        },
+        "link_2": {
+          "position_mm": 1.4648293404448578,
+          "rotation_deg": 0.016753415471821454,
+          "base_relative": {
+            "position_mm": 0.0002211240386835802,
+            "rotation_deg": 1.1706354451251847e-05
+          }
+        },
+        "link_3": {
+          "position_mm": 1.5507710867580378,
+          "rotation_deg": 0.016759418114819558,
+          "base_relative": {
+            "position_mm": 0.00036040908903249005,
+            "rotation_deg": 1.6860678551682353e-05
+          }
+        },
+        "link_4": {
+          "position_mm": 1.5609440932330367,
+          "rotation_deg": 0.016760494071435986,
+          "base_relative": {
+            "position_mm": 0.0003872898231115093,
+            "rotation_deg": 2.468572484316022e-05
+          }
+        },
+        "link_5": {
+          "position_mm": 1.5609440932330367,
+          "rotation_deg": 0.0167422020690377,
+          "base_relative": {
+            "position_mm": 0.0003872898231115093,
+            "rotation_deg": 3.164725974286536e-05
+          }
+        },
+        "link_6": {
+          "position_mm": 1.5307429910510422,
+          "rotation_deg": 0.01674577393038078,
+          "base_relative": {
+            "position_mm": 0.0002656516991271787,
+            "rotation_deg": 4.275692965001941e-05
+          }
+        },
+        "tool1_1": {
+          "position_mm": 1.5284542583483591,
+          "rotation_deg": 0.016745566120888167,
+          "base_relative": {
+            "position_mm": 0.000282056587198865,
+            "rotation_deg": 4.541883213454081e-05
+          }
+        },
+        "tool1_2": {
+          "position_mm": 1.5281705707895759,
+          "rotation_deg": 0.016745566120888167,
+          "base_relative": {
+            "position_mm": 0.00021132192034872816,
+            "rotation_deg": 4.541883213454081e-05
+          }
+        },
+        "tool0": {
+          "position_mm": 1.5283158323946815,
+          "rotation_deg": 0.016745773843322462,
+          "base_relative": {
+            "position_mm": 0.0002641890318679903,
+            "rotation_deg": 4.275692965001941e-05
+          }
+        },
+        "left_Camera": {
+          "position_mm": 1.5107391779205057,
+          "rotation_deg": 0.016746058739243556,
+          "base_relative": {
+            "position_mm": 0.00029158629762630715,
+            "rotation_deg": 4.329903598459062e-05
+          }
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        }
+      },
+      "geometry_pass": true
+    },
+    {
+      "task": "red",
+      "phase": "approach",
+      "views": {
+        "left_Camera": {
+          "metrics": {
+            "pixels": 921600,
+            "rgb_mae": 0.10799342136757047,
+            "isaac_luma": 151.45141595920134,
+            "mj_luma": 145.94662085460072,
+            "relative_luma_error": -0.03634693719921063,
+            "isaac_mean_rgb": [
+              182.93284606933594,
+              144.67926025390625,
+              125.1942367553711
+            ],
+            "mj_mean_rgb": [
+              178.61917114257812,
+              137.55467224121094,
+              131.7850799560547
+            ]
+          },
+          "regions": {
+            "red": {
+              "pixels": 10812,
+              "rgb_mae": 0.12795695884554995,
+              "isaac_luma": 96.38445645578986,
+              "mj_luma": 61.27438971513133,
+              "relative_luma_error": -0.36427104568217394,
+              "isaac_mean_rgb": [
+                188.03477478027344,
+                73.67887878417969,
+                51.42841339111328
+              ],
+              "mj_mean_rgb": [
+                161.21060180664062,
+                35.64955520629883,
+                20.837310791015625
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                720,
+                398,
+                822,
+                504
+              ],
+              "matching_color_pixels": 10812,
+              "matching_color_fraction": 1.0,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "yellow": {
+              "projected_in_frame": false,
+              "visible_color_evidence": false
+            },
+            "blue": {
+              "pixels": 7777,
+              "rgb_mae": 0.0648925407260072,
+              "isaac_luma": 41.31567084994214,
+              "mj_luma": 54.00832637263726,
+              "relative_luma_error": 0.30721165266309364,
+              "isaac_mean_rgb": [
+                49.94470977783203,
+                39.05683517456055,
+                38.28224182128906
+              ],
+              "mj_mean_rgb": [
+                50.32583236694336,
+                54.321075439453125,
+                61.753761291503906
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                881,
+                643,
+                982,
+                720
+              ],
+              "matching_color_pixels": 0,
+              "matching_color_fraction": 0.0,
+              "visible_color_evidence": false,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "table_projected_roi": {
+              "pixels": 625049,
+              "rgb_mae": 0.07698023926978018,
+              "isaac_luma": 135.62787317410314,
+              "mj_luma": 134.87474752699387,
+              "relative_luma_error": -0.005552882526901366,
+              "isaac_mean_rgb": [
+                179.85740661621094,
+                126.24938201904297,
+                97.17205047607422
+              ],
+              "mj_mean_rgb": [
+                183.9853515625,
+                122.81999206542969,
+                110.1889419555664
+              ],
+              "note": "Projected tabletop ROI, may contain occluders; not object segmentation."
+            }
+          },
+          "rgb_pass": false,
+          "source_K": [
+            [
+              504.7618713378906,
+              0.0,
+              640.0
+            ],
+            [
+              0.0,
+              504.76190185546875,
+              360.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source_clipping": [
+            0.05000000074505806,
+            100.0
+          ]
+        }
+      },
+      "physics_ticks": 0,
+      "poses": {
+        "base": {
+          "position_mm": 1.2425668550741304,
+          "rotation_deg": 0.016746964845812878,
+          "base_relative": {
+            "position_mm": 0.0,
+            "rotation_deg": 0.0
+          }
+        },
+        "link_1": {
+          "position_mm": 1.4648135273966547,
+          "rotation_deg": 0.016748705623761195,
+          "base_relative": {
+            "position_mm": 0.0004593331501237068,
+            "rotation_deg": 5.122641877509565e-06
+          }
+        },
+        "link_2": {
+          "position_mm": 1.4648329903780084,
+          "rotation_deg": 0.016746716223094673,
+          "base_relative": {
+            "position_mm": 0.0003996310613140381,
+            "rotation_deg": 1.0316186218701491e-05
+          }
+        },
+        "link_3": {
+          "position_mm": 1.5501489949030385,
+          "rotation_deg": 0.016766286844898903,
+          "base_relative": {
+            "position_mm": 0.0004297226770633709,
+            "rotation_deg": 2.62040365510697e-05
+          }
+        },
+        "link_4": {
+          "position_mm": 1.5245683683898106,
+          "rotation_deg": 0.016758361097087685,
+          "base_relative": {
+            "position_mm": 0.0004560806337609819,
+            "rotation_deg": 2.2524095754713237e-05
+          }
+        },
+        "link_5": {
+          "position_mm": 1.5245107045386241,
+          "rotation_deg": 0.01674192620717543,
+          "base_relative": {
+            "position_mm": 0.0005310748653433544,
+            "rotation_deg": 2.634275661277943e-05
+          }
+        },
+        "link_6": {
+          "position_mm": 1.4946429839846969,
+          "rotation_deg": 0.01675159146249774,
+          "base_relative": {
+            "position_mm": 0.0005198013246036828,
+            "rotation_deg": 3.162421841491611e-05
+          }
+        },
+        "tool1_1": {
+          "position_mm": 1.4923897162209177,
+          "rotation_deg": 0.01675117537606351,
+          "base_relative": {
+            "position_mm": 0.0005234417459448387,
+            "rotation_deg": 3.70974228336114e-05
+          }
+        },
+        "tool1_2": {
+          "position_mm": 1.4921831853823095,
+          "rotation_deg": 0.01675117537606351,
+          "base_relative": {
+            "position_mm": 0.000541200508713668,
+            "rotation_deg": 3.70974228336114e-05
+          }
+        },
+        "tool0": {
+          "position_mm": 1.4922423352328,
+          "rotation_deg": 0.01675159146249774,
+          "base_relative": {
+            "position_mm": 0.000519264526943485,
+            "rotation_deg": 3.167028430738275e-05
+          }
+        },
+        "left_Camera": {
+          "position_mm": 1.4748049721123864,
+          "rotation_deg": 0.016751876433532917,
+          "base_relative": {
+            "position_mm": 0.0005035356411359865,
+            "rotation_deg": 3.2104613792938516e-05
+          }
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        }
+      },
+      "geometry_pass": true
+    },
+    {
+      "task": "red",
+      "phase": "close",
+      "views": {
+        "left_Camera": {
+          "metrics": {
+            "pixels": 921600,
+            "rgb_mae": 0.10508210425283394,
+            "isaac_luma": 154.12691559288197,
+            "mj_luma": 147.42408926171873,
+            "relative_luma_error": -0.043489005832494536,
+            "isaac_mean_rgb": [
+              186.43508911132812,
+              147.42190551757812,
+              126.35540771484375
+            ],
+            "mj_mean_rgb": [
+              181.30227661132812,
+              138.7457733154297,
+              132.1054229736328
+            ]
+          },
+          "regions": {
+            "red": {
+              "pixels": 10812,
+              "rgb_mae": 0.10601691451727176,
+              "isaac_luma": 74.47140604883462,
+              "mj_luma": 50.41030830558639,
+              "relative_luma_error": -0.32309176125223377,
+              "isaac_mean_rgb": [
+                152.1551055908203,
+                53.497779846191406,
+                53.485015869140625
+              ],
+              "mj_mean_rgb": [
+                131.086669921875,
+                28.204864501953125,
+                32.81391143798828
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                720,
+                398,
+                822,
+                504
+              ],
+              "matching_color_pixels": 9257,
+              "matching_color_fraction": 0.8561783203847577,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "yellow": {
+              "projected_in_frame": false,
+              "visible_color_evidence": false
+            },
+            "blue": {
+              "pixels": 7777,
+              "rgb_mae": 0.06371897529153263,
+              "isaac_luma": 41.7051824353864,
+              "mj_luma": 53.92076880545198,
+              "relative_luma_error": 0.29290331936543185,
+              "isaac_mean_rgb": [
+                50.45582962036133,
+                39.41134262084961,
+                38.66040802001953
+              ],
+              "mj_mean_rgb": [
+                50.2578125,
+                54.23170852661133,
+                61.626590728759766
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                881,
+                643,
+                982,
+                720
+              ],
+              "matching_color_pixels": 0,
+              "matching_color_fraction": 0.0,
+              "visible_color_evidence": false,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "table_projected_roi": {
+              "pixels": 624993,
+              "rgb_mae": 0.07360954284667968,
+              "isaac_luma": 139.71551064091918,
+              "mj_luma": 137.25840609318828,
+              "relative_luma_error": -0.017586483680010746,
+              "isaac_mean_rgb": [
+                184.87442016601562,
+                130.33773803710938,
+                98.69573974609375
+              ],
+              "mj_mean_rgb": [
+                188.53883361816406,
+                124.73356628417969,
+                110.45072174072266
+              ],
+              "note": "Projected tabletop ROI, may contain occluders; not object segmentation."
+            }
+          },
+          "rgb_pass": false,
+          "source_K": [
+            [
+              504.7618713378906,
+              0.0,
+              640.0
+            ],
+            [
+              0.0,
+              504.76190185546875,
+              360.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source_clipping": [
+            0.05000000074505806,
+            100.0
+          ]
+        }
+      },
+      "physics_ticks": 0,
+      "poses": {
+        "base": {
+          "position_mm": 1.2425709327821821,
+          "rotation_deg": 0.01674720310578768,
+          "base_relative": {
+            "position_mm": 0.0,
+            "rotation_deg": 0.0
+          }
+        },
+        "link_1": {
+          "position_mm": 1.4648223137359275,
+          "rotation_deg": 0.01674891274148592,
+          "base_relative": {
+            "position_mm": 0.0005188661546683407,
+            "rotation_deg": 6.830189170012755e-06
+          }
+        },
+        "link_2": {
+          "position_mm": 1.4648227390821296,
+          "rotation_deg": 0.016764350055487414,
+          "base_relative": {
+            "position_mm": 0.0005789074540587891,
+            "rotation_deg": 1.7621689505503623e-05
+          }
+        },
+        "link_3": {
+          "position_mm": 1.5502666353235588,
+          "rotation_deg": 0.016770809207015503,
+          "base_relative": {
+            "position_mm": 0.0006481129823561663,
+            "rotation_deg": 3.033000085823612e-05
+          }
+        },
+        "link_4": {
+          "position_mm": 1.5246435095311195,
+          "rotation_deg": 0.016769777857269408,
+          "base_relative": {
+            "position_mm": 0.0007066820033495393,
+            "rotation_deg": 3.1876757018446245e-05
+          }
+        },
+        "link_5": {
+          "position_mm": 1.524632274037834,
+          "rotation_deg": 0.016749160896395693,
+          "base_relative": {
+            "position_mm": 0.0007011982663310304,
+            "rotation_deg": 2.623183925019106e-05
+          }
+        },
+        "link_6": {
+          "position_mm": 1.4946986485425056,
+          "rotation_deg": 0.016761053703360996,
+          "base_relative": {
+            "position_mm": 0.0007190082650539686,
+            "rotation_deg": 3.1762215659848485e-05
+          }
+        },
+        "tool1_1": {
+          "position_mm": 1.4922833899564945,
+          "rotation_deg": 0.01676083020945174,
+          "base_relative": {
+            "position_mm": 0.0007486497205704743,
+            "rotation_deg": 3.5160550743713684e-05
+          }
+        },
+        "tool1_2": {
+          "position_mm": 1.4922690950022897,
+          "rotation_deg": 0.01676083020945174,
+          "base_relative": {
+            "position_mm": 0.0007351694580793525,
+            "rotation_deg": 3.5160550743713684e-05
+          }
+        },
+        "tool0": {
+          "position_mm": 1.4922961600839748,
+          "rotation_deg": 0.016761053703360996,
+          "base_relative": {
+            "position_mm": 0.0007180919271870287,
+            "rotation_deg": 3.1739257785031096e-05
+          }
+        },
+        "left_Camera": {
+          "position_mm": 1.474838641862971,
+          "rotation_deg": 0.01676133881794328,
+          "base_relative": {
+            "position_mm": 0.0006957513342567565,
+            "rotation_deg": 3.2308310953937935e-05
+          }
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 1.7075472925031877e-06
+        }
+      },
+      "geometry_pass": true
+    },
+    {
+      "task": "red",
+      "phase": "lift",
+      "views": {
+        "left_Camera": {
+          "metrics": {
+            "pixels": 921600,
+            "rgb_mae": 0.10015265520881204,
+            "isaac_luma": 163.13850525564237,
+            "mj_luma": 152.48786644184034,
+            "relative_luma_error": -0.06528586735002996,
+            "isaac_mean_rgb": [
+              180.60693359375,
+              160.54197692871094,
+              136.6740264892578
+            ],
+            "mj_mean_rgb": [
+              171.87379455566406,
+              147.9808349609375,
+              135.72711181640625
+            ]
+          },
+          "regions": {
+            "red": {
+              "pixels": 10914,
+              "rgb_mae": 0.09648254244935278,
+              "isaac_luma": 76.95889153380978,
+              "mj_luma": 70.7638792010262,
+              "relative_luma_error": -0.08049768141556415,
+              "isaac_mean_rgb": [
+                147.6488037109375,
+                57.81647491455078,
+                58.42679214477539
+              ],
+              "mj_mean_rgb": [
+                152.1349639892578,
+                48.22787094116211,
+                54.396278381347656
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                720,
+                397,
+                822,
+                504
+              ],
+              "matching_color_pixels": 8732,
+              "matching_color_fraction": 0.8000733003481767,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "yellow": {
+              "pixels": 1850,
+              "rgb_mae": 0.07779261271158854,
+              "isaac_luma": 98.84450962162161,
+              "mj_luma": 118.13613913513515,
+              "relative_luma_error": 0.1951714828406981,
+              "isaac_mean_rgb": [
+                99.16162109375,
+                98.27459716796875,
+                103.55621337890625
+              ],
+              "mj_mean_rgb": [
+                114.00918579101562,
+                118.4459457397461,
+                127.2194595336914
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                675,
+                587,
+                712,
+                637
+              ],
+              "matching_color_pixels": 0,
+              "matching_color_fraction": 0.0,
+              "visible_color_evidence": false,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "blue": {
+              "pixels": 2915,
+              "rgb_mae": 0.13566251268573837,
+              "isaac_luma": 72.77144144082332,
+              "mj_luma": 53.029720960548886,
+              "relative_luma_error": -0.2712839005164975,
+              "isaac_mean_rgb": [
+                100.68850708007812,
+                60.183189392089844,
+                115.26380920410156
+              ],
+              "mj_mean_rgb": [
+                79.67890167236328,
+                37.87855911254883,
+                124.64322662353516
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                797,
+                458,
+                852,
+                511
+              ],
+              "matching_color_pixels": 1677,
+              "matching_color_fraction": 0.5753001715265866,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "table_projected_roi": {
+              "pixels": 457950,
+              "rgb_mae": 0.06348601696537991,
+              "isaac_luma": 151.513890203734,
+              "mj_luma": 147.62078826684134,
+              "relative_luma_error": -0.025694686682902677,
+              "isaac_mean_rgb": [
+                192.10324096679688,
+                143.73953247070312,
+                110.12189483642578
+              ],
+              "mj_mean_rgb": [
+                196.2327423095703,
+                135.70309448242188,
+                121.2283935546875
+              ],
+              "note": "Projected tabletop ROI, may contain occluders; not object segmentation."
+            }
+          },
+          "rgb_pass": false,
+          "source_K": [
+            [
+              504.7618713378906,
+              0.0,
+              640.0
+            ],
+            [
+              0.0,
+              504.76190185546875,
+              360.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source_clipping": [
+            0.05000000074505806,
+            100.0
+          ]
+        }
+      },
+      "physics_ticks": 0,
+      "poses": {
+        "base": {
+          "position_mm": 1.2425741036591615,
+          "rotation_deg": 0.016747442755167173,
+          "base_relative": {
+            "position_mm": 0.0,
+            "rotation_deg": 0.0
+          }
+        },
+        "link_1": {
+          "position_mm": 1.4648354231408416,
+          "rotation_deg": 0.016748854466764104,
+          "base_relative": {
+            "position_mm": 0.0005187758257917377,
+            "rotation_deg": 4.829673078902934e-06
+          }
+        },
+        "link_2": {
+          "position_mm": 1.4648528482731422,
+          "rotation_deg": 0.016756837433682795,
+          "base_relative": {
+            "position_mm": 0.0005184794388188841,
+            "rotation_deg": 1.0386604689550578e-05
+          }
+        },
+        "link_3": {
+          "position_mm": 1.5487143486777566,
+          "rotation_deg": 0.016757690150699982,
+          "base_relative": {
+            "position_mm": 0.0006894220676743172,
+            "rotation_deg": 2.049056751003836e-05
+          }
+        },
+        "link_4": {
+          "position_mm": 1.5733931563743302,
+          "rotation_deg": 0.01676133542582148,
+          "base_relative": {
+            "position_mm": 0.0006655452821555668,
+            "rotation_deg": 2.6120450894569068e-05
+          }
+        },
+        "link_5": {
+          "position_mm": 1.5733813566484247,
+          "rotation_deg": 0.016740441107545127,
+          "base_relative": {
+            "position_mm": 0.0006613711989670198,
+            "rotation_deg": 3.829629265785323e-05
+          }
+        },
+        "link_6": {
+          "position_mm": 1.542989098904152,
+          "rotation_deg": 0.01675135013188412,
+          "base_relative": {
+            "position_mm": 0.0006723769955806877,
+            "rotation_deg": 3.919927623672646e-05
+          }
+        },
+        "tool1_1": {
+          "position_mm": 1.5405520043581094,
+          "rotation_deg": 0.01675122789873409,
+          "base_relative": {
+            "position_mm": 0.0006033240702291573,
+            "rotation_deg": 4.055200136195734e-05
+          }
+        },
+        "tool1_2": {
+          "position_mm": 1.540564150676465,
+          "rotation_deg": 0.01675122789873409,
+          "base_relative": {
+            "position_mm": 0.0006600929439829084,
+            "rotation_deg": 4.055200136195734e-05
+          }
+        },
+        "tool0": {
+          "position_mm": 1.5405522411894077,
+          "rotation_deg": 0.016751350088369452,
+          "base_relative": {
+            "position_mm": 0.0006716810561754245,
+            "rotation_deg": 3.918067634185403e-05
+          }
+        },
+        "left_Camera": {
+          "position_mm": 1.5229739232853434,
+          "rotation_deg": 0.01675163523756649,
+          "base_relative": {
+            "position_mm": 0.0006406199936908807,
+            "rotation_deg": 3.9771558716038315e-05
+          }
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        }
+      },
+      "geometry_pass": true
+    },
+    {
+      "task": "yellow",
+      "phase": "pregrasp",
+      "views": {
+        "left_Camera": {
+          "metrics": {
+            "pixels": 921600,
+            "rgb_mae": 0.09700683892941943,
+            "isaac_luma": 170.6163915154079,
+            "mj_luma": 151.75888057530383,
+            "relative_luma_error": -0.11052578695758611,
+            "isaac_mean_rgb": [
+              185.1498565673828,
+              169.7843017578125,
+              138.8321075439453
+            ],
+            "mj_mean_rgb": [
+              172.63612365722656,
+              147.5948944091797,
+              128.59658813476562
+            ]
+          },
+          "regions": {
+            "red": {
+              "projected_in_frame": false,
+              "visible_color_evidence": false
+            },
+            "yellow": {
+              "pixels": 3717,
+              "rgb_mae": 0.07629949532303155,
+              "isaac_luma": 200.42728517621737,
+              "mj_luma": 183.59820715630886,
+              "relative_luma_error": -0.08396600295769231,
+              "isaac_mean_rgb": [
+                227.36830139160156,
+                205.75759887695312,
+                68.29566955566406
+              ],
+              "mj_mean_rgb": [
+                220.91793823242188,
+                186.0414276123047,
+                49.50444030761719
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                693,
+                301,
+                752,
+                364
+              ],
+              "matching_color_pixels": 3717,
+              "matching_color_fraction": 1.0,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "blue": {
+              "pixels": 8720,
+              "rgb_mae": 0.15319976806640626,
+              "isaac_luma": 164.32039949541283,
+              "mj_luma": 117.5772447706422,
+              "relative_luma_error": -0.2844634924714598,
+              "isaac_mean_rgb": [
+                128.98348999023438,
+                170.2075653076172,
+                210.0561981201172
+              ],
+              "mj_mean_rgb": [
+                94.16158294677734,
+                115.57075500488281,
+                206.40286254882812
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                894,
+                6,
+                1003,
+                86
+              ],
+              "matching_color_pixels": 6552,
+              "matching_color_fraction": 0.7513761467889908,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "table_projected_roi": {
+              "pixels": 481714,
+              "rgb_mae": 0.06182636186188342,
+              "isaac_luma": 175.88829005052798,
+              "mj_luma": 161.8668263646064,
+              "relative_luma_error": -0.07971800556986254,
+              "isaac_mean_rgb": [
+                213.08480834960938,
+                169.35646057128906,
+                132.63772583007812
+              ],
+              "mj_mean_rgb": [
+                214.7574462890625,
+                148.88040161132812,
+                132.98098754882812
+              ],
+              "note": "Projected tabletop ROI, may contain occluders; not object segmentation."
+            }
+          },
+          "rgb_pass": true,
+          "source_K": [
+            [
+              504.7618713378906,
+              0.0,
+              640.0
+            ],
+            [
+              0.0,
+              504.76190185546875,
+              360.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source_clipping": [
+            0.05000000074505806,
+            100.0
+          ]
+        }
+      },
+      "physics_ticks": 0,
+      "poses": {
+        "base": {
+          "position_mm": 1.2425762806259197,
+          "rotation_deg": 0.01674768109539143,
+          "base_relative": {
+            "position_mm": 0.0,
+            "rotation_deg": 0.0
+          }
+        },
+        "link_1": {
+          "position_mm": 1.4648442857896282,
+          "rotation_deg": 0.016743353534242958,
+          "base_relative": {
+            "position_mm": 0.000518767605902251,
+            "rotation_deg": 6.156649318399953e-06
+          }
+        },
+        "link_2": {
+          "position_mm": 1.4648281862278876,
+          "rotation_deg": 0.016755279263230262,
+          "base_relative": {
+            "position_mm": 0.0005198794480766559,
+            "rotation_deg": 1.010198601586461e-05
+          }
+        },
+        "link_3": {
+          "position_mm": 1.5560482296261313,
+          "rotation_deg": 0.016743430504743622,
+          "base_relative": {
+            "position_mm": 0.0006814936160182578,
+            "rotation_deg": 2.2972699315936647e-05
+          }
+        },
+        "link_4": {
+          "position_mm": 1.5720432386755332,
+          "rotation_deg": 0.016742183347495745,
+          "base_relative": {
+            "position_mm": 0.0007245249498509052,
+            "rotation_deg": 1.5556496191598024e-05
+          }
+        },
+        "link_5": {
+          "position_mm": 1.5720921782708266,
+          "rotation_deg": 0.0167258788194154,
+          "base_relative": {
+            "position_mm": 0.0007336227850281257,
+            "rotation_deg": 3.271190022761689e-05
+          }
+        },
+        "link_6": {
+          "position_mm": 1.541998716370767,
+          "rotation_deg": 0.016736039548249364,
+          "base_relative": {
+            "position_mm": 0.0006949559325469165,
+            "rotation_deg": 3.171628329212913e-05
+          }
+        },
+        "tool1_1": {
+          "position_mm": 1.539452864326141,
+          "rotation_deg": 0.016735566627056393,
+          "base_relative": {
+            "position_mm": 0.0007761524022619022,
+            "rotation_deg": 3.822008105464551e-05
+          }
+        },
+        "tool1_2": {
+          "position_mm": 1.5397657444836956,
+          "rotation_deg": 0.016735566627056393,
+          "base_relative": {
+            "position_mm": 0.0008199738303401332,
+            "rotation_deg": 3.822008105464551e-05
+          }
+        },
+        "tool0": {
+          "position_mm": 1.5395822496102145,
+          "rotation_deg": 0.016736039417585936,
+          "base_relative": {
+            "position_mm": 0.0006955853234508148,
+            "rotation_deg": 3.171628329212913e-05
+          }
+        },
+        "left_Camera": {
+          "position_mm": 1.5200440695854274,
+          "rotation_deg": 0.016736323608137624,
+          "base_relative": {
+            "position_mm": 0.0006312394880253241,
+            "rotation_deg": 3.212731058884023e-05
+          }
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        }
+      },
+      "geometry_pass": true
+    },
+    {
+      "task": "yellow",
+      "phase": "approach",
+      "views": {
+        "left_Camera": {
+          "metrics": {
+            "pixels": 921600,
+            "rgb_mae": 0.10899448768765319,
+            "isaac_luma": 181.72393877430554,
+            "mj_luma": 158.75207970008668,
+            "relative_luma_error": -0.126410748243516,
+            "isaac_mean_rgb": [
+              207.2421875,
+              177.2003173828125,
+              149.62940979003906
+            ],
+            "mj_mean_rgb": [
+              192.81309509277344,
+              150.53810119628906,
+              138.9707794189453
+            ]
+          },
+          "regions": {
+            "red": {
+              "projected_in_frame": false,
+              "visible_color_evidence": false
+            },
+            "yellow": {
+              "pixels": 10807,
+              "rgb_mae": 0.11119009279737285,
+              "isaac_luma": 170.1213633755899,
+              "mj_luma": 143.8058204497085,
+              "relative_luma_error": -0.15468688002330766,
+              "isaac_mean_rgb": [
+                203.2755584716797,
+                172.3650360107422,
+                50.270103454589844
+              ],
+              "mj_mean_rgb": [
+                181.01739501953125,
+                145.1945037841797,
+                20.476634979248047
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                720,
+                398,
+                821,
+                505
+              ],
+              "matching_color_pixels": 10569,
+              "matching_color_fraction": 0.977977236976034,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "blue": {
+              "pixels": 11457,
+              "rgb_mae": 0.18832167083141851,
+              "isaac_luma": 164.17693513136075,
+              "mj_luma": 104.63894211399145,
+              "relative_luma_error": -0.36264529466171325,
+              "isaac_mean_rgb": [
+                128.9705810546875,
+                169.31082153320312,
+                216.99021911621094
+              ],
+              "mj_mean_rgb": [
+                68.9611587524414,
+                104.6073989868164,
+                210.00811767578125
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                1079,
+                0,
+                1280,
+                57
+              ],
+              "matching_color_pixels": 8427,
+              "matching_color_fraction": 0.7355328620057606,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            }
+          },
+          "rgb_pass": false,
+          "source_K": [
+            [
+              504.7618713378906,
+              0.0,
+              640.0
+            ],
+            [
+              0.0,
+              504.76190185546875,
+              360.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source_clipping": [
+            0.05000000074505806,
+            100.0
+          ]
+        }
+      },
+      "physics_ticks": 0,
+      "poses": {
+        "base": {
+          "position_mm": 1.2425775770845149,
+          "rotation_deg": 0.016747918909940863,
+          "base_relative": {
+            "position_mm": 0.0,
+            "rotation_deg": 0.0
+          }
+        },
+        "link_1": {
+          "position_mm": 1.4648547880003497,
+          "rotation_deg": 0.01674145388767574,
+          "base_relative": {
+            "position_mm": 0.00039950595357026255,
+            "rotation_deg": 6.9360898910140305e-06
+          }
+        },
+        "link_2": {
+          "position_mm": 1.4648743451210913,
+          "rotation_deg": 0.01674267680551479,
+          "base_relative": {
+            "position_mm": 0.0004001679584469372,
+            "rotation_deg": 5.663293681020318e-06
+          }
+        },
+        "link_3": {
+          "position_mm": 1.5551914581520112,
+          "rotation_deg": 0.01675536640244577,
+          "base_relative": {
+            "position_mm": 0.0005181221310281637,
+            "rotation_deg": 2.9649433442727233e-05
+          }
+        },
+        "link_4": {
+          "position_mm": 1.5357609382778177,
+          "rotation_deg": 0.016757451822337437,
+          "base_relative": {
+            "position_mm": 0.0005057213950570647,
+            "rotation_deg": 3.0281896147772326e-05
+          }
+        },
+        "link_5": {
+          "position_mm": 1.5357460197271453,
+          "rotation_deg": 0.01675010765498821,
+          "base_relative": {
+            "position_mm": 0.0006022065905922405,
+            "rotation_deg": 4.048003679528861e-05
+          }
+        },
+        "link_6": {
+          "position_mm": 1.5059391938752573,
+          "rotation_deg": 0.016758004074308497,
+          "base_relative": {
+            "position_mm": 0.0005263885741829662,
+            "rotation_deg": 4.867258650266907e-05
+          }
+        },
+        "tool1_1": {
+          "position_mm": 1.5033522613451782,
+          "rotation_deg": 0.016757402320602483,
+          "base_relative": {
+            "position_mm": 0.0006126323559843251,
+            "rotation_deg": 5.677434261537045e-05
+          }
+        },
+        "tool1_2": {
+          "position_mm": 1.5037073087244268,
+          "rotation_deg": 0.016757402320602483,
+          "base_relative": {
+            "position_mm": 0.000617195852906303,
+            "rotation_deg": 5.677434261537045e-05
+          }
+        },
+        "tool0": {
+          "position_mm": 1.5035448701846952,
+          "rotation_deg": 0.016758004117805887,
+          "base_relative": {
+            "position_mm": 0.0005257900558357554,
+            "rotation_deg": 4.8687560379812327e-05
+          }
+        },
+        "left_Camera": {
+          "position_mm": 1.484078323141512,
+          "rotation_deg": 0.01675828958874838,
+          "base_relative": {
+            "position_mm": 0.00048245707315996755,
+            "rotation_deg": 4.932713723190086e-05
+          }
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        }
+      },
+      "geometry_pass": true
+    },
+    {
+      "task": "yellow",
+      "phase": "lift",
+      "views": {
+        "left_Camera": {
+          "metrics": {
+            "pixels": 921600,
+            "rgb_mae": 0.09481042600145527,
+            "isaac_luma": 164.72825352213536,
+            "mj_luma": 145.58128357855898,
+            "relative_luma_error": -0.1162336729382219,
+            "isaac_mean_rgb": [
+              175.2256317138672,
+              165.50930786132812,
+              130.94911193847656
+            ],
+            "mj_mean_rgb": [
+              162.0851287841797,
+              143.10122680664062,
+              118.402099609375
+            ]
+          },
+          "regions": {
+            "red": {
+              "projected_in_frame": false,
+              "visible_color_evidence": false
+            },
+            "yellow": {
+              "pixels": 10807,
+              "rgb_mae": 0.0881755978453393,
+              "isaac_luma": 144.08747987415563,
+              "mj_luma": 141.8933817710743,
+              "relative_luma_error": -0.015227541664255845,
+              "isaac_mean_rgb": [
+                170.8307647705078,
+                144.4132537841797,
+                62.11224365234375
+              ],
+              "mj_mean_rgb": [
+                167.25686645507812,
+                143.71426391601562,
+                49.170814514160156
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                720,
+                398,
+                821,
+                505
+              ],
+              "matching_color_pixels": 8744,
+              "matching_color_fraction": 0.8091052095863792,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "blue": {
+              "pixels": 6120,
+              "rgb_mae": 0.14937865313361673,
+              "isaac_luma": 164.18911375816995,
+              "mj_luma": 117.59067581699347,
+              "relative_luma_error": -0.28380954665368474,
+              "isaac_mean_rgb": [
+                128.6127471923828,
+                170.06732177734375,
+                210.7187957763672
+              ],
+              "mj_mean_rgb": [
+                92.436767578125,
+                115.82025909423828,
+                209.1962432861328
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                862,
+                23,
+                952,
+                91
+              ],
+              "matching_color_pixels": 4651,
+              "matching_color_fraction": 0.7599673202614379,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "table_projected_roi": {
+              "pixels": 414879,
+              "rgb_mae": 0.0579191993264591,
+              "isaac_luma": 181.79371810238644,
+              "mj_luma": 166.64039146208893,
+              "relative_luma_error": -0.08335451190762894,
+              "isaac_mean_rgb": [
+                220.0958709716797,
+                175.24801635742188,
+                135.6924285888672
+              ],
+              "mj_mean_rgb": [
+                222.13641357421875,
+                153.1640625,
+                135.03732299804688
+              ],
+              "note": "Projected tabletop ROI, may contain occluders; not object segmentation."
+            }
+          },
+          "rgb_pass": true,
+          "source_K": [
+            [
+              504.7618713378906,
+              0.0,
+              640.0
+            ],
+            [
+              0.0,
+              504.76190185546875,
+              360.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source_clipping": [
+            0.05000000074505806,
+            100.0
+          ]
+        }
+      },
+      "physics_ticks": 0,
+      "poses": {
+        "base": {
+          "position_mm": 1.242585110937773,
+          "rotation_deg": 0.016748153500413688,
+          "base_relative": {
+            "position_mm": 0.0,
+            "rotation_deg": 0.0
+          }
+        },
+        "link_1": {
+          "position_mm": 1.4648613919385725,
+          "rotation_deg": 0.01674300354909353,
+          "base_relative": {
+            "position_mm": 0.00045934906312426006,
+            "rotation_deg": 5.122641877509565e-06
+          }
+        },
+        "link_2": {
+          "position_mm": 1.464848119207088,
+          "rotation_deg": 0.016747762485450773,
+          "base_relative": {
+            "position_mm": 0.00046031052891078227,
+            "rotation_deg": 1.045654894575938e-05
+          }
+        },
+        "link_3": {
+          "position_mm": 1.5548016780861835,
+          "rotation_deg": 0.016751576885287427,
+          "base_relative": {
+            "position_mm": 0.0005522196240091975,
+            "rotation_deg": 7.443026089337888e-06
+          }
+        },
+        "link_4": {
+          "position_mm": 1.5843460157822267,
+          "rotation_deg": 0.016758302594241548,
+          "base_relative": {
+            "position_mm": 0.0005807032097553211,
+            "rotation_deg": 1.8191590511038928e-05
+          }
+        },
+        "link_5": {
+          "position_mm": 1.5843460157822267,
+          "rotation_deg": 0.0167476774828823,
+          "base_relative": {
+            "position_mm": 0.0005807032097553211,
+            "rotation_deg": 2.98210314312095e-05
+          }
+        },
+        "link_6": {
+          "position_mm": 1.5541043928996587,
+          "rotation_deg": 0.01675414606412681,
+          "base_relative": {
+            "position_mm": 0.0005803867341321127,
+            "rotation_deg": 4.215601940843493e-05
+          }
+        },
+        "tool1_1": {
+          "position_mm": 1.5516933822677528,
+          "rotation_deg": 0.016754619461532814,
+          "base_relative": {
+            "position_mm": 0.0005696960186006171,
+            "rotation_deg": 3.618227843163893e-05
+          }
+        },
+        "tool1_2": {
+          "position_mm": 1.5516582235123164,
+          "rotation_deg": 0.016754619461532814,
+          "base_relative": {
+            "position_mm": 0.0005522779909244992,
+            "rotation_deg": 3.618227843163893e-05
+          }
+        },
+        "tool0": {
+          "position_mm": 1.5516763474454154,
+          "rotation_deg": 0.01675414606412681,
+          "base_relative": {
+            "position_mm": 0.0005799219739055074,
+            "rotation_deg": 4.21733070939713e-05
+          }
+        },
+        "left_Camera": {
+          "position_mm": 1.5320925571123294,
+          "rotation_deg": 0.01675443094820488,
+          "base_relative": {
+            "position_mm": 0.0005380440212847259,
+            "rotation_deg": 4.272281960896979e-05
+          }
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 1.7075472925031877e-06
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        }
+      },
+      "geometry_pass": true
+    },
+    {
+      "task": "blue",
+      "phase": "pregrasp",
+      "views": {
+        "left_Camera": {
+          "metrics": {
+            "pixels": 921600,
+            "rgb_mae": 0.08840366438323376,
+            "isaac_luma": 163.64100330598947,
+            "mj_luma": 149.7766906113281,
+            "relative_luma_error": -0.08472395313255775,
+            "isaac_mean_rgb": [
+              181.23678588867188,
+              161.60923767089844,
+              131.0515899658203
+            ],
+            "mj_mean_rgb": [
+              174.1727752685547,
+              144.60940551757812,
+              126.42125701904297
+            ]
+          },
+          "regions": {
+            "red": {
+              "pixels": 6083,
+              "rgb_mae": 0.08226440280091529,
+              "isaac_luma": 124.83106358704586,
+              "mj_luma": 101.1290080881144,
+              "relative_luma_error": -0.18987305577512598,
+              "isaac_mean_rgb": [
+                216.6792755126953,
+                102.84234619140625,
+                72.1911849975586
+              ],
+              "mj_mean_rgb": [
+                209.5696258544922,
+                73.51060485839844,
+                55.397830963134766
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                497,
+                7,
+                574,
+                86
+              ],
+              "matching_color_pixels": 6083,
+              "matching_color_fraction": 1.0,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "yellow": {
+              "pixels": 2989,
+              "rgb_mae": 0.08015402999578737,
+              "isaac_luma": 186.25994667112747,
+              "mj_luma": 168.83438514553364,
+              "relative_luma_error": -0.09355506557919031,
+              "isaac_mean_rgb": [
+                219.98695373535156,
+                188.87521362304688,
+                61.0411491394043
+              ],
+              "mj_mean_rgb": [
+                205.78421020507812,
+                170.1117401123047,
+                47.37872314453125
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                547,
+                490,
+                596,
+                551
+              ],
+              "matching_color_pixels": 2989,
+              "matching_color_fraction": 1.0,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "blue": {
+              "pixels": 3717,
+              "rgb_mae": 0.1451922846775429,
+              "isaac_luma": 146.89654264191552,
+              "mj_luma": 100.86942066182404,
+              "relative_luma_error": -0.31333019247628013,
+              "isaac_mean_rgb": [
+                107.17083740234375,
+                152.73338317871094,
+                206.0540771484375
+              ],
+              "mj_mean_rgb": [
+                67.62792205810547,
+                99.97659301757812,
+                207.59645080566406
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                693,
+                302,
+                752,
+                365
+              ],
+              "matching_color_pixels": 2970,
+              "matching_color_fraction": 0.7990314769975787,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "table_projected_roi": {
+              "pixels": 528602,
+              "rgb_mae": 0.06676891551298254,
+              "isaac_luma": 167.9459775210839,
+              "mj_luma": 157.23882352166663,
+              "relative_luma_error": -0.06375356026656309,
+              "isaac_mean_rgb": [
+                206.4170684814453,
+                160.70481872558594,
+                126.32569885253906
+              ],
+              "mj_mean_rgb": [
+                209.08489990234375,
+                144.45700073242188,
+                129.24388122558594
+              ],
+              "note": "Projected tabletop ROI, may contain occluders; not object segmentation."
+            }
+          },
+          "rgb_pass": true,
+          "source_K": [
+            [
+              504.7618713378906,
+              0.0,
+              640.0
+            ],
+            [
+              0.0,
+              504.76190185546875,
+              360.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source_clipping": [
+            0.05000000074505806,
+            100.0
+          ]
+        }
+      },
+      "physics_ticks": 0,
+      "poses": {
+        "base": {
+          "position_mm": 1.2425917642737767,
+          "rotation_deg": 0.016748389959062235,
+          "base_relative": {
+            "position_mm": 0.0,
+            "rotation_deg": 0.0
+          }
+        },
+        "link_1": {
+          "position_mm": 1.4648724441156094,
+          "rotation_deg": 0.016746802884548734,
+          "base_relative": {
+            "position_mm": 0.0005189769209899294,
+            "rotation_deg": 2.4148365394514667e-06
+          }
+        },
+        "link_2": {
+          "position_mm": 1.4648769586111452,
+          "rotation_deg": 0.016760600797834743,
+          "base_relative": {
+            "position_mm": 0.00045928257330215286,
+            "rotation_deg": 1.4738418260860163e-05
+          }
+        },
+        "link_3": {
+          "position_mm": 1.5357405418333492,
+          "rotation_deg": 0.016759971389307154,
+          "base_relative": {
+            "position_mm": 0.00045128738586926024,
+            "rotation_deg": 1.7663006536443448e-05
+          }
+        },
+        "link_4": {
+          "position_mm": 1.5662713418189194,
+          "rotation_deg": 0.01676469533395811,
+          "base_relative": {
+            "position_mm": 0.0005586599779545123,
+            "rotation_deg": 2.7506885641908616e-05
+          }
+        },
+        "link_5": {
+          "position_mm": 1.5662201621126925,
+          "rotation_deg": 0.016748528141983715,
+          "base_relative": {
+            "position_mm": 0.0005374661912241042,
+            "rotation_deg": 3.4806331718153175e-05
+          }
+        },
+        "link_6": {
+          "position_mm": 1.5360679862154165,
+          "rotation_deg": 0.016765462304136232,
+          "base_relative": {
+            "position_mm": 0.0005161383024708565,
+            "rotation_deg": 4.488608881924739e-05
+          }
+        },
+        "tool1_1": {
+          "position_mm": 1.533632320310757,
+          "rotation_deg": 0.016765319304251097,
+          "base_relative": {
+            "position_mm": 0.00047566300681337737,
+            "rotation_deg": 4.626161295289197e-05
+          }
+        },
+        "tool1_2": {
+          "position_mm": 1.5338002471887178,
+          "rotation_deg": 0.016765319304251097,
+          "base_relative": {
+            "position_mm": 0.0005709577314515977,
+            "rotation_deg": 4.626161295289197e-05
+          }
+        },
+        "tool0": {
+          "position_mm": 1.5336470150615198,
+          "rotation_deg": 0.01676546221718015,
+          "base_relative": {
+            "position_mm": 0.0005149408781688467,
+            "rotation_deg": 4.486984634040212e-05
+          }
+        },
+        "left_Camera": {
+          "position_mm": 1.5146301665456692,
+          "rotation_deg": 0.016765747213314926,
+          "base_relative": {
+            "position_mm": 0.0005144741756212133,
+            "rotation_deg": 4.512902450375345e-05
+          }
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        }
+      },
+      "geometry_pass": true
+    },
+    {
+      "task": "blue",
+      "phase": "approach",
+      "views": {
+        "left_Camera": {
+          "metrics": {
+            "pixels": 921600,
+            "rgb_mae": 0.08266836428174786,
+            "isaac_luma": 170.60494945399304,
+            "mj_luma": 154.34659707812506,
+            "relative_luma_error": -0.09529824561304634,
+            "isaac_mean_rgb": [
+              205.50418090820312,
+              164.1067657470703,
+              133.7434844970703
+            ],
+            "mj_mean_rgb": [
+              200.255615234375,
+              143.08216857910156,
+              129.9468231201172
+            ]
+          },
+          "regions": {
+            "red": {
+              "pixels": 9240,
+              "rgb_mae": 0.12063789367675781,
+              "isaac_luma": 128.45632688311687,
+              "mj_luma": 93.04072153679654,
+              "relative_luma_error": -0.27570152600225906,
+              "isaac_mean_rgb": [
+                209.96115112304688,
+                109.15876770019531,
+                79.615478515625
+              ],
+              "mj_mean_rgb": [
+                189.73312377929688,
+                68.44469451904297,
+                51.964176177978516
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                357,
+                0,
+                525,
+                55
+              ],
+              "matching_color_pixels": 9240,
+              "matching_color_fraction": 1.0,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "yellow": {
+              "pixels": 5621,
+              "rgb_mae": 0.09869548573213464,
+              "isaac_luma": 164.98872841131472,
+              "mj_luma": 144.7866539761608,
+              "relative_luma_error": -0.12244517931425238,
+              "isaac_mean_rgb": [
+                205.60594177246094,
+                164.65682983398438,
+                48.675148010253906
+              ],
+              "mj_mean_rgb": [
+                180.05657958984375,
+                146.0702667236328,
+                28.215620040893555
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                504,
+                643,
+                577,
+                720
+              ],
+              "matching_color_pixels": 5585,
+              "matching_color_fraction": 0.9935954456502402,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            },
+            "blue": {
+              "pixels": 10914,
+              "rgb_mae": 0.14974830477845436,
+              "isaac_luma": 111.54600172255817,
+              "mj_luma": 65.93967725856697,
+              "relative_luma_error": -0.4088566489135589,
+              "isaac_mean_rgb": [
+                83.06697845458984,
+                113.38766479492188,
+                177.16207885742188
+              ],
+              "mj_mean_rgb": [
+                40.302547454833984,
+                63.44594192504883,
+                166.1332244873047
+              ],
+              "projected_in_frame": true,
+              "bbox": [
+                720,
+                398,
+                822,
+                505
+              ],
+              "matching_color_pixels": 8702,
+              "matching_color_fraction": 0.7973245372915522,
+              "visible_color_evidence": true,
+              "note": "Projected box ROI and source color evidence, not segmentation or an occlusion proof."
+            }
+          },
+          "rgb_pass": true,
+          "source_K": [
+            [
+              504.7618713378906,
+              0.0,
+              640.0
+            ],
+            [
+              0.0,
+              504.76190185546875,
+              360.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source_clipping": [
+            0.05000000074505806,
+            100.0
+          ]
+        }
+      },
+      "physics_ticks": 0,
+      "poses": {
+        "base": {
+          "position_mm": 1.2425974236926784,
+          "rotation_deg": 0.01674862502167653,
+          "base_relative": {
+            "position_mm": 0.0,
+            "rotation_deg": 0.0
+          }
+        },
+        "link_1": {
+          "position_mm": 1.4648858799097944,
+          "rotation_deg": 0.01674692523704857,
+          "base_relative": {
+            "position_mm": 0.0005784914746372091,
+            "rotation_deg": 1.7075472925031877e-06
+          }
+        },
+        "link_2": {
+          "position_mm": 1.4648986266899804,
+          "rotation_deg": 0.01676472333507379,
+          "base_relative": {
+            "position_mm": 0.000578151613582781,
+            "rotation_deg": 2.139550625045351e-05
+          }
+        },
+        "link_3": {
+          "position_mm": 1.5401872247180912,
+          "rotation_deg": 0.016752912888310677,
+          "base_relative": {
+            "position_mm": 0.0006716544594671011,
+            "rotation_deg": 1.1581149199548762e-05
+          }
+        },
+        "link_4": {
+          "position_mm": 1.5298664073263288,
+          "rotation_deg": 0.01675398974128468,
+          "base_relative": {
+            "position_mm": 0.0007841270820807734,
+            "rotation_deg": 2.3162298399097643e-05
+          }
+        },
+        "link_5": {
+          "position_mm": 1.5298643171675053,
+          "rotation_deg": 0.016737141614449644,
+          "base_relative": {
+            "position_mm": 0.0007830935868449878,
+            "rotation_deg": 3.3634780947412156e-05
+          }
+        },
+        "link_6": {
+          "position_mm": 1.5001240684876707,
+          "rotation_deg": 0.016743838947486562,
+          "base_relative": {
+            "position_mm": 0.0007185297136246753,
+            "rotation_deg": 3.6121789765603266e-05
+          }
+        },
+        "tool1_1": {
+          "position_mm": 1.4976500630662786,
+          "rotation_deg": 0.016743366420731532,
+          "base_relative": {
+            "position_mm": 0.0006742542524991763,
+            "rotation_deg": 4.256898619227342e-05
+          }
+        },
+        "tool1_2": {
+          "position_mm": 1.497799234587686,
+          "rotation_deg": 0.016743366420731532,
+          "base_relative": {
+            "position_mm": 0.000710492830118372,
+            "rotation_deg": 4.256898619227342e-05
+          }
+        },
+        "tool0": {
+          "position_mm": 1.4977339224105526,
+          "rotation_deg": 0.016743838860418185,
+          "base_relative": {
+            "position_mm": 0.0007191025195933039,
+            "rotation_deg": 3.6141963902761406e-05
+          }
+        },
+        "left_Camera": {
+          "position_mm": 1.4787909044854413,
+          "rotation_deg": 0.016744122787993053,
+          "base_relative": {
+            "position_mm": 0.0006928365399840272,
+            "rotation_deg": 3.620241886093678e-05
+          }
+        }
+      },
+      "table": {
+        "Top": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontLeft": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegFrontRight": {
+          "position_mm": 8.731904088676856e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackLeft": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        },
+        "LegBackRight": {
+          "position_mm": 8.737455203799982e-11,
+          "rotation_deg": 0.0
+        }
+      },
+      "objects": {
+        "Cube_7cm": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "YellowCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "BlueCube": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        }
+      },
+      "geometry_pass": true
+    }
+  ],
+  "approved_for_physics_alignment": false,
+  "scope": "explicit Isaac tensor-to-USD session bridge and zero-step replay; native sync and rendered robot pose not independently verified; depth, HDR, distortion, cooked collision and exact exposure not verified"
+}

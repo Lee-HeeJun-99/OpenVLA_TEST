@@ -1,0 +1,836 @@
+[
+  {
+    "pose": "red_pregrasp",
+    "isaac_direct": {
+      "path": "/World/Environment/Lighting/KeyLight",
+      "type": "DistantLight",
+      "attributes": {
+        "collection:lightLink": "None",
+        "collection:lightLink:expansionRule": "expandPrims",
+        "collection:lightLink:includeRoot": "True",
+        "collection:lightLink:membershipExpression": "None",
+        "collection:shadowLink": "None",
+        "collection:shadowLink:expansionRule": "expandPrims",
+        "collection:shadowLink:includeRoot": "True",
+        "collection:shadowLink:membershipExpression": "None",
+        "inputs:angle": "2.0",
+        "inputs:color": "(1, 0.94, 0.84)",
+        "inputs:colorTemperature": "6500.0",
+        "inputs:diffuse": "1.0",
+        "inputs:enableColorTemperature": "False",
+        "inputs:exposure": "0.0",
+        "inputs:intensity": "1985.0",
+        "inputs:normalize": "False",
+        "inputs:specular": "1.0",
+        "light:materialSyncMode": "noMaterialResponse",
+        "light:shaderId": "DistantLight",
+        "purpose": "default",
+        "visibility": "inherited",
+        "xformOp:rotateXYZ": "(35, -25, -35)",
+        "xformOpOrder": "[xformOp:rotateXYZ]"
+      },
+      "intensity": 1985.0
+    },
+    "isaac_dome": {
+      "path": "/World/Environment/Lighting/FillLight",
+      "type": "DomeLight",
+      "attributes": {
+        "collection:lightLink": "None",
+        "collection:lightLink:expansionRule": "expandPrims",
+        "collection:lightLink:includeRoot": "True",
+        "collection:lightLink:membershipExpression": "None",
+        "collection:shadowLink": "None",
+        "collection:shadowLink:expansionRule": "expandPrims",
+        "collection:shadowLink:includeRoot": "True",
+        "collection:shadowLink:membershipExpression": "None",
+        "guideRadius": "100000.0",
+        "inputs:color": "(0.82, 0.88, 1)",
+        "inputs:colorTemperature": "6500.0",
+        "inputs:diffuse": "1.0",
+        "inputs:enableColorTemperature": "False",
+        "inputs:exposure": "0.0",
+        "inputs:intensity": "555.0",
+        "inputs:normalize": "False",
+        "inputs:specular": "1.0",
+        "inputs:texture:file": "None",
+        "inputs:texture:format": "automatic",
+        "light:materialSyncMode": "noMaterialResponse",
+        "light:shaderId": "DomeLight",
+        "purpose": "default",
+        "visibility": "inherited",
+        "xformOpOrder": "None"
+      },
+      "intensity": 555.0
+    },
+    "mj_direct": {
+      "pos": "0 0 3",
+      "dir": "0.6125710384338148 0.27128067940940276 -0.7424038765061041",
+      "directional": "true",
+      "diffuse": "1.0 0.9399999976158142 0.8399999737739563",
+      "ambient": "0 0 0",
+      "castshadow": "true",
+      "intensity": "1985.0"
+    },
+    "mj_dome": {
+      "name": "source_dome",
+      "type": "image",
+      "texture": "source_dome",
+      "intensity": "555.0",
+      "diffuse": "1 1 1"
+    },
+    "local_euler_xyz_direction": [
+      0.6125710384338148,
+      0.27128067940940276,
+      -0.7424038765061041
+    ],
+    "xml_direction": [
+      0.6125710384338148,
+      0.27128067940940276,
+      -0.7424038765061041
+    ],
+    "local_direction_difference_deg": 0.0,
+    "historical_world": {
+      "status": "historical composed-stage evidence only, not live pose readback",
+      "source_sha256": "c4d38e2efb5fc2becd5dfabb6fbaa898b7219e77dadfebd0ef8e5f1f8f180843",
+      "matrix_row_vector": [
+        [
+          0.7424038765061041,
+          -0.5198367907256845,
+          0.42261826174069944,
+          0.0
+        ],
+        [
+          0.27128067940940276,
+          0.8100472233068845,
+          0.5198367907256845,
+          0.0
+        ],
+        [
+          -0.6125710384338148,
+          -0.27128067940940276,
+          0.7424038765061041,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "direction": [
+        0.6125710384338148,
+        0.27128067940940276,
+        -0.7424038765061041
+      ],
+      "attributes": {
+        "collection:lightLink": {
+          "value": null,
+          "type": "opaque",
+          "authored": false,
+          "connections": []
+        },
+        "collection:lightLink:expansionRule": {
+          "value": "expandPrims",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "collection:lightLink:includeRoot": {
+          "value": true,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "collection:lightLink:membershipExpression": {
+          "value": null,
+          "type": "pathExpression",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink": {
+          "value": null,
+          "type": "opaque",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink:expansionRule": {
+          "value": "expandPrims",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink:includeRoot": {
+          "value": true,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink:membershipExpression": {
+          "value": null,
+          "type": "pathExpression",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:angle": {
+          "value": 2.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:color": {
+          "value": [
+            1.0,
+            0.9399999976158142,
+            0.8399999737739563
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:colorTemperature": {
+          "value": 6500.0,
+          "type": "float",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:diffuse": {
+          "value": 1.0,
+          "type": "float",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:enableColorTemperature": {
+          "value": false,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:exposure": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:intensity": {
+          "value": 1985.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:normalize": {
+          "value": false,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:specular": {
+          "value": 1.0,
+          "type": "float",
+          "authored": false,
+          "connections": []
+        },
+        "light:materialSyncMode": {
+          "value": "noMaterialResponse",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "light:shaderId": {
+          "value": "DistantLight",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "purpose": {
+          "value": "default",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "visibility": {
+          "value": "inherited",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "xformOp:rotateXYZ": {
+          "value": [
+            35.0,
+            -25.0,
+            -35.0
+          ],
+          "type": "double3",
+          "authored": true,
+          "connections": []
+        },
+        "xformOpOrder": {
+          "value": [
+            "xformOp:rotateXYZ"
+          ],
+          "type": "token[]",
+          "authored": true,
+          "connections": []
+        }
+      }
+    },
+    "historical_world_difference_deg": 0.0,
+    "world_direction_current_verified": false
+  },
+  {
+    "pose": "yellow_pregrasp",
+    "isaac_direct": {
+      "path": "/World/Environment/Lighting/KeyLight",
+      "type": "DistantLight",
+      "attributes": {
+        "collection:lightLink": "None",
+        "collection:lightLink:expansionRule": "expandPrims",
+        "collection:lightLink:includeRoot": "True",
+        "collection:lightLink:membershipExpression": "None",
+        "collection:shadowLink": "None",
+        "collection:shadowLink:expansionRule": "expandPrims",
+        "collection:shadowLink:includeRoot": "True",
+        "collection:shadowLink:membershipExpression": "None",
+        "inputs:angle": "2.0",
+        "inputs:color": "(1, 0.94, 0.84)",
+        "inputs:colorTemperature": "6500.0",
+        "inputs:diffuse": "1.0",
+        "inputs:enableColorTemperature": "False",
+        "inputs:exposure": "0.0",
+        "inputs:intensity": "1985.0",
+        "inputs:normalize": "False",
+        "inputs:specular": "1.0",
+        "light:materialSyncMode": "noMaterialResponse",
+        "light:shaderId": "DistantLight",
+        "purpose": "default",
+        "visibility": "inherited",
+        "xformOp:rotateXYZ": "(35, -25, -35)",
+        "xformOpOrder": "[xformOp:rotateXYZ]"
+      },
+      "intensity": 1985.0
+    },
+    "isaac_dome": {
+      "path": "/World/Environment/Lighting/FillLight",
+      "type": "DomeLight",
+      "attributes": {
+        "collection:lightLink": "None",
+        "collection:lightLink:expansionRule": "expandPrims",
+        "collection:lightLink:includeRoot": "True",
+        "collection:lightLink:membershipExpression": "None",
+        "collection:shadowLink": "None",
+        "collection:shadowLink:expansionRule": "expandPrims",
+        "collection:shadowLink:includeRoot": "True",
+        "collection:shadowLink:membershipExpression": "None",
+        "guideRadius": "100000.0",
+        "inputs:color": "(0.82, 0.88, 1)",
+        "inputs:colorTemperature": "6500.0",
+        "inputs:diffuse": "1.0",
+        "inputs:enableColorTemperature": "False",
+        "inputs:exposure": "0.0",
+        "inputs:intensity": "555.0",
+        "inputs:normalize": "False",
+        "inputs:specular": "1.0",
+        "inputs:texture:file": "None",
+        "inputs:texture:format": "automatic",
+        "light:materialSyncMode": "noMaterialResponse",
+        "light:shaderId": "DomeLight",
+        "purpose": "default",
+        "visibility": "inherited",
+        "xformOpOrder": "None"
+      },
+      "intensity": 555.0
+    },
+    "mj_direct": {
+      "pos": "0 0 3",
+      "dir": "0.6125710384338148 0.27128067940940276 -0.7424038765061041",
+      "directional": "true",
+      "diffuse": "1.0 0.9399999976158142 0.8399999737739563",
+      "ambient": "0 0 0",
+      "castshadow": "true",
+      "intensity": "1985.0"
+    },
+    "mj_dome": {
+      "name": "source_dome",
+      "type": "image",
+      "texture": "source_dome",
+      "intensity": "555.0",
+      "diffuse": "1 1 1"
+    },
+    "local_euler_xyz_direction": [
+      0.6125710384338148,
+      0.27128067940940276,
+      -0.7424038765061041
+    ],
+    "xml_direction": [
+      0.6125710384338148,
+      0.27128067940940276,
+      -0.7424038765061041
+    ],
+    "local_direction_difference_deg": 0.0,
+    "historical_world": {
+      "status": "historical composed-stage evidence only, not live pose readback",
+      "source_sha256": "c4d38e2efb5fc2becd5dfabb6fbaa898b7219e77dadfebd0ef8e5f1f8f180843",
+      "matrix_row_vector": [
+        [
+          0.7424038765061041,
+          -0.5198367907256845,
+          0.42261826174069944,
+          0.0
+        ],
+        [
+          0.27128067940940276,
+          0.8100472233068845,
+          0.5198367907256845,
+          0.0
+        ],
+        [
+          -0.6125710384338148,
+          -0.27128067940940276,
+          0.7424038765061041,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "direction": [
+        0.6125710384338148,
+        0.27128067940940276,
+        -0.7424038765061041
+      ],
+      "attributes": {
+        "collection:lightLink": {
+          "value": null,
+          "type": "opaque",
+          "authored": false,
+          "connections": []
+        },
+        "collection:lightLink:expansionRule": {
+          "value": "expandPrims",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "collection:lightLink:includeRoot": {
+          "value": true,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "collection:lightLink:membershipExpression": {
+          "value": null,
+          "type": "pathExpression",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink": {
+          "value": null,
+          "type": "opaque",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink:expansionRule": {
+          "value": "expandPrims",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink:includeRoot": {
+          "value": true,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink:membershipExpression": {
+          "value": null,
+          "type": "pathExpression",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:angle": {
+          "value": 2.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:color": {
+          "value": [
+            1.0,
+            0.9399999976158142,
+            0.8399999737739563
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:colorTemperature": {
+          "value": 6500.0,
+          "type": "float",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:diffuse": {
+          "value": 1.0,
+          "type": "float",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:enableColorTemperature": {
+          "value": false,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:exposure": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:intensity": {
+          "value": 1985.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:normalize": {
+          "value": false,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:specular": {
+          "value": 1.0,
+          "type": "float",
+          "authored": false,
+          "connections": []
+        },
+        "light:materialSyncMode": {
+          "value": "noMaterialResponse",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "light:shaderId": {
+          "value": "DistantLight",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "purpose": {
+          "value": "default",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "visibility": {
+          "value": "inherited",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "xformOp:rotateXYZ": {
+          "value": [
+            35.0,
+            -25.0,
+            -35.0
+          ],
+          "type": "double3",
+          "authored": true,
+          "connections": []
+        },
+        "xformOpOrder": {
+          "value": [
+            "xformOp:rotateXYZ"
+          ],
+          "type": "token[]",
+          "authored": true,
+          "connections": []
+        }
+      }
+    },
+    "historical_world_difference_deg": 0.0,
+    "world_direction_current_verified": false
+  },
+  {
+    "pose": "blue_pregrasp",
+    "isaac_direct": {
+      "path": "/World/Environment/Lighting/KeyLight",
+      "type": "DistantLight",
+      "attributes": {
+        "collection:lightLink": "None",
+        "collection:lightLink:expansionRule": "expandPrims",
+        "collection:lightLink:includeRoot": "True",
+        "collection:lightLink:membershipExpression": "None",
+        "collection:shadowLink": "None",
+        "collection:shadowLink:expansionRule": "expandPrims",
+        "collection:shadowLink:includeRoot": "True",
+        "collection:shadowLink:membershipExpression": "None",
+        "inputs:angle": "2.0",
+        "inputs:color": "(1, 0.94, 0.84)",
+        "inputs:colorTemperature": "6500.0",
+        "inputs:diffuse": "1.0",
+        "inputs:enableColorTemperature": "False",
+        "inputs:exposure": "0.0",
+        "inputs:intensity": "1985.0",
+        "inputs:normalize": "False",
+        "inputs:specular": "1.0",
+        "light:materialSyncMode": "noMaterialResponse",
+        "light:shaderId": "DistantLight",
+        "purpose": "default",
+        "visibility": "inherited",
+        "xformOp:rotateXYZ": "(35, -25, -35)",
+        "xformOpOrder": "[xformOp:rotateXYZ]"
+      },
+      "intensity": 1985.0
+    },
+    "isaac_dome": {
+      "path": "/World/Environment/Lighting/FillLight",
+      "type": "DomeLight",
+      "attributes": {
+        "collection:lightLink": "None",
+        "collection:lightLink:expansionRule": "expandPrims",
+        "collection:lightLink:includeRoot": "True",
+        "collection:lightLink:membershipExpression": "None",
+        "collection:shadowLink": "None",
+        "collection:shadowLink:expansionRule": "expandPrims",
+        "collection:shadowLink:includeRoot": "True",
+        "collection:shadowLink:membershipExpression": "None",
+        "guideRadius": "100000.0",
+        "inputs:color": "(0.82, 0.88, 1)",
+        "inputs:colorTemperature": "6500.0",
+        "inputs:diffuse": "1.0",
+        "inputs:enableColorTemperature": "False",
+        "inputs:exposure": "0.0",
+        "inputs:intensity": "555.0",
+        "inputs:normalize": "False",
+        "inputs:specular": "1.0",
+        "inputs:texture:file": "None",
+        "inputs:texture:format": "automatic",
+        "light:materialSyncMode": "noMaterialResponse",
+        "light:shaderId": "DomeLight",
+        "purpose": "default",
+        "visibility": "inherited",
+        "xformOpOrder": "None"
+      },
+      "intensity": 555.0
+    },
+    "mj_direct": {
+      "pos": "0 0 3",
+      "dir": "0.6125710384338148 0.27128067940940276 -0.7424038765061041",
+      "directional": "true",
+      "diffuse": "1.0 0.9399999976158142 0.8399999737739563",
+      "ambient": "0 0 0",
+      "castshadow": "true",
+      "intensity": "1985.0"
+    },
+    "mj_dome": {
+      "name": "source_dome",
+      "type": "image",
+      "texture": "source_dome",
+      "intensity": "555.0",
+      "diffuse": "1 1 1"
+    },
+    "local_euler_xyz_direction": [
+      0.6125710384338148,
+      0.27128067940940276,
+      -0.7424038765061041
+    ],
+    "xml_direction": [
+      0.6125710384338148,
+      0.27128067940940276,
+      -0.7424038765061041
+    ],
+    "local_direction_difference_deg": 0.0,
+    "historical_world": {
+      "status": "historical composed-stage evidence only, not live pose readback",
+      "source_sha256": "c4d38e2efb5fc2becd5dfabb6fbaa898b7219e77dadfebd0ef8e5f1f8f180843",
+      "matrix_row_vector": [
+        [
+          0.7424038765061041,
+          -0.5198367907256845,
+          0.42261826174069944,
+          0.0
+        ],
+        [
+          0.27128067940940276,
+          0.8100472233068845,
+          0.5198367907256845,
+          0.0
+        ],
+        [
+          -0.6125710384338148,
+          -0.27128067940940276,
+          0.7424038765061041,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "direction": [
+        0.6125710384338148,
+        0.27128067940940276,
+        -0.7424038765061041
+      ],
+      "attributes": {
+        "collection:lightLink": {
+          "value": null,
+          "type": "opaque",
+          "authored": false,
+          "connections": []
+        },
+        "collection:lightLink:expansionRule": {
+          "value": "expandPrims",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "collection:lightLink:includeRoot": {
+          "value": true,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "collection:lightLink:membershipExpression": {
+          "value": null,
+          "type": "pathExpression",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink": {
+          "value": null,
+          "type": "opaque",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink:expansionRule": {
+          "value": "expandPrims",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink:includeRoot": {
+          "value": true,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "collection:shadowLink:membershipExpression": {
+          "value": null,
+          "type": "pathExpression",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:angle": {
+          "value": 2.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:color": {
+          "value": [
+            1.0,
+            0.9399999976158142,
+            0.8399999737739563
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:colorTemperature": {
+          "value": 6500.0,
+          "type": "float",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:diffuse": {
+          "value": 1.0,
+          "type": "float",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:enableColorTemperature": {
+          "value": false,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:exposure": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:intensity": {
+          "value": 1985.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:normalize": {
+          "value": false,
+          "type": "bool",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:specular": {
+          "value": 1.0,
+          "type": "float",
+          "authored": false,
+          "connections": []
+        },
+        "light:materialSyncMode": {
+          "value": "noMaterialResponse",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "light:shaderId": {
+          "value": "DistantLight",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "purpose": {
+          "value": "default",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "visibility": {
+          "value": "inherited",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "xformOp:rotateXYZ": {
+          "value": [
+            35.0,
+            -25.0,
+            -35.0
+          ],
+          "type": "double3",
+          "authored": true,
+          "connections": []
+        },
+        "xformOpOrder": {
+          "value": [
+            "xformOp:rotateXYZ"
+          ],
+          "type": "token[]",
+          "authored": true,
+          "connections": []
+        }
+      }
+    },
+    "historical_world_difference_deg": 0.0,
+    "world_direction_current_verified": false
+  }
+]

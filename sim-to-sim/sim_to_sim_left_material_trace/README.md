@@ -1,0 +1,3 @@
+# Left material provenance audit
+Run from existing workspace: `bash sim_to_sim_left_material_trace/run.sh`.
+Read-only audit of archived source shader graph, baseline/constant/tint/light XMLs, candidate manifest and nine fixed-pose XMLs. Compare IEC sRGB encoding against archived baseline values; this does not certify the baseline as source-linear. Preserve exact shader connections and conversion source for review; do not automatically map by color or name. No renderer execution, no right RGB or depth reads, no physics/controller/model edits. Requires existing report directories and the exact static_depth_v2 archive. Exit zero means inventory completed, not alignment approved. Output reports/alignment/left_material_trace_*.tar.gz.

@@ -1,0 +1,2 @@
+# Collision Geometry V2
+Run `bash sim_to_sim_collision_geometry_v2/run.sh` from sim-to-sim. Uses the original left_input_contract archive and same pinned input hashes. Traverses USD instance proxies, records available PhysX methods, invokes only the known cooked hull API if present, fixes NumPy boolean serialization, and reports primitive size/pose separately. Missing cooked APIs or meshes remain unverified; no model changes. No GPU validation of this revision. Output: reports/alignment/collision_geometry_v2_*.tar.gz.

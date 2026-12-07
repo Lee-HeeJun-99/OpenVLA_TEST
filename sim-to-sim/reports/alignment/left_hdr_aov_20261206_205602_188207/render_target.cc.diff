@@ -1,0 +1,22 @@
+--- src/render/filament/core/render_target.cc
++++ src/render/filament/core/render_target.cc
+@@ -16,6 +16,7 @@
+ 
+ #include <cstddef>
+ #include <cstdint>
++#include <cstdlib>
+ #include <memory>
+ #include <utility>
+ 
+@@ -96,6 +97,11 @@
+       format = filament::backend::PixelDataFormat::RGB;
+       type = filament::backend::PixelDataType::UBYTE;
+       expected_num_bytes = width_ * height_ * 3;
++      if (std::getenv("S2S_FLOAT_TARGET")) {
++        format = filament::backend::PixelDataFormat::RGBA;
++        type = filament::backend::PixelDataType::FLOAT;
++        expected_num_bytes = size_t(width_) * height_ * 4 * sizeof(float);
++      }
+       break;
+     case mjPIXEL_FORMAT_RGBA8:
+       format = filament::backend::PixelDataFormat::RGBA;

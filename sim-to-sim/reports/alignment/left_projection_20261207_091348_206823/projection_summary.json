@@ -1,0 +1,853 @@
+{
+  "scope": "sampled synthetic marker projection and near/far visibility; no dense lens distortion or exact clipping plane certification",
+  "cases": [
+    {
+      "engine": "isaac",
+      "case": "near_out",
+      "depth": 0.04,
+      "expected_visible": false,
+      "detected": 0,
+      "total_signal_pixels": 0,
+      "marks": [
+        {
+          "u": 45,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "engine": "isaac",
+      "case": "near_in",
+      "depth": 0.06,
+      "expected_visible": true,
+      "detected": 9,
+      "total_signal_pixels": 5399,
+      "marks": [
+        {
+          "u": 45,
+          "v": 45,
+          "visible": true,
+          "pixels": 625,
+          "error_px": 1.1182271683338756,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 45,
+          "visible": true,
+          "pixels": 594,
+          "error_px": 1.0245114060723997,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 45,
+          "visible": true,
+          "pixels": 588,
+          "error_px": 0.6299637449562291,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 360,
+          "visible": true,
+          "pixels": 608,
+          "error_px": 1.1398453512158417,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 360,
+          "visible": true,
+          "pixels": 598,
+          "error_px": 1.0755940718288597,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 360,
+          "visible": true,
+          "pixels": 583,
+          "error_px": 0.8497095398178347,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 675,
+          "visible": true,
+          "pixels": 600,
+          "error_px": 0.8285898328552619,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 675,
+          "visible": true,
+          "pixels": 605,
+          "error_px": 0.6306191293527186,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 675,
+          "visible": true,
+          "pixels": 598,
+          "error_px": 0.4976904411529749,
+          "pass_": true
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "engine": "isaac",
+      "case": "mid",
+      "depth": 1.0,
+      "expected_visible": true,
+      "detected": 9,
+      "total_signal_pixels": 5448,
+      "marks": [
+        {
+          "u": 45,
+          "v": 45,
+          "visible": true,
+          "pixels": 633,
+          "error_px": 1.2251263771882697,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 45,
+          "visible": true,
+          "pixels": 594,
+          "error_px": 1.0245114060723997,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 45,
+          "visible": true,
+          "pixels": 595,
+          "error_px": 0.8142852806756244,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 360,
+          "visible": true,
+          "pixels": 612,
+          "error_px": 1.2262372450693497,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 360,
+          "visible": true,
+          "pixels": 598,
+          "error_px": 1.0280963110572692,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 360,
+          "visible": true,
+          "pixels": 591,
+          "error_px": 0.9385907443897582,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 675,
+          "visible": true,
+          "pixels": 619,
+          "error_px": 0.966398441419569,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 675,
+          "visible": true,
+          "pixels": 599,
+          "error_px": 0.5686134749923801,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 675,
+          "visible": true,
+          "pixels": 607,
+          "error_px": 0.43165926690210615,
+          "pass_": true
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "engine": "isaac",
+      "case": "far_in",
+      "depth": 90.0,
+      "expected_visible": true,
+      "detected": 9,
+      "total_signal_pixels": 5469,
+      "marks": [
+        {
+          "u": 45,
+          "v": 45,
+          "visible": true,
+          "pixels": 638,
+          "error_px": 1.0912254522722749,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 45,
+          "visible": true,
+          "pixels": 594,
+          "error_px": 1.0245114060723997,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 45,
+          "visible": true,
+          "pixels": 597,
+          "error_px": 0.7286643944630082,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 360,
+          "visible": true,
+          "pixels": 614,
+          "error_px": 1.23841167918659,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 360,
+          "visible": true,
+          "pixels": 602,
+          "error_px": 1.0669172840628778,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 360,
+          "visible": true,
+          "pixels": 592,
+          "error_px": 0.940051616474453,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 675,
+          "visible": true,
+          "pixels": 623,
+          "error_px": 0.9235157753789528,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 675,
+          "visible": true,
+          "pixels": 602,
+          "error_px": 0.5803264973276897,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 675,
+          "visible": true,
+          "pixels": 607,
+          "error_px": 0.3495732318603452,
+          "pass_": true
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "engine": "isaac",
+      "case": "far_out",
+      "depth": 110.0,
+      "expected_visible": false,
+      "detected": 0,
+      "total_signal_pixels": 0,
+      "marks": [
+        {
+          "u": 45,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "engine": "mj",
+      "case": "near_out",
+      "depth": 0.04,
+      "expected_visible": false,
+      "detected": 0,
+      "total_signal_pixels": 0,
+      "marks": [
+        {
+          "u": 45,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "engine": "mj",
+      "case": "near_in",
+      "depth": 0.06,
+      "expected_visible": true,
+      "detected": 9,
+      "total_signal_pixels": 5184,
+      "marks": [
+        {
+          "u": 45,
+          "v": 45,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 45,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 45,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 360,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 360,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 360,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 675,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 675,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 675,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "engine": "mj",
+      "case": "mid",
+      "depth": 1.0,
+      "expected_visible": true,
+      "detected": 9,
+      "total_signal_pixels": 5184,
+      "marks": [
+        {
+          "u": 45,
+          "v": 45,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 45,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 45,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 360,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 360,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 360,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 675,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 675,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 675,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "engine": "mj",
+      "case": "far_in",
+      "depth": 90.0,
+      "expected_visible": true,
+      "detected": 9,
+      "total_signal_pixels": 5184,
+      "marks": [
+        {
+          "u": 45,
+          "v": 45,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 45,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 45,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 360,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 360,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 360,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 675,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 675,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 675,
+          "visible": true,
+          "pixels": 576,
+          "error_px": 0.7071067811865476,
+          "pass_": true
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "engine": "mj",
+      "case": "far_out",
+      "depth": 110.0,
+      "expected_visible": false,
+      "detected": 0,
+      "total_signal_pixels": 0,
+      "marks": [
+        {
+          "u": 45,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 45,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 360,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 45,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 640,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        },
+        {
+          "u": 1235,
+          "v": 675,
+          "visible": false,
+          "pixels": 0,
+          "error_px": null,
+          "pass_": true
+        }
+      ],
+      "pass_": true
+    }
+  ],
+  "engines": {
+    "isaac": {
+      "baseline_noise_q999": 0.0,
+      "threshold": 0.06,
+      "pass_count": 5,
+      "total": 5,
+      "pass_": true
+    },
+    "mj": {
+      "baseline_noise_q999": 0.0,
+      "threshold": 0.06,
+      "pass_count": 5,
+      "total": 5,
+      "pass_": true
+    }
+  },
+  "projection_boundary_pass": true,
+  "environment_approved": false
+}

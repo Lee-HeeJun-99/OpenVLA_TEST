@@ -1,0 +1,79 @@
+import os as _os, json as _json, hashlib as _hash, time as _wall
+from pathlib import Path as _Path
+from pxr import Usd as _Usd, UsdGeom as _UG, Gf as _Gf
+from PIL import Image as _Image
+from isaacsim.core.utils.types import ArticulationAction as _Action
+import omni.physx as _px
+_out=_Path(_os.environ['RESPONSE_DIR']); (_out/'isaac_rgb').mkdir(exist_ok=True)
+_path='/World/a0509/link_6/tool0/left_Camera'
+_prim=stage.GetPrimAtPath(_path)
+_mapping={str(k):str(getattr(c,'prim_path',getattr(c,'_prim_path',''))) for k,c in cameras.items()}
+_matches=[k for k,v in _mapping.items() if v==_path]; assert len(_matches)==1,_mapping
+_cam=cameras[_matches[0]]; assert abs(float(_cam.get_frequency())-10)<1e-6
+_names=[f'joint_{i}' for i in range(1,7)]+['gripper_joint_1','gripper_joint_2']
+_ix=np.array([list(robot.dof_names).index(n) for n in _names],dtype=np.int64)
+_cubes={'red':'Cube_7cm','yellow':'YellowCube','blue':'BlueCube'}
+def _matrix(path):
+    p=stage.GetPrimAtPath(path); assert p.IsValid(),path
+    return np.asarray(_UG.XformCache(_Usd.TimeCode.Default()).GetLocalToWorldTransform(p)).T.tolist()
+def _state():
+    return dict(qpos=np.asarray(robot.get_joint_positions())[_ix].tolist(),qvel=np.asarray(robot.get_joint_velocities())[_ix].tolist(),objects={n:[np.asarray(x).tolist() for x in runtime.target_cubes[c].get_world_pose()] for c,n in _cubes.items()},camera_matrix=_matrix(_path),ee_matrix=_matrix('/World/a0509/link_6/tool0'),base_matrix=_matrix('/World/a0509/base'))
+_ticks=[]; _sub=_px.get_physx_interface().subscribe_physics_step_events(lambda dt:_ticks.append(float(dt)))
+timeline.set_looping(False); timeline.set_end_time(max(float(timeline.get_end_time()),float(timeline.get_current_time())+1900.))
+_marker='/World/SensorAlignmentDiagnosticMarker'; assert not stage.GetPrimAtPath(_marker).IsValid()
+with _Usd.EditContext(stage,stage.GetSessionLayer()):
+    _sphere=_UG.Sphere.Define(stage,_marker); _sphere.CreateRadiusAttr(.008); _sphere.CreateDisplayColorAttr([_Gf.Vec3f(1.,0.,1.)]); _op=_UG.Xformable(_sphere).AddTranslateOp()
+
+_q0=np.asarray(robot.get_joint_positions(),dtype=float)[_ix].copy()
+_K=np.asarray(_cam.get_intrinsics_matrix(),dtype=float); assert _K.shape==(3,3) and np.isfinite(_K).all()
+_depth=.25
+_grid=np.array([(u,v) for v in (220,340,460,580) for u in (140,340,540,740,940,1140)],float)
+_rng=np.random.default_rng(20261206); _recent=[]
+def _coded_point():
+    options=[i for i,g in enumerate(_grid) if i not in _recent[-12:] and (not _recent or np.linalg.norm(g-_grid[_recent[-1]])>=120)]
+    i=int(_rng.choice(options)); _recent.append(i); _recent[:]=_recent[-12:]; u,v=_grid[i]; local=np.array([(u-_K[0,2])*_depth/_K[0,0],-(v-_K[1,2])*_depth/_K[1,1],-_depth,1.]); return (np.asarray(_matrix(_path))@local)[:3],i
+_point,_code=_coded_point()
+with _Usd.EditContext(stage,stage.GetSessionLayer()): _op.Set(_Gf.Vec3d(*map(float,_point)))
+
+import sys as _sys
+_sys.path.insert(0,_os.environ['PACKAGE'])
+from marker import find as _find
+_N=18000; _out.joinpath('isaac_config.json').write_text(_json.dumps(dict(path=_path,K=_K.tolist(),frequency=10,physics_hz=60,frames=_N,marker_seed=20261206,command='historical 4deg sinusoid',scope='live timing; not dynamics approval'),indent=2))
+_last_stamp=None; _origin=None; _prev_hash=None; _epoch=None; _fid=0; _stamp_seen=set(); _old_loop=None
+try:
+    with (_out/'isaac_frames.jsonl').open('w',buffering=1) as _log:
+        for _k in range(108120):
+            if _epoch is not None:
+                if _wall.perf_counter() >= _epoch+1800: break
+                _target=_epoch+(_k-_origin)/60
+                _wall.sleep(max(0,_target-_wall.perf_counter()))
+            _start=_wall.perf_counter()
+            _cmd=_q0.copy(); _cmd[0]+=np.deg2rad(4)*np.sin(2*np.pi*max(0,_k-36)/240)
+            robot.apply_action(_Action(joint_positions=_cmd,joint_indices=_ix))
+            _point,_code=_coded_point()
+            with _Usd.EditContext(stage,stage.GetSessionLayer()): _op.Set(_Gf.Vec3d(*map(float,_point)))
+            _n=len(_ticks); simulation_app.update(); _after=float(timeline.get_current_time())
+            assert len(_ticks)==_n+1 and abs(_ticks[-1]-1/60)<1e-6, ('physics tick',_k,len(_ticks)-_n)
+            _f=_cam.get_current_frame(); _stamp=str(_f.get('rendering_frame')); _rt=float(_f['rendering_time']) if _f.get('rendering_time') is not None else None
+            _new=_last_stamp is not None and _stamp!=_last_stamp; _last_stamp=_stamp
+            if _origin is None and _k>=36 and _new and _rt is not None:
+                _origin=_k; _origin_time=_after; _render_origin=_rt; _epoch=_start
+            if _origin is None or (_k-_origin)%6: continue
+            _a=np.asarray(_f.get('rgb')); assert _a.shape[:2]==(720,1280) and _a.ndim==3 and _a.shape[2]>=3 and _a.dtype==np.uint8
+            _a=np.ascontiguousarray(_a[:,:,:3]); _sha=_hash.sha256(_a.tobytes()).hexdigest(); _ready=_wall.perf_counter()
+            _T=np.asarray(_matrix(_path)); _R=_T[:3,:3]/np.linalg.norm(_T[:3,:3],axis=0); _v=_R.T@(_point-_T[:3,3]); _z=-_v[2]
+            _pred=np.array([_K[0,0]*_v[0]/_z+_K[0,2],-_K[1,1]*_v[1]/_z+_K[1,2]]) if _z>.05 else None
+            _obs,_area,_nc=_find(_a); _err=float(np.linalg.norm(_obs-_pred)) if _obs is not None and _pred is not None else None
+            _dup=_stamp in _stamp_seen; _stamp_seen.add(_stamp)
+            _row=dict(frame=_fid,tick=len(_ticks),sim_elapsed=_after-_origin_time,render_elapsed=_rt-_render_origin if _rt is not None else None,stamp=_stamp,fresh_metadata=bool(_new and not _dup),sha256=_sha,adjacent_duplicate=_sha==_prev_hash,marker_code=_code,marker_error_px=_err,marker_candidates=_nc,marker_in_view=bool(_pred is not None and 35<=_pred[0]<1245 and 35<=_pred[1]<685),completion_ms=(_ready-(_epoch+_fid*.1))*1000,dispatch_late_ms=(_start-(_epoch+_fid*.1))*1000,diagnostic_ms=(_wall.perf_counter()-_ready)*1000)
+            _log.write(_json.dumps(_row,allow_nan=False)+'\n'); _prev_hash=_sha
+            if _fid%600==0 or (_err is None or _err>5) and _fid<100: _Image.fromarray(_a).save(_out/'isaac_rgb'/f'{_fid:05d}.png')
+            if _fid%600==0: print('Isaac frame',_fid,_row['completion_ms'],flush=True)
+            _fid+=1
+            if _fid==_N:
+                _wall.sleep(max(0,_epoch+1800-_wall.perf_counter())); break
+finally:
+    _sub=None
+    with _Usd.EditContext(stage,stage.GetSessionLayer()): stage.RemovePrim(_marker)
+    _out.joinpath('isaac_end.json').write_text(_json.dumps(dict(frames=_fid,physics_ticks=len(_ticks),wall_elapsed_s=_wall.perf_counter()-_epoch if _epoch is not None else None),allow_nan=False))
+assert _fid==_N

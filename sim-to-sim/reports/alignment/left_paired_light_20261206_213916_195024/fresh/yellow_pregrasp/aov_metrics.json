@@ -1,0 +1,125 @@
+{
+  "metrics": {
+    "HdrColor": {
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "dtype": "float16",
+      "finite_fraction": 1.0,
+      "mean": 0.731480089973516,
+      "maximum": 2.03515625,
+      "repeat_mae": 0.001721110541968503
+    },
+    "LdrColor": {
+      "shape": [
+        720,
+        1280,
+        4
+      ],
+      "dtype": "uint8",
+      "finite_fraction": 1.0,
+      "mean": 186.54156819661458,
+      "maximum": 255.0,
+      "repeat_mae": 0.23735595703125
+    },
+    "DiffuseAlbedo": {
+      "shape": [
+        360,
+        640,
+        4
+      ],
+      "dtype": "uint8",
+      "finite_fraction": 1.0,
+      "mean": 146.23604058159722,
+      "maximum": 255.0,
+      "repeat_mae": 0.38006510416666667
+    },
+    "SpecularAlbedo": {
+      "shape": [
+        360,
+        640,
+        4
+      ],
+      "dtype": "float16",
+      "finite_fraction": 0.5,
+      "mean": 0.0002750046897886528,
+      "maximum": 0.130859375,
+      "repeat_mae": 5.184982437640428e-05
+    },
+    "DirectDiffuse": {
+      "shape": [
+        360,
+        640,
+        4
+      ],
+      "dtype": "float32",
+      "finite_fraction": 1.0,
+      "mean": 1071.2244444372504,
+      "maximum": 4376.0,
+      "repeat_mae": 614.1722161122825
+    },
+    "DirectSpecular": {
+      "shape": [
+        360,
+        640,
+        4
+      ],
+      "dtype": "float32",
+      "finite_fraction": 1.0,
+      "mean": 1774.851495961993,
+      "maximum": 23344.0,
+      "repeat_mae": 1122.6184865007726
+    },
+    "IndirectDiffuse": {
+      "shape": [
+        360,
+        640,
+        4
+      ],
+      "dtype": "float16",
+      "finite_fraction": 1.0,
+      "mean": 26.624357290266197,
+      "maximum": 6864.0,
+      "repeat_mae": 44.54423587560977
+    },
+    "Reflections": {
+      "shape": [
+        360,
+        640,
+        4
+      ],
+      "dtype": "float32",
+      "finite_fraction": 1.0,
+      "mean": 41.97215698689681,
+      "maximum": 3078.0,
+      "repeat_mae": 44.33306026545508
+    },
+    "EmissionAndForegroundMask": {
+      "shape": [
+        360,
+        640,
+        4
+      ],
+      "dtype": "float32",
+      "finite_fraction": 1.0,
+      "mean": 0.25,
+      "maximum": 1.0,
+      "repeat_mae": 0.0
+    },
+    "Roughness": {
+      "shape": [
+        360,
+        640,
+        4
+      ],
+      "dtype": "uint8",
+      "finite_fraction": 1.0,
+      "mean": 106.83289388020833,
+      "maximum": 255.0,
+      "repeat_mae": 0.01792534722222222
+    }
+  },
+  "errors": {}
+}

@@ -1,0 +1,54 @@
+{
+  "variants": {
+    "base": {
+      "n": 3,
+      "exact_count": 3,
+      "mean_delta_from_prior_rgb": 0.0,
+      "mean_isaac_ldr_mae": 0.0962827861179194
+    },
+    "base_reorder": {
+      "n": 3,
+      "exact_count": 3,
+      "mean_delta_from_prior_rgb": 0.0,
+      "mean_isaac_ldr_mae": 0.0962827861179194
+    },
+    "direct_only": {
+      "n": 3,
+      "exact_count": 3,
+      "mean_delta_from_prior_rgb": 0.0,
+      "mean_isaac_ldr_mae": 0.27418484855361897
+    },
+    "direct_only_reorder": {
+      "n": 3,
+      "exact_count": 3,
+      "mean_delta_from_prior_rgb": 0.0,
+      "mean_isaac_ldr_mae": 0.27418484855361897
+    },
+    "direct_only_no_shadow": {
+      "n": 3,
+      "exact_count": 0,
+      "mean_delta_from_prior_rgb": 0.07595089434307674,
+      "mean_isaac_ldr_mae": 0.3177174460254781
+    },
+    "base_no_shadow": {
+      "n": 3,
+      "exact_count": 0,
+      "mean_delta_from_prior_rgb": 0.03199048306629751,
+      "mean_isaac_ldr_mae": 0.1210019280667514
+    }
+  },
+  "order_control_compiled_changes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "previous_strict_convergence_gate": false,
+  "physical_units_certified": false,
+  "shadow_equivalence_certified": false,
+  "current_isaac_world_direction_verified": false,
+  "approved_for_physics_alignment": false,
+  "scope": "left RGB diagnostic only; no HDR readback or source changes"
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "left RGB only, fixed archived poses, tone setting only",
+  "variants": {
+    "baseline": {
+      "n": 9,
+      "mean_mae": 0.09905341488768862,
+      "max_mae": 0.10899450798838052,
+      "mean_abs_luma_error": 0.08157428350592064,
+      "threshold_count": 4,
+      "unchanged_images": 9
+    },
+    "linear": {
+      "n": 9,
+      "mean_mae": 0.1029861580756274,
+      "max_mae": 0.12043893824891069,
+      "mean_abs_luma_error": 0.032340485822761125,
+      "threshold_count": 4,
+      "unchanged_images": 0
+    },
+    "aces": {
+      "n": 9,
+      "mean_mae": 0.12629025253041032,
+      "max_mae": 0.15130235991966232,
+      "mean_abs_luma_error": 0.16171441700042535,
+      "threshold_count": 0,
+      "unchanged_images": 0
+    }
+  },
+  "approved_for_physics_alignment": false,
+  "physical_hdr_equivalence": false,
+  "final_tone_selected": false
+}

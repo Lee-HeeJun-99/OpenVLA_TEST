@@ -1,0 +1,53 @@
+{
+  "scope": "configuration contract and historical timing evidence; no renderer physical equivalence or production approval",
+  "config_match": true,
+  "configuration_poses": 9,
+  "native_frequency": 10.0,
+  "native_resolution": [
+    1280,
+    720
+  ],
+  "exposure_settings": {
+    "fNumber": 5.0,
+    "cameraShutter": 50.0,
+    "filmIso": 100.0
+  },
+  "exposure_match": true,
+  "historical_rgb_mae_mean": 0.09905341819480612,
+  "historical_rgb_pass_count": 4,
+  "historical_rgb_gate_preserved": true,
+  "proposed_visual_domain_gap_not_certified": true,
+  "archived_marker_pass_count": 9,
+  "archived_same_tick": {
+    "frames": 100,
+    "within_5px": 100,
+    "rmse_px": 1.5186874861836168,
+    "max_error_px": 3.048558202856192,
+    "max_schedule_error_s": 5.163252350115499e-07,
+    "best_lag": {
+      "lag_ticks": 0,
+      "count": 100,
+      "rmse_px": 1.5186874861836168
+    },
+    "pass": true
+  },
+  "archived_live_frames": 1800,
+  "archived_deadline_misses": 0,
+  "archived_live_scheduler": "six physics steps in a batch at each wall-clock sensor slot; not hard real-time individual physics ticks",
+  "hold_stability": {
+    "hold": false,
+    "moving": null,
+    "hold_repeat": false
+  },
+  "live_wrapper_vs_annotator_mae": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "runtime_clipping_image_certified": false,
+  "runtime_distortion_certified": false,
+  "physical_light_units_certified": false,
+  "exact_exposure_timestamp_certified": false,
+  "vla_runtime_tensor_certified": false,
+  "approved_for_physics_alignment": false
+}

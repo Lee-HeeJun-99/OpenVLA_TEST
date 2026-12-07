@@ -1,0 +1,43 @@
+{
+  "phase_exit_codes": {
+    "reference_check": 0,
+    "hdr_archive_audit": 0,
+    "material_inventory": 0,
+    "sync_isaac": 0,
+    "sync_isaac_eval": 0,
+    "profile_patch": 0,
+    "optics_patch": 0,
+    "build_profile": 0,
+    "live": 0
+  },
+  "integrity_ok": true,
+  "reference_ok": true,
+  "marker_gate": true,
+  "hdr_archive_audit_complete": true,
+  "live_complete": true,
+  "live_timing_pass": true,
+  "historical_rgb_exact": {
+    "hold": 600,
+    "moving": 600,
+    "hold_repeat": 600
+  },
+  "material_inventory_complete": true,
+  "hold_repeat_exact": true,
+  "hold_stability": {
+    "hold": false,
+    "moving": null,
+    "hold_repeat": false
+  },
+  "approved_for_physics_alignment": false,
+  "approved_for_production": false,
+  "remaining": [
+    "G03 cooked collision surfaces",
+    "G06 unstable close and missing blue lift",
+    "G07 runtime clipping/distortion",
+    "G08 BRDF and physical radiometry, right HDR",
+    "G09 exact exposure timestamp",
+    "G10 intermittent stall root cause",
+    "G11 actual VLA tensor/weights"
+  ],
+  "scope": "Diagnostic tests only; physics/controller unchanged. No stall recurrence does not prove repair."
+}

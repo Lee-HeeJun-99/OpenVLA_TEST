@@ -1,0 +1,3416 @@
+{
+  "shaders": [
+    {
+      "path": "/World/a0509/Looks/defaultplastic_002",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_002/defaultplastic_002.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_002/defaultplastic_002.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_002/defaultplastic_002.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_002/defaultplastic_002",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_003",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_003/defaultplastic_003.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_003/defaultplastic_003.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_003/defaultplastic_003.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_003/defaultplastic_003",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/Material_001",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_001/Material_001.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_001/Material_001.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_001/Material_001.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/Material_001/Material_001",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.4000000059604645,
+            0.4000000059604645,
+            0.4000000059604645
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/Material_2",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_2/Material_001.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_2/Material_001.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_2/Material_001.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/Material_2/Material_001",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/Material_002",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_002/Material_002.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_002/Material_002.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_002/Material_002.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/Material_002/Material_002",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.6499999761581421,
+            0.6499999761581421,
+            0.6499999761581421
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/Material_3",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_3/Material_002.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_3/Material_002.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_3/Material_002.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/Material_3/Material_002",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_011",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_011/defaultplastic_011.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_011/defaultplastic_011.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_011/defaultplastic_011.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_011/defaultplastic_011",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.012663720175623894,
+            0.012663720175623894,
+            0.012663720175623894
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_012",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_012/defaultplastic_012.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_012/defaultplastic_012.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_012/defaultplastic_012.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_012/defaultplastic_012",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.016988050192594528,
+            0.016988050192594528,
+            0.016988050192594528
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_013",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_013/defaultplastic_013.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_013/defaultplastic_013.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_013/defaultplastic_013.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_013/defaultplastic_013",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.0,
+            0.0009923740290105343,
+            0.1332084983587265
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_009",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_009/defaultplastic_009.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_009/defaultplastic_009.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_009/defaultplastic_009.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_009/defaultplastic_009",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.5234432220458984,
+            0.5113977789878845,
+            0.49950531125068665
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_014",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_014/defaultplastic_014.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_014/defaultplastic_014.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_014/defaultplastic_014.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_014/defaultplastic_014",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.5295233130455017,
+            0.5295233130455017,
+            0.5295233130455017
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/Material_012",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_012/Material_012.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_012/Material_012.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_012/Material_012.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/Material_012/Material_012",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.11193159967660904,
+            0.11193250119686127,
+            0.11193239688873291
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/Material_009",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_009/Material_009.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_009/Material_009.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_009/Material_009.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/Material_009/Material_009",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.00834375899285078,
+            0.00834375899285078,
+            0.00834375899285078
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/Material_10",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_10/Material_009.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_10/Material_009.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/Material_10/Material_009.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/Material_10/Material_009",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            0.02028794027864933,
+            0.014443540014326572,
+            0.7991030812263489
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_027",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:mdl:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_027/defaultplastic_027.outputs:out"
+          ]
+        },
+        "outputs:mdl:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_027/defaultplastic_027.outputs:out"
+          ]
+        },
+        "outputs:mdl:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/a0509/Looks/defaultplastic_027/defaultplastic_027.outputs:out"
+          ]
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/a0509/Looks/defaultplastic_027/defaultplastic_027",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "sourceAsset",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset": {
+          "value": {
+            "authored_path": "OmniPBR.mdl",
+            "resolved_path": "/home/ubuntu/Downloads/isaac-sim-standalone-5.1.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl",
+            "sha256": "685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "info:mdl:sourceAsset:subIdentifier": {
+          "value": "OmniPBR",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:diffuse_color_constant": {
+          "value": [
+            1.0,
+            0.9764941930770874,
+            0.953277587890625
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_color": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:emissive_intensity": {
+          "value": 10000.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_emission": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:enable_opacity_texture": {
+          "value": false,
+          "type": "bool",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_constant": {
+          "value": 1.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_mode": {
+          "value": 1,
+          "type": "int",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:opacity_threshold": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_rotate": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_scale": {
+          "value": [
+            1.0,
+            1.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:texture_translate": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:out": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/Environment/Looks/ArtificialTurf",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/Environment/Looks/ArtificialTurf/PreviewSurface.outputs:surface"
+          ]
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/Environment/Looks/ArtificialTurf/PreviewSurface",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": "UsdPreviewSurface",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "id",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:diffuseColor": {
+          "value": null,
+          "type": "color3f",
+          "authored": false,
+          "connections": [
+            "/World/Environment/Looks/ArtificialTurf/Albedo.outputs:rgb"
+          ]
+        },
+        "inputs:metallic": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:roughness": {
+          "value": 0.9599999785423279,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:specularColor": {
+          "value": [
+            0.07999999821186066,
+            0.07999999821186066,
+            0.07999999821186066
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/Environment/Looks/ArtificialTurf/UVReader",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": "UsdPrimvarReader_float2",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "id",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:varname": {
+          "value": "st",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:result": {
+          "value": null,
+          "type": "float2",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/Environment/Looks/ArtificialTurf/UVTransform",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": "UsdTransform2d",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "id",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:in": {
+          "value": null,
+          "type": "float2",
+          "authored": false,
+          "connections": [
+            "/World/Environment/Looks/ArtificialTurf/UVReader.outputs:result"
+          ]
+        },
+        "inputs:rotation": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:scale": {
+          "value": [
+            100.0,
+            100.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:translation": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "type": "float2",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:result": {
+          "value": null,
+          "type": "float2",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/Environment/Looks/ArtificialTurf/Albedo",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": "UsdUVTexture",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "id",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:file": {
+          "value": {
+            "authored_path": "./textures/artificial_turf_albedo.png",
+            "resolved_path": "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/textures/artificial_turf_albedo.png",
+            "sha256": "ff711781b0ba0d7007fb9dac9c5277900708a673ddbbd9392c02c4b8989bde52"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:scale": {
+          "value": [
+            0.25,
+            0.27000001072883606,
+            0.23999999463558197,
+            1.0
+          ],
+          "type": "float4",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:sourceColorSpace": {
+          "value": "sRGB",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:st": {
+          "value": null,
+          "type": "float2",
+          "authored": false,
+          "connections": [
+            "/World/Environment/Looks/ArtificialTurf/UVTransform.outputs:result"
+          ]
+        },
+        "inputs:wrapS": {
+          "value": "repeat",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:wrapT": {
+          "value": "repeat",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:rgb": {
+          "value": null,
+          "type": "float3",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/Environment/Looks/TableLightOak",
+      "type": "Material",
+      "attributes": {
+        "outputs:displacement": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": [
+            "/World/Environment/Looks/TableLightOak/PreviewSurface.outputs:surface"
+          ]
+        },
+        "outputs:volume": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": []
+    },
+    {
+      "path": "/World/Environment/Looks/TableLightOak/PreviewSurface",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": "UsdPreviewSurface",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "id",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:diffuseColor": {
+          "value": [
+            0.8307999968528748,
+            0.5394999980926514,
+            0.3467000126838684
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": [
+            "/World/Environment/Looks/TableLightOak/Albedo.outputs:rgb"
+          ]
+        },
+        "inputs:metallic": {
+          "value": 0.0,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:roughness": {
+          "value": 0.7200000286102295,
+          "type": "float",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:specularColor": {
+          "value": [
+            0.18000000715255737,
+            0.18000000715255737,
+            0.18000000715255737
+          ],
+          "type": "color3f",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:surface": {
+          "value": null,
+          "type": "token",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/Environment/Looks/TableLightOak/UVReader",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": "UsdPrimvarReader_float2",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "id",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:varname": {
+          "value": "st",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:result": {
+          "value": null,
+          "type": "float2",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    },
+    {
+      "path": "/World/Environment/Looks/TableLightOak/Albedo",
+      "type": "Shader",
+      "attributes": {
+        "info:id": {
+          "value": "UsdUVTexture",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "info:implementationSource": {
+          "value": "id",
+          "type": "token",
+          "authored": false,
+          "connections": []
+        },
+        "inputs:file": {
+          "value": {
+            "authored_path": "./textures/table_beech_albedo.png",
+            "resolved_path": "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/textures/table_beech_albedo.png",
+            "sha256": "458cbaacdcbdd3736ccc25aba20857df59f88bcf5408df4de8eecea465f82246"
+          },
+          "type": "asset",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:scale": {
+          "value": [
+            0.8299999833106995,
+            0.4399999976158142,
+            0.4399999976158142,
+            1.0
+          ],
+          "type": "float4",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:sourceColorSpace": {
+          "value": "sRGB",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:st": {
+          "value": null,
+          "type": "float2",
+          "authored": false,
+          "connections": [
+            "/World/Environment/Looks/TableLightOak/UVReader.outputs:result"
+          ]
+        },
+        "inputs:wrapS": {
+          "value": "repeat",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "inputs:wrapT": {
+          "value": "repeat",
+          "type": "token",
+          "authored": true,
+          "connections": []
+        },
+        "outputs:rgb": {
+          "value": null,
+          "type": "float3",
+          "authored": false,
+          "connections": []
+        }
+      },
+      "relationships": {},
+      "schemas": [
+        "NodeDefAPI"
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "path": "/World/a0509/base/visuals/A0509_base/mesh/defaultplastic_002",
+      "bound_material": "/World/a0509/Looks/defaultplastic_002",
+      "relationships": {
+        "material:binding": [
+          "/World/a0509/Looks/defaultplastic_002"
+        ]
+      }
+    },
+    {
+      "path": "/World/a0509/base/visuals/A0509_base/mesh/defaultplastic_003",
+      "bound_material": "/World/a0509/Looks/defaultplastic_003",
+      "relationships": {
+        "material:binding": [
+          "/World/a0509/Looks/defaultplastic_003"
+        ]
+      }
+    },
+    {
+      "path": "/World/a0509/base/visuals/A0509_0_0/mesh",
+      "bound_material": "/World/a0509/Looks/Material_001",
+      "relationships": {
+        "material:binding": [
+          "/World/a0509/Looks/Material_001"
+        ],
+        "proxyPrim": []
+      }
+    },
+    {
+      "path": "/World/a0509/base/collisions/A0509_base/mesh",
+      "bound_material": "/World/a0509/Looks/defaultplastic_003",
+      "relationships": {
+        "material:binding": [
+          "/World/a0509/Looks/defaultplastic_003"
+        ],
+        "physics:simulationOwner": [],
+        "proxyPrim": []
+      }
+    },
+    {
+      "path": "/World/a0509/base/collisions/A0509_0_0/mesh",
+      "bound_material": "/World/a0509/Looks/Material_2",
+      "relationships": {
+        "material:binding": [
+          "/World/a0509/Looks/Material_2"
+        ],
+        "physics:simulationOwner": [],
+        "proxyPrim": []
+      }
+    },
+    {
+      "path": "/World/GroundPlane/CollisionMesh",
+      "bound_material": "/World/Environment/Looks/ArtificialTurf",
+      "relationships": {
+        "material:binding": [
+          "/World/Environment/Looks/ArtificialTurf"
+        ],
+        "proxyPrim": []
+      }
+    },
+    {
+      "path": "/World/Environment/Table/Top",
+      "bound_material": "/World/Environment/Looks/TableLightOak",
+      "relationships": {
+        "material:binding": [
+          "/World/Environment/Looks/TableLightOak"
+        ],
+        "physics:simulationOwner": [],
+        "proxyPrim": []
+      }
+    },
+    {
+      "path": "/World/Environment/Table/TopWoodSurface",
+      "bound_material": "/World/Environment/Looks/TableLightOak",
+      "relationships": {
+        "material:binding": [
+          "/World/Environment/Looks/TableLightOak"
+        ],
+        "proxyPrim": []
+      }
+    }
+  ],
+  "settings": {
+    "/rtx": [
+      "rendermode",
+      "renderingDataPath",
+      "reservedDescriptors",
+      "descriptorSets",
+      "shaderDb",
+      "translatedWorldSpace",
+      "scene",
+      "selectionRaster",
+      "domeLight",
+      "lightcache",
+      "occlusionDetection",
+      "caustics",
+      "debugMaterialType",
+      "debugMaterialWhite",
+      "animationTime",
+      "animationTimeUseWallclock",
+      "externalFrameCounter",
+      "resetPtAccumOnAnimTimeChange",
+      "sampledLighting",
+      "fog",
+      "wireframe",
+      "sectionPlane",
+      "multiThreading",
+      "supportRtInline",
+      "multiview",
+      "textures",
+      "stats",
+      "verifyDriverVersion",
+      "debug",
+      "reprojection",
+      "ecoMode",
+      "fishEye",
+      "syntheticdata",
+      "gatherColorToDisplayDevice",
+      "addTileGpuAnnotations",
+      "fullFrameNumberInTileGpuAnnotations",
+      "normalMapRoughness",
+      "rendering",
+      "index",
+      "rtxsensor",
+      "dataWindow",
+      "dataWindowNDC",
+      "xr",
+      "mdltranslator",
+      "realtime",
+      "useViewLightingMode",
+      "scenedb",
+      "sceneDb",
+      "materialdb",
+      "material",
+      "materialDb",
+      "nvrtd",
+      "shadows",
+      "ambientOcclusion",
+      "lightspeed",
+      "background",
+      "matteObject",
+      "post",
+      "viewTile",
+      "reshade",
+      "debugView",
+      "directLighting",
+      "reflections",
+      "aovConverter",
+      "translucency",
+      "flow",
+      "pathtracing",
+      "indirectDiffuse",
+      "rtpt",
+      "sdg",
+      "hydra",
+      "resourcemanager",
+      "raytracing"
+    ],
+    "/rtx/post": [
+      "matteObject",
+      "colorcorr",
+      "colorgrad",
+      "tonemap",
+      "depthSensor",
+      "taa",
+      "fxaa",
+      "aa",
+      "dlss",
+      "dof",
+      "lensFlares",
+      "motionblur",
+      "chromaticAberration",
+      "histogram",
+      "backgroundZeroAlpha",
+      "lensDistortion",
+      "scaling",
+      "tvNoise",
+      "registeredCompositing"
+    ],
+    "/rtx/post/tonemap": [
+      "wrapValue",
+      "op",
+      "exposureKey",
+      "luminanceLod",
+      "maxWhiteLuminance",
+      "whiteScale",
+      "cm2Factor",
+      "whitepoint",
+      "filmIso",
+      "fNumber",
+      "irayReinhard",
+      "enableSrgbToGamma",
+      "colorMode",
+      "dither",
+      "exposureTime",
+      "cameraShutter",
+      "ocio"
+    ],
+    "/rtx/sceneDb": [
+      "ambientLightColor",
+      "ambientLightIntensity",
+      "tlasInstanceList",
+      "gpuSkinning",
+      "reservedInstances",
+      "skipCmdListMangerDestroy",
+      "translucencyAsOpacity",
+      "allowDuplicateAhsInvocation"
+    ],
+    "/renderer": [
+      "asyncInit",
+      "vsync",
+      "decoupledPresent",
+      "vulkan",
+      "vkImageCompression",
+      "uiSeparateQueue",
+      "gpuProfiler",
+      "activeGpu",
+      "gpuEnumeration",
+      "minGpuMemoryMB",
+      "raytracingKhr",
+      "raytracingMotion",
+      "raytracingOmm",
+      "shadercache",
+      "presentWait",
+      "opticalFlow",
+      "fd",
+      "debug",
+      "tickIRenderImplContextInWorkerRunningMode",
+      "multiGpu",
+      "serializeHydraEnginesForNFrames",
+      "terminateRunloopWithZeroViewports",
+      "mdl",
+      "warnOnRtxInit",
+      "enabled"
+    ],
+    "/app/renderer": [
+      "resolution",
+      "skipWhileMinimized",
+      "sleepMsOnFocus",
+      "sleepMsOutOfFocus",
+      "skipWhileInvisible",
+      "skipMaterialLoading",
+      "skipMaterialLoadingRegex",
+      "allowMaterialLoadingRegex"
+    ],
+    "/rtx/ecoMode/enabled": false
+  },
+  "layers": [
+    "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/a0509_version_1_scaled_85x60.usda",
+    "anon:0x423f7850",
+    "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/SubUSDs/a0509.usd",
+    "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/SubUSDs/a0509_physics.usd",
+    "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/SubUSDs/a0509_sensor.usd",
+    "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/SubUSDs/a0509_base.usd",
+    "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/SubUSDs/a0509_robot.usd",
+    "/home/ubuntu/A0509_IsaacSim_Ubuntu_20260806/assets/a0509_urdf/USD/version_1/a0509_version_1.usd"
+  ]
+}
