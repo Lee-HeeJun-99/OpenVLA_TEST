@@ -1,0 +1,43 @@
+<A0509 런칭>
+ros2 launch dsr_bringup2 dsr_bringup2_rviz.launch.py mode:=real host:=192.168.0.110 port:=12345 model:=a0509
+
+(host는 로봇의 ip주소를 의미, model은 로봇의 종류를 의미하며 두산 로봇의 명칭만 바꿔주면 사용 가능)
+
+
+<zed 카메라 런칭>
+ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zed2i
+
+
+
+-----------------------------------------------------------------------------------------------------------
+
+# 현재 폴더 구조
+
+A0509_ws/
+├── doosan-robot2-humble/
+│   └── src/
+│
+└── zed_ws/
+    └── src/
+        └── zed-ros2-wrapper/
+        
+        
+        
+
+
+
+>>smartcps4(4호실 네트워크) 연결해서 사용<<
+
+<원격 데스크톱 설정>
+192.168.1.17
+smartcps
+0000
+
+
+<ssh>
+id : smartcps
+ip : 192.168.1.17
+
+
+
+
